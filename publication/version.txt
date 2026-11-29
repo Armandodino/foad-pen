@@ -1,5 +1,5 @@
-# Manifeste de mise à jour de Foad Pen
-version=2.3.1
-url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.3.1.exe
-sha256=e15e40332a368046dcdc7f5ef3d9846bb14837c873355abfa9d2a08e4642ba47
-notes=Barre rétractable avec verrou, nouvelle icône, installation et mises à jour automatiques.
+# Manifeste de mise à jour de Foad Pen (généré automatiquement)
+version=2.3.2
+url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.3.2.exe
+sha256=1f0ce7ad73738328c4e034bc4d01a321acafdf9c00e6c997d32bc2d522474d29
+notes=Barre rétractable avec verrou, nouvelle icône UJLoG, installateur Windows et mises à jour automatiques.
