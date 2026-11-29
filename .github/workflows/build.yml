@@ -39,16 +39,17 @@ jobs:
         run: |
           $fw  = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
           $wpf = "$fw\WPF"
-          $cscArgs = @('/nologo','/target:winexe','/optimize+','/codepage:65001','/out:FoadPen.exe',
-                    '/win32icon:assets\FoadPen.ico',
-                    "/r:$wpf\PresentationCore.dll", "/r:$wpf\PresentationFramework.dll",
-                    "/r:$wpf\WindowsBase.dll", "/r:$fw\System.Xaml.dll",
-                    '/r:System.dll','/r:System.Core.dll','/r:System.Xml.dll',
-                    '/resource:assets\logo.png,FoadPen.logo.png',
-                    '/resource:assets\logo_small.png,FoadPen.logo_small.png')
-          Get-ChildItem assets\schemas\*.svg | Sort-Object Name | ForEach-Object { $cscArgs += "/resource:assets\schemas\$($_.Name),FoadPen.schemas.$($_.Name)" }
-          Get-ChildItem src\*.cs | Sort-Object Name | ForEach-Object { $cscArgs += $_.FullName }
-          & "$fw\csc.exe" @args
+          $lines = New-Object System.Collections.Generic.List[string]
+          $lines.Add('/nologo /target:winexe /optimize+ /codepage:65001 /out:FoadPen.exe /win32icon:assets\FoadPen.ico')
+          $lines.Add("/r:`"$wpf\PresentationCore.dll`" /r:`"$wpf\PresentationFramework.dll`" /r:`"$wpf\WindowsBase.dll`" /r:`"$fw\System.Xaml.dll`"")
+          $lines.Add('/r:System.dll /r:System.Core.dll /r:System.Xml.dll')
+          $lines.Add('/resource:assets\logo.png,FoadPen.logo.png')
+          $lines.Add('/resource:assets\logo_small.png,FoadPen.logo_small.png')
+          foreach ($f in (Get-ChildItem assets\schemas\*.svg | Sort-Object Name)) { $lines.Add("/resource:assets\schemas\$($f.Name),FoadPen.schemas.$($f.Name)") }
+          foreach ($f in (Get-ChildItem src\*.cs | Sort-Object Name)) { $lines.Add("`"src\$($f.Name)`"") }
+          [IO.File]::WriteAllLines("$PWD\build.rsp", $lines)
+          Get-Content build.rsp
+          & "$fw\csc.exe" "@build.rsp"
           if ($LASTEXITCODE -ne 0 -or !(Test-Path FoadPen.exe)) { throw "La compilation a échoué" }
           (Get-Item FoadPen.exe).VersionInfo | Format-List ProductName, FileVersion, CompanyName, LegalCopyright
 
