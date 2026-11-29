@@ -15,7 +15,7 @@ Foad Pen permet aux enseignants d'écrire par-dessus n'importe quel support de c
 
 ## Installer
 
-Téléchargez le programme d'installation **FoadPen_Setup_x.y.z.exe** dans le dossier [`publication`](publication) et lancez-le. L'assistant installe Foad Pen pour l'utilisateur courant, sans droits administrateur, avec raccourcis Bureau et menu Démarrer et lancement automatique au démarrage de l'ordinateur.
+Téléchargez le programme d'installation **FoadPen_Setup_x.y.z.exe** depuis le dépôt public [foad-pen-mises-a-jour](https://github.com/Armandodino/foad-pen-mises-a-jour) et lancez-le. L'assistant installe Foad Pen pour l'utilisateur courant, sans droits administrateur, avec raccourcis Bureau et menu Démarrer et lancement automatique au démarrage de l'ordinateur.
 
 Windows 10 ou 11 suffit : le .NET Framework 4 nécessaire est déjà présent.
 
@@ -35,7 +35,7 @@ Windows 10 ou 11 suffit : le .NET Framework 4 nécessaire est déjà présent.
 
 ## Mises à jour
 
-Chaque poste consulte [`publication/version.txt`](publication/version.txt). Quand une version plus récente y est publiée, la barre d'outils affiche un bandeau « Mise à jour disponible » : un toucher télécharge le nouvel installateur, vérifie son empreinte SHA-256 et l'installe par-dessus l'ancienne version, sans désinstaller et sans perdre les cours ni les réglages.
+Chaque poste consulte le manifeste public `https://raw.githubusercontent.com/Armandodino/foad-pen-mises-a-jour/main/version.txt`. Ce dépôt de mises à jour reste public ; le dépôt du code source peut donc être privé. Quand une version plus récente y est publiée, la barre d'outils affiche un bandeau « Mise à jour disponible » : un toucher télécharge le nouvel installateur, vérifie son empreinte SHA-256 et l'installe par-dessus l'ancienne version, sans désinstaller et sans perdre les cours ni les réglages.
 
 Pour publier une nouvelle version :
 
@@ -43,7 +43,7 @@ Pour publier une nouvelle version :
 2. décrire les nouveautés dans `setup/notes.txt` ;
 3. pousser sur `main`.
 
-GitHub Actions ([`.github/workflows/build.yml`](.github/workflows/build.yml)) compile alors `FoadPen.exe` sur un serveur Windows avec le compilateur du .NET Framework, construit l'installateur avec NSIS, et publie dans `publication/` l'installateur et le manifeste `version.txt` (version, adresse, empreinte SHA-256, notes).
+GitHub Actions ([`.github/workflows/build.yml`](.github/workflows/build.yml)) compile alors `FoadPen.exe` sur un serveur Windows avec le compilateur du .NET Framework, construit l'installateur avec NSIS, et publie l'installateur et le manifeste `version.txt` (version, adresse, empreinte SHA-256, notes) dans le dépôt public `foad-pen-mises-a-jour`, grâce au secret `MAJ_TOKEN` (jeton GitHub à accès limité à ce seul dépôt). Une copie reste dans `publication/`.
 
 ## Organisation du dépôt
 

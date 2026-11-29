@@ -1,1 +1,1 @@
-Onglet rétracté déplaçable ; mise à jour en un toucher depuis la barre (pastille orange sur l'onglet quand une nouvelle version est disponible).
+Les mises à jour proviennent désormais du dépôt public foad-pen-mises-a-jour, ce qui permet de garder le code source privé.

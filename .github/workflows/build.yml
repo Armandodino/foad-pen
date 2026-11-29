@@ -23,6 +23,10 @@ concurrency:
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      # Jeton GitHub limité au dépôt public foad-pen-mises-a-jour (Contenu : lecture et écriture)
+      MAJ_TOKEN: ${{ secrets.MAJ_TOKEN }}
+      DEPOT_MAJ: Armandodino/foad-pen-mises-a-jour
     steps:
       - uses: actions/checkout@v4
 
@@ -86,6 +90,29 @@ jobs:
           git add -A publication
           git commit -m "Publication de Foad Pen $env:VERSION [skip ci]"
           git push
+
+      - name: Publier dans le dépôt public des mises à jour
+        if: env.MAJ_TOKEN != ''
+        shell: pwsh
+        run: |
+          $setup = "FoadPen_Setup_$env:VERSION.exe"
+          git clone --depth 1 "https://x-access-token:$env:MAJ_TOKEN@github.com/$env:DEPOT_MAJ.git" maj
+          if ($LASTEXITCODE -ne 0) { throw "Impossible de cloner $env:DEPOT_MAJ" }
+          Get-ChildItem maj\FoadPen_Setup_*.exe -ErrorAction SilentlyContinue | Remove-Item
+          Copy-Item "publication\$setup" "maj\$setup"
+          $sha   = (Get-FileHash "maj\$setup" -Algorithm SHA256).Hash.ToLower()
+          $notes = (Get-Content setup\notes.txt -Raw -Encoding UTF8).Trim() -replace "`r?`n", ' '
+          $lines = @('# Manifeste de mise à jour de Foad Pen (généré automatiquement)',
+                     "version=$env:VERSION", "url=https://raw.githubusercontent.com/$env:DEPOT_MAJ/main/$setup", "sha256=$sha", "notes=$notes")
+          [IO.File]::WriteAllLines("$PWD\maj\version.txt", $lines, (New-Object Text.UTF8Encoding $false))
+          Get-Content maj\version.txt
+          Set-Location maj
+          git config user.name  "Armando ANZAN"
+          git config user.email "173473616+Armandodino@users.noreply.github.com"
+          git add -A
+          git commit -m "Foad Pen $env:VERSION"
+          git push origin HEAD:main
+          if ($LASTEXITCODE -ne 0) { throw "La publication publique a échoué" }
 
       - uses: actions/upload-artifact@v4
         with:
