@@ -1,5 +1,5 @@
 # Manifeste de mise à jour de Foad Pen (généré automatiquement)
-version=2.3.4
-url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.3.4.exe
-sha256=c68079554e6ec44a6d9c67728b4f8e8c9ff72a3aae4dd4840f81e7a7fd27213f
-notes=Les mises à jour proviennent désormais du dépôt public foad-pen-mises-a-jour, ce qui permet de garder le code source privé.
+version=2.3.5
+url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.3.5.exe
+sha256=ec37357b02fa64959c2a18751afff5bdd96c34d43bbcd1db855920dc32925aa8
+notes=Curseur visible à la couleur et à la taille du stylo, du surligneur et du laser. Sélection : refermez la boucle sans lever le doigt et le contenu entouré suit aussitôt ; un simple toucher choisit un élément ou un trait.
