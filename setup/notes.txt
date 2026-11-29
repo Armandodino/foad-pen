@@ -1,1 +1,1 @@
-Formules modifiables : touchez une formule posée puis « Modifier la formule » (ou touchez-la deux fois) pour changer ses données ; elle est remplacée au même endroit et à la même taille. Même chose pour les textes.
+Stylo noir au lancement. Formules modifiables : touchez une formule posée puis « Modifier la formule » (ou touchez-la deux fois) pour changer ses données ; elle est remplacée au même endroit et à la même taille. Aide : le bouton « Vérifier le fonctionnement » s'affiche en entier.

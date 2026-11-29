@@ -41,7 +41,7 @@ namespace FoadPen
             Title = "Aide de Foad Pen";
 
             Grid root = new Grid();
-            root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(240) });
+            root.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(272) });
             root.ColumnDefinitions.Add(new ColumnDefinition());
 
             // ---- barre latérale
@@ -75,11 +75,13 @@ namespace FoadPen
             sd.Children.Add(brand);
 
             StackPanel foot = new StackPanel();
-            Border check = Theme.Primary("Vérifier le fonctionnement", "check", delegate { SelfTest.RunAndShow(ov); });
+            Border check = Theme.Primary("Vérifier le fonctionnement", "check", delegate { SelfTest.RunAndShow(ov, this); });
             check.HorizontalAlignment = HorizontalAlignment.Stretch;
+            check.Padding = new Thickness(10, 9, 10, 9);   // le libellé tient en entier dans la barre latérale
             foot.Children.Add(check);
             Border folder = Theme.Secondary("Dossier Foad Pen", "folder", delegate { Paths.Open(Paths.Root); });
             folder.HorizontalAlignment = HorizontalAlignment.Stretch;
+            folder.Padding = new Thickness(10, 9, 10, 9);
             folder.Margin = new Thickness(0, 8, 0, 0);
             foot.Children.Add(folder);
             DockPanel.SetDock(foot, Dock.Bottom);
@@ -820,7 +822,7 @@ namespace FoadPen
             }
         }
 
-        public static void RunAndShow(Overlay ov)
+        public static void RunAndShow(Overlay ov, Window owner = null)
         {
             List<string> lines = Run(ov);
             int bad = lines.Count(l => l.StartsWith("✘"));
@@ -912,7 +914,8 @@ namespace FoadPen
             s.Children.Add(foot);
             w.SetBody(s);
             w.AddClose();
-            if (ov.Bar != null) w.Owner = ov.Bar;
+            if (owner != null && owner.IsLoaded) w.Owner = owner;
+            else if (ov.Bar != null) w.Owner = ov.Bar;
             w.Show();
             w.Activate();
             if (ov.Bar != null) ov.Bar.Flash(bad == 0 ? "Vérification : tout fonctionne" : "Vérification : " + bad + " point(s) à corriger");

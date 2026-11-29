@@ -61,7 +61,7 @@ namespace FoadPen
         public int BoardIndex;
         public bool InkHidden;
         public bool HaloOn, SpotOn;
-        public Color PenColor = Color.FromRgb(0xE5, 0x39, 0x35);
+        public Color PenColor = Colors.Black;   // couleur au lancement : noir
         public double PenSize = 5;
         public List<string> FailedHotkeys = new List<string>();
         public bool RunSelfTestOnStart;
