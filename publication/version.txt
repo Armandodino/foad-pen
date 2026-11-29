@@ -1,5 +1,5 @@
 # Manifeste de mise à jour de Foad Pen (généré automatiquement)
-version=2.3.3
-url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.3.3.exe
-sha256=af0db9895c20de210faa7b79df0c383ca58c11e709693764c70954f349efa13f
-notes=Onglet rétracté déplaçable ; mise à jour en un toucher depuis la barre (pastille orange sur l'onglet quand une nouvelle version est disponible).
+version=2.3.4
+url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.3.4.exe
+sha256=c68079554e6ec44a6d9c67728b4f8e8c9ff72a3aae4dd4840f81e7a7fd27213f
+notes=Les mises à jour proviennent désormais du dépôt public foad-pen-mises-a-jour, ce qui permet de garder le code source privé.
