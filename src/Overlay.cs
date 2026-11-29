@@ -89,6 +89,18 @@ namespace FoadPen
         TextBlock navLabel;
         List<object[]> selSnapshot;
 
+        // sélection au lasso : en refermant la boucle sans lever le doigt, le contenu suit le geste
+        List<Point> lassoPts;
+        double lassoLen;
+        Polyline lassoLine;
+        Rectangle moveBox;
+        bool lassoMoving;
+        Point moveLast;
+        List<Stroke> moveStrokes;
+        List<UIElement> moveElems;
+        readonly Dictionary<string, Cursor> cursorCache = new Dictionary<string, Cursor>();
+        static readonly Color SelColor = Color.FromRgb(0x1E, 0x88, 0xE5);
+
         static readonly Brush NearlyTransparent = Ui.B(Color.FromArgb(1, 0, 0, 0));
         static Brush[] bgBrushes;
 
@@ -124,12 +136,31 @@ namespace FoadPen
             Ink.PreviewMouseLeftButtonDown += InkDown;
             Ink.PreviewMouseMove += ShapeMove;
             Ink.PreviewMouseLeftButtonUp += ShapeUp;
-            Ink.LostMouseCapture += delegate { EndShape(true); };
+            Ink.LostMouseCapture += delegate { EndShape(true); if (lassoPts != null) LassoUp(lassoPts[lassoPts.Count - 1]); };
             Ink.SelectionMoving += delegate { selSnapshot = Snapshot(null); };
             Ink.SelectionResizing += delegate { selSnapshot = Snapshot(null); };
             Ink.SelectionMoved += delegate { PushSnapshotChange(); };
             Ink.SelectionResized += delegate { PushSnapshotChange(); };
-            Ink.SelectionChanged += delegate { Refresh(); };
+            Ink.SelectionChanged += delegate
+            {
+                Refresh();
+                // sélection vidée : on revient au lasso de Foad Pen
+                if (CurrentTool == Tool.Select && lassoPts == null)
+                    Dispatcher.BeginInvoke(new Action(delegate
+                    {
+                        if (CurrentTool != Tool.Select || MouseMode || lassoPts != null) return;
+                        bool any = Ink.GetSelectedStrokes().Count > 0 || Ink.GetSelectedElements().Count > 0;
+                        if (!any && Ink.EditingMode == InkCanvasEditingMode.Select) Ink.EditingMode = InkCanvasEditingMode.None;
+                        Ink.UseCustomCursor = !any;
+                        if (!any) Ink.Cursor = Cursors.Cross;
+                    }));
+            };
+            // toucher hors de la sélection : on la quitte avant que le tableau ne démarre son propre lasso
+            Ink.PreviewStylusDown += delegate(object sender, StylusDownEventArgs e)
+            {
+                if (MouseMode || CurrentTool != Tool.Select || !HasSelection) return;
+                if (!SelectionHit(e.GetPosition(Ink))) { ClearSelection(); Ink.EditingMode = InkCanvasEditingMode.None; }
+            };
             // écrire ou toucher le tableau referme le panneau ouvert à côté de la barre
             Ink.PreviewMouseDown += delegate { if (Bar != null) Bar.CloseFlyout(); };
             Ink.PreviewStylusDown += delegate { if (Bar != null) Bar.CloseFlyout(); };
@@ -421,6 +452,8 @@ namespace FoadPen
             {
                 case Tool.Pen:
                     Ink.EditingMode = InkCanvasEditingMode.Ink;
+                    Ink.UseCustomCursor = true;
+                    Ink.Cursor = TipCursor(PenColor, PenSize, PenSize, false);
                     break;
                 case Tool.Highlighter:
                     da.IsHighlighter = true;
@@ -429,12 +462,16 @@ namespace FoadPen
                     da.Width = PenSize * 1.6;
                     da.Height = PenSize * 4 + 6;
                     Ink.EditingMode = InkCanvasEditingMode.Ink;
+                    Ink.UseCustomCursor = true;
+                    Ink.Cursor = TipCursor(PenColor, da.Width, da.Height, true);
                     break;
                 case Tool.Laser:
                     da.Color = Color.FromRgb(255, 30, 30);
                     da.Width = 6; da.Height = 6;
                     da.IgnorePressure = true;
                     Ink.EditingMode = InkCanvasEditingMode.Ink;
+                    Ink.UseCustomCursor = true;
+                    Ink.Cursor = TipCursor(da.Color, 8, 8, false);
                     break;
                 case Tool.Eraser:
                     double s = PenSize * 5 + 14;
@@ -442,7 +479,10 @@ namespace FoadPen
                     Ink.EditingMode = InkCanvasEditingMode.EraseByPoint;
                     break;
                 case Tool.Select:
-                    Ink.EditingMode = InkCanvasEditingMode.Select;
+                    // lasso dessiné par Foad Pen ; le mode Sélection du tableau ne sert qu'une fois l'élément choisi
+                    Ink.EditingMode = InkCanvasEditingMode.None;
+                    Ink.UseCustomCursor = true;
+                    Ink.Cursor = Cursors.Cross;
                     break;
                 case Tool.Text:
                     Ink.UseCustomCursor = true;
@@ -826,13 +866,7 @@ namespace FoadPen
         List<object[]> Snapshot(List<object[]> like)
         {
             List<object[]> l = new List<object[]>();
-            if (like == null)
-            {
-                foreach (Stroke s in Ink.GetSelectedStrokes())
-                    l.Add(new object[] { s, s.StylusPoints.Clone(), s.DrawingAttributes.Clone() });
-                foreach (UIElement e in Ink.GetSelectedElements())
-                    l.Add(new object[] { e, ElemRect(e) });
-            }
+            if (like == null) return SnapshotOf(Ink.GetSelectedStrokes(), Ink.GetSelectedElements());
             else
             {
                 foreach (object[] o in like)
@@ -842,6 +876,14 @@ namespace FoadPen
                     else l.Add(new object[] { o[0], ElemRect((UIElement)o[0]) });
                 }
             }
+            return l;
+        }
+
+        static List<object[]> SnapshotOf(IEnumerable<Stroke> strokes, IEnumerable<UIElement> elems)
+        {
+            List<object[]> l = new List<object[]>();
+            foreach (Stroke s in strokes) l.Add(new object[] { s, s.StylusPoints.Clone(), s.DrawingAttributes.Clone() });
+            foreach (UIElement e in elems) l.Add(new object[] { e, ElemRect(e) });
             return l;
         }
 
@@ -1112,7 +1154,7 @@ namespace FoadPen
             Push(ElemChange(new List<UIElement> { v }, new List<UIElement>()));
             CurrentTool = Tool.Select;
             ApplyTool();
-            try { Ink.Select(new StrokeCollection(), new UIElement[] { v }); } catch (Exception ex) { Log.Error("Sélection", ex); }
+            SelectItems(new List<Stroke>(), new List<UIElement> { v });
             Refresh();
             if (Bar != null) Bar.Flash("Faites glisser l'élément ou ses poignées, puis choisissez un outil");
         }
@@ -1144,10 +1186,254 @@ namespace FoadPen
             return null;
         }
 
+        // ============================ Sélection au lasso ============================
+        bool SelectionHit(Point p)
+        {
+            Rect b = Ink.GetSelectionBounds();
+            if (b.IsEmpty) return false;
+            b.Inflate(14, 14);   // poignées de redimensionnement comprises
+            return b.Contains(p);
+        }
+
+        /// <summary>Appui avec l'outil Sélection : vrai si Foad Pen prend le geste en charge.</summary>
+        bool SelectDown(Point p)
+        {
+            if (HasSelection)
+            {
+                if (SelectionHit(p)) return false;   // déplacement ou redimensionnement par le tableau
+                ClearSelection();
+            }
+            Ink.EditingMode = InkCanvasEditingMode.None;
+            lassoPts = new List<Point> { p };
+            lassoLen = 0;
+            lassoMoving = false;
+            lassoLine = new Polyline();
+            lassoLine.Stroke = new SolidColorBrush(SelColor);
+            lassoLine.StrokeThickness = 2;
+            lassoLine.StrokeDashArray = new DoubleCollection(new double[] { 4, 3 });
+            lassoLine.Fill = new SolidColorBrush(Color.FromArgb(0x22, SelColor.R, SelColor.G, SelColor.B));
+            lassoLine.IsHitTestVisible = false;
+            lassoLine.Points.Add(p);
+            navLayer.Children.Add(lassoLine);
+            Ink.CaptureMouse();
+            return true;
+        }
+
+        void LassoMove(Point p)
+        {
+            if (lassoMoving)
+            {
+                Vector v = p - moveLast;
+                moveLast = p;
+                MoveItems(moveStrokes, moveElems, v);
+                Canvas.SetLeft(moveBox, Canvas.GetLeft(moveBox) + v.X);
+                Canvas.SetTop(moveBox, Canvas.GetTop(moveBox) + v.Y);
+                return;
+            }
+            double d = (p - lassoPts[lassoPts.Count - 1]).Length;
+            if (d < 2) return;
+            lassoLen += d;
+            lassoPts.Add(p);
+            lassoLine.Points.Add(p);
+            // boucle refermée : le contenu entouré suit aussitôt le doigt ou le stylet
+            if (lassoLen > 150 && (p - lassoPts[0]).Length < 30)
+            {
+                List<Stroke> ss; List<UIElement> es;
+                HitLasso(lassoPts, out ss, out es);
+                if (ss.Count + es.Count == 0) return;
+                moveStrokes = ss;
+                moveElems = es;
+                selSnapshot = SnapshotOf(ss, es);
+                lassoMoving = true;
+                moveLast = p;
+                lassoLine.Visibility = Visibility.Collapsed;
+                Rect r = ItemsBounds(ss, es);
+                r.Inflate(6, 6);
+                moveBox = new Rectangle();
+                moveBox.Width = r.Width;
+                moveBox.Height = r.Height;
+                moveBox.Stroke = new SolidColorBrush(SelColor);
+                moveBox.StrokeThickness = 2;
+                moveBox.StrokeDashArray = new DoubleCollection(new double[] { 4, 3 });
+                moveBox.Fill = new SolidColorBrush(Color.FromArgb(0x18, SelColor.R, SelColor.G, SelColor.B));
+                moveBox.IsHitTestVisible = false;
+                Canvas.SetLeft(moveBox, r.X);
+                Canvas.SetTop(moveBox, r.Y);
+                navLayer.Children.Add(moveBox);
+            }
+        }
+
+        void LassoUp(Point p)
+        {
+            List<Point> pts = lassoPts;
+            lassoPts = null;
+            if (lassoLine != null) { navLayer.Children.Remove(lassoLine); lassoLine = null; }
+            if (moveBox != null) { navLayer.Children.Remove(moveBox); moveBox = null; }
+            if (Ink.IsMouseCaptured) Ink.ReleaseMouseCapture();
+            if (pts == null) return;
+            List<Stroke> ss; List<UIElement> es;
+            if (lassoMoving)
+            {
+                lassoMoving = false;
+                PushSnapshotChange();
+                ss = moveStrokes; es = moveElems;
+                moveStrokes = null; moveElems = null;
+            }
+            else if (lassoLen < 10)
+            {
+                // simple toucher : l'élément ou le trait touché
+                ss = new List<Stroke>(); es = new List<UIElement>();
+                IInputElement hit = Ink.InputHitTest(p);
+                UIElement el = FindElement(hit);
+                if (el != null && el != editingBox) es.Add(el);
+                else ss = Ink.Strokes.HitTest(p, 16).Where(s => !laser.ContainsKey(s)).ToList();
+            }
+            else HitLasso(pts, out ss, out es);
+            SelectItems(ss, es);
+        }
+
+        void HitLasso(List<Point> pts, out List<Stroke> ss, out List<UIElement> es)
+        {
+            ss = Ink.Strokes.HitTest(pts, 60).Where(s => !laser.ContainsKey(s)).ToList();
+            es = new List<UIElement>();
+            if (pts.Count < 3) return;
+            StreamGeometry g = new StreamGeometry();
+            using (StreamGeometryContext c = g.Open())
+            {
+                c.BeginFigure(pts[0], true, true);
+                c.PolyLineTo(pts.Skip(1).ToList(), true, false);
+            }
+            foreach (UIElement u in Ink.Children)
+            {
+                if (u == editingBox) continue;
+                Rect r = ElemBounds(u);
+                if (g.FillContains(new Point(r.X + r.Width / 2, r.Y + r.Height / 2))) es.Add(u);
+            }
+        }
+
+        static Rect ElemBounds(UIElement u)
+        {
+            double x = InkCanvas.GetLeft(u), y = InkCanvas.GetTop(u);
+            if (double.IsNaN(x)) x = 0;
+            if (double.IsNaN(y)) y = 0;
+            return new Rect(x, y, u.RenderSize.Width, u.RenderSize.Height);
+        }
+
+        static Rect ItemsBounds(List<Stroke> ss, List<UIElement> es)
+        {
+            Rect r = Rect.Empty;
+            foreach (Stroke s in ss) r.Union(s.GetBounds());
+            foreach (UIElement u in es) r.Union(ElemBounds(u));
+            return r;
+        }
+
+        static void MoveItems(List<Stroke> ss, List<UIElement> es, Vector v)
+        {
+            Matrix m = Matrix.Identity;
+            m.Translate(v.X, v.Y);
+            foreach (Stroke s in ss) s.Transform(m, false);
+            foreach (UIElement u in es)
+            {
+                double x = InkCanvas.GetLeft(u), y = InkCanvas.GetTop(u);
+                InkCanvas.SetLeft(u, (double.IsNaN(x) ? 0 : x) + v.X);
+                InkCanvas.SetTop(u, (double.IsNaN(y) ? 0 : y) + v.Y);
+            }
+        }
+
+        void SelectItems(List<Stroke> ss, List<UIElement> es)
+        {
+            if (ss.Count + es.Count == 0) { Refresh(); return; }
+            try
+            {
+                Ink.EditingMode = InkCanvasEditingMode.Select;
+                Ink.UseCustomCursor = false;
+                Ink.Select(new StrokeCollection(ss), es);
+            }
+            catch (Exception ex) { Log.Error("Sélection", ex); }
+            Refresh();
+        }
+
+        // ============================ Curseur du stylo ============================
+        /// <summary>Curseur à la couleur et à la taille de la pointe, lisible sur fond clair comme sombre.</summary>
+        Cursor TipCursor(Color c, double w, double h, bool flat)
+        {
+            double scale = 1;
+            PresentationSource src = PresentationSource.FromVisual(this);
+            if (src != null && src.CompositionTarget != null) scale = src.CompositionTarget.TransformToDevice.M11;
+            double tw = Math.Max(w, 4) * scale, th = Math.Max(h, 4) * scale;
+            int size = (int)Math.Ceiling(Math.Max(tw, th) + 8 * scale);
+            if (size < 16) size = 16;
+            if (size > 128) size = 128;
+            tw = Math.Min(tw, size - 6); th = Math.Min(th, size - 6);
+            string key = c.ToString() + "|" + size + "|" + Math.Round(tw, 1) + "|" + Math.Round(th, 1) + "|" + flat;
+            Cursor cur;
+            if (cursorCache.TryGetValue(key, out cur)) return cur;
+            try
+            {
+                DrawingVisual dv = new DrawingVisual();
+                using (DrawingContext dc = dv.RenderOpen())
+                {
+                    Point ctr = new Point(size / 2.0, size / 2.0);
+                    Rect tip = new Rect(ctr.X - tw / 2, ctr.Y - th / 2, tw, th);
+                    Brush fill = new SolidColorBrush(flat ? Color.FromArgb(0xB0, c.R, c.G, c.B) : c);
+                    Pen dark = new Pen(new SolidColorBrush(Color.FromArgb(0xC0, 0, 0, 0)), 3 * scale);
+                    Pen light = new Pen(Brushes.White, 1.5 * scale);
+                    if (flat)
+                    {
+                        dc.DrawRoundedRectangle(null, dark, tip, 2, 2);
+                        dc.DrawRoundedRectangle(fill, light, tip, 2, 2);
+                    }
+                    else
+                    {
+                        dc.DrawEllipse(null, dark, ctr, tw / 2, th / 2);
+                        dc.DrawEllipse(fill, light, ctr, tw / 2, th / 2);
+                    }
+                }
+                RenderTargetBitmap rtb = new RenderTargetBitmap(size, size, 96, 96, PixelFormats.Pbgra32);
+                rtb.Render(dv);
+                FormatConvertedBitmap bgra = new FormatConvertedBitmap(rtb, PixelFormats.Bgra32, null, 0);
+                byte[] px = new byte[size * size * 4];
+                bgra.CopyPixels(px, size * 4, 0);
+                cur = new Cursor(new MemoryStream(CurBytes(px, size, size / 2, size / 2)));
+            }
+            catch (Exception ex)
+            {
+                Log.Error("Curseur", ex);
+                cur = Cursors.Pen;
+            }
+            cursorCache[key] = cur;
+            return cur;
+        }
+
+        /// <summary>Fichier .cur (une image 32 bits avec transparence) à partir de pixels BGRA de haut en bas.</summary>
+        static byte[] CurBytes(byte[] px, int size, int hx, int hy)
+        {
+            int maskRow = ((size + 31) / 32) * 4;
+            int imgLen = 40 + size * size * 4 + maskRow * size;
+            MemoryStream ms = new MemoryStream();
+            BinaryWriter w = new BinaryWriter(ms);
+            w.Write((short)0); w.Write((short)2); w.Write((short)1);
+            w.Write((byte)(size >= 256 ? 0 : size)); w.Write((byte)(size >= 256 ? 0 : size));
+            w.Write((byte)0); w.Write((byte)0);
+            w.Write((short)hx); w.Write((short)hy);
+            w.Write(imgLen); w.Write(22);
+            w.Write(40); w.Write(size); w.Write(size * 2); w.Write((short)1); w.Write((short)32);
+            w.Write(0); w.Write(size * size * 4 + maskRow * size); w.Write(0); w.Write(0); w.Write(0); w.Write(0);
+            for (int y = size - 1; y >= 0; y--) w.Write(px, y * size * 4, size * 4);
+            w.Write(new byte[maskRow * size]);
+            w.Flush();
+            return ms.ToArray();
+        }
+
         // ==================== Clics : formes, texte, gomme ====================
         void InkDown(object sender, MouseButtonEventArgs e)
         {
             if (MouseMode) return;
+            if (CurrentTool == Tool.Select)
+            {
+                if (SelectDown(e.GetPosition(Ink))) e.Handled = true;
+                return;
+            }
             if (CurrentTool == Tool.Eraser)
             {
                 UIElement el = FindElement(e.OriginalSource);
@@ -1180,6 +1466,7 @@ namespace FoadPen
 
         void ShapeMove(object sender, MouseEventArgs e)
         {
+            if (lassoPts != null) { LassoMove(e.GetPosition(Ink)); e.Handled = true; return; }
             if (shapeStrokes == null) return;
             UpdateShape(e.GetPosition(Ink));
             e.Handled = true;
@@ -1187,6 +1474,7 @@ namespace FoadPen
 
         void ShapeUp(object sender, MouseButtonEventArgs e)
         {
+            if (lassoPts != null) { LassoUp(e.GetPosition(Ink)); e.Handled = true; return; }
             if (shapeStrokes == null) return;
             Point p = e.GetPosition(Ink);
             UpdateShape(p);

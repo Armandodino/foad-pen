@@ -222,7 +222,7 @@ namespace FoadPen
                 new[] { "highlighter", "Surligneur", "Trait large et transparent pour mettre en valeur." },
                 new[] { "laser", "Laser", "Pour montrer : le trait s'efface seul." },
                 new[] { "eraser", "Gomme", "Efface la zone touchée, ou l'objet touché." },
-                new[] { "select", "Sélection", "Entourez ou touchez pour déplacer et agrandir." },
+                new[] { "select", "Sélection", "Entourez : en refermant la boucle sans lever le doigt, le contenu suit aussitôt. Un toucher choisit un élément." },
                 new[] { "shapes", "Formes", "Lignes, flèches, rectangle, ellipse, triangle, repère." },
                 new[] { "text", "Texte", "Touchez puis tapez. Entrée pour valider." },
                 new[] { "halo", "Halo", "Un cercle jaune suit le curseur." },

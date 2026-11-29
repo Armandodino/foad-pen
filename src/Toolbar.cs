@@ -143,7 +143,7 @@ namespace FoadPen
             WrapPanel tools = Wrap();
             tools.Children.Add(ToolBtn(Tool.Laser, "laser", "Laser", "Pointeur laser : l'encre disparaît toute seule" + ov.KeyHint("laser")));
             tools.Children.Add(ToolBtn(Tool.Eraser, "eraser", "Gomme", "Gomme (touchez un texte, une formule ou un schéma pour l'enlever)" + ov.KeyHint("gomme")));
-            tools.Children.Add(ToolBtn(Tool.Select, "select", "Sélection", "Sélection : entourez pour déplacer, agrandir ou supprimer"));
+            tools.Children.Add(ToolBtn(Tool.Select, "select", "Sélection", "Sélection : entourez, refermez la boucle et déplacez sans lever le doigt"));
             shapesBtn = Btn("arrow", "Formes", "Formes : ligne, flèche, rectangle, cercle, repère…", true, null);
             shapesBtn.Click += delegate { ToggleFlyout("formes", shapesBtn); };
             tools.Children.Add(shapesBtn);
