@@ -39,15 +39,15 @@ jobs:
         run: |
           $fw  = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
           $wpf = "$fw\WPF"
-          $args = @('/nologo','/target:winexe','/optimize+','/codepage:65001','/out:FoadPen.exe',
+          $cscArgs = @('/nologo','/target:winexe','/optimize+','/codepage:65001','/out:FoadPen.exe',
                     '/win32icon:assets\FoadPen.ico',
                     "/r:$wpf\PresentationCore.dll", "/r:$wpf\PresentationFramework.dll",
                     "/r:$wpf\WindowsBase.dll", "/r:$fw\System.Xaml.dll",
                     '/r:System.dll','/r:System.Core.dll','/r:System.Xml.dll',
                     '/resource:assets\logo.png,FoadPen.logo.png',
                     '/resource:assets\logo_small.png,FoadPen.logo_small.png')
-          Get-ChildItem assets\schemas\*.svg | Sort-Object Name | ForEach-Object { $args += "/resource:assets\schemas\$($_.Name),FoadPen.schemas.$($_.Name)" }
-          Get-ChildItem src\*.cs | Sort-Object Name | ForEach-Object { $args += $_.FullName }
+          Get-ChildItem assets\schemas\*.svg | Sort-Object Name | ForEach-Object { $cscArgs += "/resource:assets\schemas\$($_.Name),FoadPen.schemas.$($_.Name)" }
+          Get-ChildItem src\*.cs | Sort-Object Name | ForEach-Object { $cscArgs += $_.FullName }
           & "$fw\csc.exe" @args
           if ($LASTEXITCODE -ne 0 -or !(Test-Path FoadPen.exe)) { throw "La compilation a échoué" }
           (Get-Item FoadPen.exe).VersionInfo | Format-List ProductName, FileVersion, CompanyName, LegalCopyright
