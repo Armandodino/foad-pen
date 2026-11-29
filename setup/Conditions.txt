@@ -1,0 +1,20 @@
+﻿CONDITIONS D'UTILISATION DE FOAD PEN
+
+Foad Pen est un outil d'annotation à l'écran et de tableau numérique conçu pour les cours en ligne de la Formation Ouverte et à Distance (FOAD) de l'Université Jean Lorougnon Guédé (UJLoG), Daloa, Côte d'Ivoire.
+
+1. Propriété
+Foad Pen est la propriété de la FOAD de l'Université Jean Lorougnon Guédé (UJLoG). Conception et développement : Armando ANZAN. © 2026 FOAD UJLoG. Tous droits réservés.
+
+2. Usage autorisé
+L'installation et l'utilisation sont autorisées pour les enseignants, tuteurs, apprenants et personnels de l'UJLoG, dans le cadre des activités pédagogiques de l'université. Toute diffusion en dehors de ce cadre nécessite l'accord de la FOAD UJLoG.
+
+3. Données
+Foad Pen fonctionne entièrement sur votre ordinateur. Vos annotations, captures, cours enregistrés et schémas personnels restent sur ce poste (dossier « Foad Pen » du Bureau et dossier des réglages de l'utilisateur). Aucune donnée n'est envoyée à l'extérieur. Si les mises à jour automatiques sont activées par la FOAD, Foad Pen consulte uniquement l'adresse de mise à jour de l'université pour connaître le numéro de la dernière version.
+
+4. Mises à jour
+Les nouvelles versions s'installent par-dessus la version existante, sans désinstallation et sans perte de vos cours ni de vos réglages.
+
+5. Garantie
+Foad Pen est fourni en l'état, sans garantie d'aucune sorte. La FOAD UJLoG et l'auteur ne sauraient être tenus responsables d'un dommage résultant de son utilisation.
+
+En cliquant sur « J'accepte », vous acceptez ces conditions.

@@ -1,0 +1,7 @@
+# Fichiers de construction
+setup/stage/
+setup/*.exe
+build/
+FoadPen.exe
+__pycache__/
+*.pyc

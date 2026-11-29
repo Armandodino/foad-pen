@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+<title>Bilan hydrologique</title>
+<rect x="0" y="0" width="800" height="560" fill="#E3F2FD"/>
+<text x="24" y="38" font-size="24" text-anchor="start" font-weight="bold" fill="#1B5E20">Bilan hydrologique d'un bassin versant</text>
+<polygon points="0,300 5.7,297.9 12.8,294.9 21.1,291.3 30.4,287.2 40.5,282.9 51.2,278.4 62.5,274.1 74.1,270 85.8,266.4 97.5,263.4 108.9,261.2 120,260 130.9,259.8 141.9,260.4 153.1,261.7 164.4,263.5 175.9,265.8 187.5,268.4 199.2,271.3 211.1,274.3 223.1,277.2 235.3,280.1 247.6,282.7 260,285 272.6,287.1 285.3,289.2 298.1,291.2 311.1,293.3 324.2,295.4 337.5,297.5 350.9,299.6 364.4,301.7 378.1,303.8 391.9,305.8 405.9,307.9 420,310 434.2,312.1 448.6,314.3 463.1,316.6 477.8,318.9 492.6,321.2 507.5,323.4 522.6,325.6 537.8,327.8 553.1,329.8 568.6,331.7 584.2,333.4 600,335 616.6,336.4 634.5,337.7 653.3,338.8 672.6,339.8 692,340.7 711.2,341.6 729.8,342.3 747.4,343 763.6,343.6 778,344.1 790.3,344.6 800,345 800,560 0,560" fill="#A1887F" stroke-linejoin="round"/>
+<polygon points="0,420 800,450 800,500 0,470" fill="#90CAF9" stroke-linejoin="round"/>
+<path d="M 0 300 C 20 293.3 76.7 262.5 120 260 C 163.3 257.5 210 276.7 260 285 C 310 293.3 363.3 301.7 420 310 C 476.7 318.3 536.7 329.2 600 335 C 663.3 340.8 766.7 343.3 800 345" fill="none" stroke="#558B2F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="170" cy="113" r="30" fill="#FFFFFF"/>
+<circle cx="205" cy="95" r="40" fill="#FFFFFF"/>
+<circle cx="250" cy="105" r="34" fill="#FFFFFF"/>
+<circle cx="284" cy="117" r="24" fill="#FFFFFF"/>
+<circle cx="228" cy="121" r="30" fill="#FFFFFF"/>
+<line x1="170" y1="150" x2="160" y2="185" stroke="#1E88E5" stroke-width="2" stroke-linecap="round"/>
+<line x1="185" y1="150" x2="175" y2="185" stroke="#1E88E5" stroke-width="2" stroke-linecap="round"/>
+<line x1="200" y1="150" x2="190" y2="185" stroke="#1E88E5" stroke-width="2" stroke-linecap="round"/>
+<line x1="215" y1="150" x2="205" y2="185" stroke="#1E88E5" stroke-width="2" stroke-linecap="round"/>
+<line x1="230" y1="150" x2="220" y2="185" stroke="#1E88E5" stroke-width="2" stroke-linecap="round"/>
+<line x1="245" y1="150" x2="235" y2="185" stroke="#1E88E5" stroke-width="2" stroke-linecap="round"/>
+<line x1="260" y1="150" x2="250" y2="185" stroke="#1E88E5" stroke-width="2" stroke-linecap="round"/>
+<line x1="275" y1="150" x2="265" y2="185" stroke="#1E88E5" stroke-width="2" stroke-linecap="round"/>
+<line x1="220" y1="190" x2="220" y2="240.6" stroke="#0D47A1" stroke-width="5" stroke-linecap="round"/>
+<polygon points="220,255 212.2,238.8 227.8,238.8" fill="#0D47A1" stroke-linejoin="round"/>
+<text x="250" y="222" font-size="18" text-anchor="start" font-weight="bold" fill="#0D47A1">P  précipitations</text>
+<path d="M 470 300 C 468.7 293.3 460.7 273.3 462 260 C 463.3 246.7 476.7 235 478 220 C 479.3 205 471.3 178.3 470 170" fill="none" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="470,170 476.8,179.9 466.6,181.5" fill="#2E7D32" stroke-linejoin="round"/>
+<path d="M 510 300 C 508.7 293.3 500.7 273.3 502 260 C 503.3 246.7 516.7 235 518 220 C 519.3 205 511.3 178.3 510 170" fill="none" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="510,170 516.8,179.9 506.6,181.5" fill="#2E7D32" stroke-linejoin="round"/>
+<path d="M 550 300 C 548.7 293.3 540.7 273.3 542 260 C 543.3 246.7 556.7 235 558 220 C 559.3 205 551.3 178.3 550 170" fill="none" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="550,170 556.8,179.9 546.6,181.5" fill="#2E7D32" stroke-linejoin="round"/>
+<text x="580" y="200" font-size="20" text-anchor="start" font-weight="bold" fill="#2E7D32">ETR</text>
+<text x="580" y="222" font-size="13" text-anchor="start" fill="#2E7D32">évapotranspiration réelle</text>
+<path d="M 130 248 C 158.3 251.7 241.7 261.3 300 270 C 358.3 278.7 413.3 290 480 300 C 546.7 310 663.3 325 700 330" fill="none" stroke="#0D47A1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="700,330 682.9,335.5 685,320.1" fill="#0D47A1" stroke-linejoin="round"/>
+<text x="600" y="300" font-size="17" text-anchor="start" font-weight="bold" fill="#0D47A1">R  ruissellement</text>
+<line x1="300" y1="300" x2="300" y2="397.2" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+<polygon points="300,410 293.1,395.6 306.9,395.6" fill="#FFFFFF" stroke-linejoin="round"/>
+<line x1="360" y1="300" x2="360" y2="397.2" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+<polygon points="360,410 353.1,395.6 366.9,395.6" fill="#FFFFFF" stroke-linejoin="round"/>
+<text x="380" y="372" font-size="17" text-anchor="start" font-weight="bold" fill="#FFFFFF">I  infiltration</text>
+<text x="40" y="452" font-size="16" text-anchor="start" font-weight="bold" fill="#0D47A1">ΔS  variation des réserves (sol, nappes, lacs)</text>
+<rect x="150" y="500" width="500" height="46" rx="10" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="400" y="532" font-size="24" text-anchor="middle" font-weight="bold" fill="#0D47A1">P = ETR + R + I + ΔS</text>
+</svg>

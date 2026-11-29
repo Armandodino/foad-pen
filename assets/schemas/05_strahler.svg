@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+<title>Hiérarchisation de Strahler</title>
+<rect x="0" y="0" width="800" height="560" fill="#FFFFFF"/>
+<text x="24" y="38" font-size="24" text-anchor="start" font-weight="bold" fill="#1B5E20">Hiérarchisation du réseau — méthode de Strahler</text>
+<path d="M 360 532 C 306.7 533.7 260 503.7 220 470 C 180 436.3 136.7 381.7 120 330 C 103.3 278.3 106.7 202.3 120 160 C 133.3 117.7 156.7 91.3 200 76 C 243.3 60.7 320 67.3 380 68 C 440 68.7 513.3 66.3 560 80 C 606.7 93.7 645 110 660 150 C 675 190 670 268.3 650 320 C 630 371.7 588.3 424.7 540 460 C 491.7 495.3 413.3 530.3 360 532 Z" fill="#F1F8E9" stroke="#D32F2F" stroke-width="2.5" stroke-dasharray="10 6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 190 200 C 185 191.7 166.7 166.7 160 150 C 153.3 133.3 151.7 108.3 150 100" fill="none" stroke="#64B5F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 190 200 C 194.2 191.7 206.7 165.3 215 150 C 223.3 134.7 235.8 115 240 108" fill="none" stroke="#64B5F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 318 205 C 315 195.8 304.7 165.8 300 150 C 295.3 134.2 291.7 116.7 290 110" fill="none" stroke="#64B5F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 318 205 C 323.3 197.5 341.7 174.5 350 160 C 358.3 145.5 365 125 368 118" fill="none" stroke="#64B5F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 430 190 C 425.8 181.7 408 155 405 140 C 402 125 410.8 106.7 412 100" fill="none" stroke="#64B5F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 430 190 C 435.8 182.5 456.3 158.7 465 145 C 473.7 131.3 479.2 114.2 482 108" fill="none" stroke="#64B5F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 560 205 C 556.7 195.8 542 166.2 540 150 C 538 133.8 546.7 115 548 108" fill="none" stroke="#64B5F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 560 205 C 567.5 197.5 593.7 173.3 605 160 C 616.3 146.7 624.2 130.8 628 125" fill="none" stroke="#64B5F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 226 286 C 218.3 288.3 194.3 295.7 180 300 C 165.7 304.3 146.7 310 140 312" fill="none" stroke="#64B5F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 510 288 C 519.2 290 548.3 298.7 565 300 C 581.7 301.3 602.5 296.7 610 296" fill="none" stroke="#64B5F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 395 405 C 402.5 410.8 425.8 432.2 440 440 C 454.2 447.8 473.3 450 480 452" fill="none" stroke="#64B5F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 363 480 C 352.5 482 318.8 491 300 492 C 281.2 493 258.3 487 250 486" fill="none" stroke="#64B5F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 255 330 C 248.3 320 225.8 291.7 215 270 C 204.2 248.3 194.2 211.7 190 200" fill="none" stroke="#1E88E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 255 330 C 263.3 320 294.5 290.8 305 270 C 315.5 249.2 315.8 215.8 318 205" fill="none" stroke="#1E88E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 468 320 C 463.3 308.3 446.3 271.7 440 250 C 433.7 228.3 431.7 200 430 190" fill="none" stroke="#1E88E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 468 320 C 478.3 311.7 514.7 289.2 530 270 C 545.3 250.8 555 215.8 560 205" fill="none" stroke="#1E88E5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 360 430 C 350 423.3 317.5 406.7 300 390 C 282.5 373.3 262.5 340 255 330" fill="none" stroke="#1565C0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 360 430 C 370 421.7 402 398.3 420 380 C 438 361.7 460 330 468 320" fill="none" stroke="#1565C0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 360 520 C 361.3 511.7 368 485 368 470 C 368 455 361.3 436.7 360 430" fill="none" stroke="#0D47A1" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="368" cy="470" r="11" fill="#FFFFFF" stroke="#0D47A1" stroke-width="2"/>
+<text x="368" y="475" font-size="13" text-anchor="middle" font-weight="bold" fill="#0D47A1">4</text>
+<circle cx="300" cy="390" r="11" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="300" y="395" font-size="13" text-anchor="middle" font-weight="bold" fill="#1565C0">3</text>
+<circle cx="420" cy="380" r="11" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="420" y="385" font-size="13" text-anchor="middle" font-weight="bold" fill="#1565C0">3</text>
+<circle cx="215" cy="270" r="11" fill="#FFFFFF" stroke="#1E88E5" stroke-width="2"/>
+<text x="215" y="275" font-size="13" text-anchor="middle" font-weight="bold" fill="#1E88E5">2</text>
+<circle cx="305" cy="270" r="11" fill="#FFFFFF" stroke="#1E88E5" stroke-width="2"/>
+<text x="305" y="275" font-size="13" text-anchor="middle" font-weight="bold" fill="#1E88E5">2</text>
+<circle cx="160" cy="150" r="11" fill="#FFFFFF" stroke="#64B5F6" stroke-width="2"/>
+<text x="160" y="155" font-size="13" text-anchor="middle" font-weight="bold" fill="#64B5F6">1</text>
+<circle cx="215" cy="150" r="11" fill="#FFFFFF" stroke="#64B5F6" stroke-width="2"/>
+<text x="215" y="155" font-size="13" text-anchor="middle" font-weight="bold" fill="#64B5F6">1</text>
+<circle cx="300" cy="150" r="11" fill="#FFFFFF" stroke="#64B5F6" stroke-width="2"/>
+<text x="300" y="155" font-size="13" text-anchor="middle" font-weight="bold" fill="#64B5F6">1</text>
+<circle cx="350" cy="160" r="11" fill="#FFFFFF" stroke="#64B5F6" stroke-width="2"/>
+<text x="350" y="165" font-size="13" text-anchor="middle" font-weight="bold" fill="#64B5F6">1</text>
+<circle cx="440" cy="250" r="11" fill="#FFFFFF" stroke="#1E88E5" stroke-width="2"/>
+<text x="440" y="255" font-size="13" text-anchor="middle" font-weight="bold" fill="#1E88E5">2</text>
+<circle cx="530" cy="270" r="11" fill="#FFFFFF" stroke="#1E88E5" stroke-width="2"/>
+<text x="530" y="275" font-size="13" text-anchor="middle" font-weight="bold" fill="#1E88E5">2</text>
+<circle cx="405" cy="140" r="11" fill="#FFFFFF" stroke="#64B5F6" stroke-width="2"/>
+<text x="405" y="145" font-size="13" text-anchor="middle" font-weight="bold" fill="#64B5F6">1</text>
+<circle cx="465" cy="145" r="11" fill="#FFFFFF" stroke="#64B5F6" stroke-width="2"/>
+<text x="465" y="150" font-size="13" text-anchor="middle" font-weight="bold" fill="#64B5F6">1</text>
+<circle cx="540" cy="150" r="11" fill="#FFFFFF" stroke="#64B5F6" stroke-width="2"/>
+<text x="540" y="155" font-size="13" text-anchor="middle" font-weight="bold" fill="#64B5F6">1</text>
+<circle cx="605" cy="160" r="11" fill="#FFFFFF" stroke="#64B5F6" stroke-width="2"/>
+<text x="605" y="165" font-size="13" text-anchor="middle" font-weight="bold" fill="#64B5F6">1</text>
+<circle cx="180" cy="300" r="11" fill="#FFFFFF" stroke="#64B5F6" stroke-width="2"/>
+<text x="180" y="305" font-size="13" text-anchor="middle" font-weight="bold" fill="#64B5F6">1</text>
+<circle cx="565" cy="300" r="11" fill="#FFFFFF" stroke="#64B5F6" stroke-width="2"/>
+<text x="565" y="305" font-size="13" text-anchor="middle" font-weight="bold" fill="#64B5F6">1</text>
+<circle cx="440" cy="440" r="11" fill="#FFFFFF" stroke="#64B5F6" stroke-width="2"/>
+<text x="440" y="445" font-size="13" text-anchor="middle" font-weight="bold" fill="#64B5F6">1</text>
+<circle cx="300" cy="492" r="11" fill="#FFFFFF" stroke="#64B5F6" stroke-width="2"/>
+<text x="300" y="497" font-size="13" text-anchor="middle" font-weight="bold" fill="#64B5F6">1</text>
+<circle cx="360" cy="520" r="8" fill="#FFFFFF" stroke="#0D47A1" stroke-width="3"/>
+<text x="374" y="546" font-size="14" text-anchor="start" font-weight="bold" fill="#0D47A1">Exutoire</text>
+<rect x="590" y="380" width="196" height="160" rx="8" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="1"/>
+<text x="602" y="404" font-size="15" text-anchor="start" font-weight="bold" fill="#263238">Règles</text>
+<text x="606" y="428" font-size="14" text-anchor="start" fill="#263238">Source : ordre 1</text>
+<text x="606" y="448" font-size="14" text-anchor="start" fill="#263238">1 + 1 → 2</text>
+<text x="606" y="468" font-size="14" text-anchor="start" fill="#263238">2 + 1 → 2</text>
+<text x="606" y="488" font-size="14" text-anchor="start" fill="#263238">2 + 2 → 3</text>
+<text x="606" y="508" font-size="14" text-anchor="start" fill="#263238">n + n → n + 1</text>
+<text x="606" y="528" font-size="14" text-anchor="start" fill="#263238">n + m → max(n, m)</text>
+<rect x="14" y="400" width="150" height="126" rx="8" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="1" fill-opacity="0.92"/>
+<text x="26" y="421" font-size="14" text-anchor="start" font-weight="bold" fill="#263238">Ordres</text>
+<line x1="26" y1="437" x2="58" y2="437" stroke="#64B5F6" stroke-width="3" stroke-linecap="round"/>
+<text x="68" y="442" font-size="13" text-anchor="start" fill="#263238">Ordre 1</text>
+<line x1="26" y1="461" x2="58" y2="461" stroke="#1E88E5" stroke-width="3" stroke-linecap="round"/>
+<text x="68" y="466" font-size="13" text-anchor="start" fill="#263238">Ordre 2</text>
+<line x1="26" y1="485" x2="58" y2="485" stroke="#1565C0" stroke-width="3" stroke-linecap="round"/>
+<text x="68" y="490" font-size="13" text-anchor="start" fill="#263238">Ordre 3</text>
+<line x1="26" y1="509" x2="58" y2="509" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/>
+<text x="68" y="514" font-size="13" text-anchor="start" fill="#263238">Ordre 4</text>
+</svg>

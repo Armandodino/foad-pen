@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+<title>Hydrogramme de crue</title>
+<rect x="0" y="0" width="800" height="560" fill="#FFFFFF"/>
+<text x="24" y="38" font-size="24" text-anchor="start" font-weight="bold" fill="#1B5E20">Hydrogramme de crue et hyétogramme</text>
+<line x1="155" y1="470" x2="155" y2="185" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<line x1="220" y1="470" x2="220" y2="185" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<line x1="285" y1="470" x2="285" y2="185" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<line x1="350" y1="470" x2="350" y2="185" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<line x1="415" y1="470" x2="415" y2="185" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<line x1="480" y1="470" x2="480" y2="185" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<line x1="545" y1="470" x2="545" y2="185" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<line x1="610" y1="470" x2="610" y2="185" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<line x1="675" y1="470" x2="675" y2="185" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<line x1="90" y1="418" x2="740" y2="418" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<line x1="90" y1="366" x2="740" y2="366" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<line x1="90" y1="314" x2="740" y2="314" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<line x1="90" y1="262" x2="740" y2="262" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<line x1="90" y1="210" x2="740" y2="210" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<line x1="90" y1="470" x2="750" y2="470" stroke="#263238" stroke-width="2" stroke-linecap="round"/>
+<line x1="90" y1="470" x2="90" y2="175" stroke="#263238" stroke-width="2" stroke-linecap="round"/>
+<polygon points="758,470 748.1,474.8 748.1,465.2" fill="#263238" stroke-linejoin="round"/>
+<polygon points="90,167 94.8,176.9 85.2,176.9" fill="#263238" stroke-linejoin="round"/>
+<line x1="155" y1="470" x2="155" y2="476" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+<text x="155" y="492" font-size="13" text-anchor="middle" fill="#455A64">2</text>
+<line x1="220" y1="470" x2="220" y2="476" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+<text x="220" y="492" font-size="13" text-anchor="middle" fill="#455A64">4</text>
+<line x1="285" y1="470" x2="285" y2="476" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+<text x="285" y="492" font-size="13" text-anchor="middle" fill="#455A64">6</text>
+<line x1="350" y1="470" x2="350" y2="476" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+<text x="350" y="492" font-size="13" text-anchor="middle" fill="#455A64">8</text>
+<line x1="415" y1="470" x2="415" y2="476" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+<text x="415" y="492" font-size="13" text-anchor="middle" fill="#455A64">10</text>
+<line x1="480" y1="470" x2="480" y2="476" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+<text x="480" y="492" font-size="13" text-anchor="middle" fill="#455A64">12</text>
+<line x1="545" y1="470" x2="545" y2="476" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+<text x="545" y="492" font-size="13" text-anchor="middle" fill="#455A64">14</text>
+<line x1="610" y1="470" x2="610" y2="476" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+<text x="610" y="492" font-size="13" text-anchor="middle" fill="#455A64">16</text>
+<line x1="675" y1="470" x2="675" y2="476" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+<text x="675" y="492" font-size="13" text-anchor="middle" fill="#455A64">18</text>
+<line x1="84" y1="418" x2="90" y2="418" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+<text x="80" y="423" font-size="13" text-anchor="end" fill="#455A64">20</text>
+<line x1="84" y1="366" x2="90" y2="366" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+<text x="80" y="371" font-size="13" text-anchor="end" fill="#455A64">40</text>
+<line x1="84" y1="314" x2="90" y2="314" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+<text x="80" y="319" font-size="13" text-anchor="end" fill="#455A64">60</text>
+<line x1="84" y1="262" x2="90" y2="262" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+<text x="80" y="267" font-size="13" text-anchor="end" fill="#455A64">80</text>
+<line x1="84" y1="210" x2="90" y2="210" stroke="#263238" stroke-width="1.5" stroke-linecap="round"/>
+<text x="80" y="215" font-size="13" text-anchor="end" fill="#455A64">100</text>
+<text x="756" y="508" font-size="15" text-anchor="end" font-weight="bold" fill="#263238">t (h)</text>
+<text x="86" y="159" font-size="15" text-anchor="start" font-weight="bold" fill="#263238">Q (m³/s)</text>
+<line x1="90" y1="96" x2="740" y2="96" stroke="#90A4AE" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="160" y="96" width="22" height="16" fill="#64B5F6" stroke="#1E88E5" stroke-width="1"/>
+<rect x="160" y="96" width="22" height="8.8" fill="#1565C0"/>
+<rect x="182" y="96" width="22" height="36" fill="#64B5F6" stroke="#1E88E5" stroke-width="1"/>
+<rect x="182" y="96" width="22" height="19.8" fill="#1565C0"/>
+<rect x="204" y="96" width="22" height="52" fill="#64B5F6" stroke="#1E88E5" stroke-width="1"/>
+<rect x="204" y="96" width="22" height="28.6" fill="#1565C0"/>
+<rect x="226" y="96" width="22" height="30" fill="#64B5F6" stroke="#1E88E5" stroke-width="1"/>
+<rect x="226" y="96" width="22" height="16.5" fill="#1565C0"/>
+<rect x="248" y="96" width="22" height="14" fill="#64B5F6" stroke="#1E88E5" stroke-width="1"/>
+<rect x="248" y="96" width="22" height="7.7" fill="#1565C0"/>
+<text x="740" y="90" font-size="14" text-anchor="end" font-weight="bold" fill="#1565C0">P (mm/h)</text>
+<text x="280" y="112" font-size="13" text-anchor="start" font-weight="bold" fill="#1565C0">Pluie nette</text>
+<text x="280" y="128" font-size="12" text-anchor="start" fill="#1E88E5">(foncé) / pluie brute</text>
+<path d="M 90 420 C 101.7 419.8 140.8 419.5 160 419 C 179.2 418.5 194.2 420.2 205 417 C 215.8 413.8 217.5 412.8 225 400 C 232.5 387.2 237.5 368.7 250 340 C 262.5 311.3 286.7 250.5 300 228 C 313.3 205.5 320 206 330 205 C 340 204 345 206.2 360 222 C 375 237.8 400 277 420 300 C 440 323 460 344 480 360 C 500 376 516.7 387 540 396 C 563.3 405 593.3 409.7 620 414 C 646.7 418.3 680 420.3 700 422 C 720 423.7 733.3 423.7 740 424 L 740 470 L 90 470 Z" fill="#E3F2FD" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="205,417 206.6,416.5 208,416.1 209.3,415.7 210.5,415.2 211.6,414.8 212.7,414.4 213.6,413.9 214.6,413.3 215.4,412.8 216.2,412.1 217.1,411.4 217.8,410.6 218.6,409.7 219.4,408.7 220.2,407.6 221.1,406.4 222,405 222.9,403.5 223.9,401.8 225,400 226.1,398 227.2,396 228.2,393.8 229.3,391.6 230.3,389.2 231.3,386.8 232.4,384.2 233.4,381.6 234.5,378.8 235.6,375.9 236.8,372.9 238,369.8 239.2,366.6 240.5,363.2 241.9,359.7 243.3,356 244.8,352.2 246.5,348.3 248.2,344.2 250,340 252,335.5 254.1,330.5 256.3,325.2 258.7,319.5 261.2,313.6 263.8,307.4 266.4,301.1 269.2,294.7 271.9,288.2 274.7,281.7 277.5,275.2 280.2,268.9 283,262.7 285.7,256.7 288.3,251 290.9,245.5 293.3,240.5 295.7,235.8 297.9,231.7 300,228 302,224.8 303.8,221.9 305.6,219.3 307.3,217.1 308.9,215.1 310.5,213.3 312,211.8 313.4,210.5 314.9,209.4 316.2,208.4 317.6,207.7 319,207 320.3,206.5 321.6,206.2 323,205.9 324.3,205.6 325.7,205.4 327.1,205.3 328.5,205.1 330,205 331.5,204.9 332.9,204.8 334.2,204.8 335.5,204.9 336.8,205 338.1,205.2 339.3,205.6 340.6,206 341.8,206.5 343.1,207.2 344.5,208 345.8,208.9 347.3,209.9 348.8,211.2 350.4,212.5 352.1,214.1 353.9,215.8 355.8,217.6 357.8,219.7 360,222 362.3,224.5 364.8,227.4 367.4,230.6 370.1,234 372.9,237.6 375.8,241.5 378.8,245.5 381.8,249.7 385,254 388.1,258.3 391.3,262.7 394.6,267.2 397.8,271.6 401.1,276 404.3,280.3 407.5,284.6 410.7,288.7 413.9,292.7 417,296.4 420,300 423,303.4 426,306.8 429,310.2 432,313.5 435,316.8 438,320.1 441,323.3 444,326.4 447,329.6 450,332.6 453,335.6 456,338.6 459,341.5 462,344.3 465,347.1 468,349.8 471,352.5 474,355.1 477,357.6 480,360 483,362.4 485.9,364.7 488.8,366.9 491.7,369 494.5,371.1 497.4,373.1 500.2,375.1 503,377 505.9,378.8 508.8,380.6 511.6,382.4 514.6,384 517.5,385.7 520.5,387.3 523.6,388.8 526.7,390.3 529.9,391.8 533.2,393.2 536.5,394.6 540,396 543.5,397.3 547.2,398.6 550.9,399.8 554.7,400.9 558.6,402 560,404 205,416" fill="#BBDEFB" stroke-linejoin="round"/>
+<line x1="205" y1="416" x2="560" y2="404" stroke="#0D47A1" stroke-width="2" stroke-dasharray="8 6" stroke-linecap="round"/>
+<path d="M 90 420 C 101.7 419.8 140.8 419.5 160 419 C 179.2 418.5 194.2 420.2 205 417 C 215.8 413.8 217.5 412.8 225 400 C 232.5 387.2 237.5 368.7 250 340 C 262.5 311.3 286.7 250.5 300 228 C 313.3 205.5 320 206 330 205 C 340 204 345 206.2 360 222 C 375 237.8 400 277 420 300 C 440 323 460 344 480 360 C 500 376 516.7 387 540 396 C 563.3 405 593.3 409.7 620 414 C 646.7 418.3 680 420.3 700 422 C 720 423.7 733.3 423.7 740 424" fill="none" stroke="#0D47A1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="90" y1="205" x2="330" y2="205" stroke="#D32F2F" stroke-width="1.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="330" y1="205" x2="330" y2="470" stroke="#D32F2F" stroke-width="1.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+<circle cx="330" cy="205" r="6" fill="#D32F2F"/>
+<text x="342" y="196" font-size="15" text-anchor="start" font-weight="bold" fill="#D32F2F">Qp : débit de pointe</text>
+<line x1="215" y1="96" x2="215" y2="470" stroke="#78909C" stroke-width="1.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+<text x="222" y="166" font-size="11" text-anchor="start" fill="#546E7A">centre de l'averse</text>
+<text x="306" y="300" font-size="14" text-anchor="start" font-weight="bold" fill="#0D47A1">Ruissellement</text>
+<text x="316" y="318" font-size="14" text-anchor="start" font-weight="bold" fill="#0D47A1">direct</text>
+<text x="320" y="448" font-size="14" text-anchor="start" font-weight="bold" fill="#546E7A">Écoulement de base</text>
+<line x1="270" y1="290" x2="236" y2="300" stroke="#263238" stroke-width="1" stroke-linecap="round"/>
+<text x="118" y="270" font-size="13" text-anchor="start" fill="#263238">Courbe de montée</text>
+<text x="118" y="286" font-size="13" text-anchor="start" fill="#263238">(concentration)</text>
+<line x1="445" y1="330" x2="480" y2="300" stroke="#263238" stroke-width="1" stroke-linecap="round"/>
+<text x="484" y="296" font-size="13" text-anchor="start" fill="#263238">Courbe de décrue</text>
+<line x1="640" y1="416" x2="650" y2="376" stroke="#263238" stroke-width="1" stroke-linecap="round"/>
+<text x="612" y="370" font-size="13" text-anchor="start" fill="#263238">Tarissement</text>
+<line x1="211" y1="512" x2="324" y2="512" stroke="#6A1B9A" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="205,512 213.1,508.1 213.1,515.9" fill="#6A1B9A" stroke-linejoin="round"/>
+<polygon points="330,512 321.9,515.9 321.9,508.1" fill="#6A1B9A" stroke-linejoin="round"/>
+<text x="267.5" y="506" font-size="13" text-anchor="middle" fill="#6A1B9A">tm : temps de montée</text>
+<line x1="211" y1="545" x2="554" y2="545" stroke="#00695C" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="205,545 213.1,541.1 213.1,548.9" fill="#00695C" stroke-linejoin="round"/>
+<polygon points="560,545 551.9,548.9 551.9,541.1" fill="#00695C" stroke-linejoin="round"/>
+<text x="382.5" y="539" font-size="13" text-anchor="middle" fill="#00695C">tb : temps de base</text>
+<line x1="221" y1="238" x2="324" y2="238" stroke="#E65100" stroke-width="1.5" stroke-linecap="round"/>
+<polygon points="215,238 223.1,234.1 223.1,241.9" fill="#E65100" stroke-linejoin="round"/>
+<polygon points="330,238 321.9,241.9 321.9,234.1" fill="#E65100" stroke-linejoin="round"/>
+<text x="272.5" y="232" font-size="13" text-anchor="middle" fill="#E65100">tr</text>
+<line x1="560" y1="404" x2="560" y2="545" stroke="#00695C" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+</svg>

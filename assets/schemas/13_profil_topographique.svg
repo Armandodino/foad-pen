@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+<title>Profil topographique</title>
+<rect x="0" y="0" width="800" height="560" fill="#FFFFFF"/>
+<text x="24" y="38" font-size="24" text-anchor="start" font-weight="bold" fill="#1B5E20">Courbes de niveau et profil topographique A–B</text>
+<rect x="80" y="70" width="640" height="230" fill="#F1F8E9" stroke="#B0BEC5" stroke-width="1"/>
+<ellipse cx="300" cy="185" rx="190" ry="100" fill="none" stroke="#8D6E63" stroke-width="2"/>
+<text x="366.5" y="98" font-size="12" text-anchor="middle" fill="#6D4C41">100</text>
+<ellipse cx="318" cy="182" rx="148" ry="80" fill="none" stroke="#8D6E63" stroke-width="2"/>
+<text x="369.8" y="115" font-size="12" text-anchor="middle" fill="#6D4C41">200</text>
+<ellipse cx="336" cy="180" rx="108" ry="60" fill="none" stroke="#8D6E63" stroke-width="2"/>
+<text x="373.8" y="133" font-size="12" text-anchor="middle" fill="#6D4C41">300</text>
+<ellipse cx="352" cy="178" rx="68" ry="42" fill="none" stroke="#8D6E63" stroke-width="2"/>
+<text x="375.8" y="149" font-size="12" text-anchor="middle" fill="#6D4C41">400</text>
+<ellipse cx="362" cy="176" rx="30" ry="20" fill="none" stroke="#8D6E63" stroke-width="2"/>
+<text x="372.5" y="169" font-size="12" text-anchor="middle" fill="#6D4C41">500</text>
+<ellipse cx="600" cy="230" rx="70" ry="38" fill="none" stroke="#8D6E63" stroke-width="2"/>
+<text x="600" y="224" font-size="12" text-anchor="middle" fill="#6D4C41">100</text>
+<ellipse cx="600" cy="230" rx="32" ry="16" fill="none" stroke="#8D6E63" stroke-width="2"/>
+<text x="600" y="235" font-size="11" text-anchor="middle" fill="#6D4C41">200</text>
+<line x1="100" y1="190" x2="700" y2="190" stroke="#D32F2F" stroke-width="3" stroke-linecap="round"/>
+<text x="92" y="195" font-size="18" text-anchor="end" font-weight="bold" fill="#D32F2F">A</text>
+<text x="708" y="195" font-size="18" text-anchor="start" font-weight="bold" fill="#D32F2F">B</text>
+<line x1="100" y1="520" x2="700" y2="520" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<text x="92" y="524" font-size="12" text-anchor="end" fill="#455A64">0</text>
+<line x1="100" y1="488.3" x2="700" y2="488.3" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<text x="92" y="492.3" font-size="12" text-anchor="end" fill="#455A64">100</text>
+<line x1="100" y1="456.7" x2="700" y2="456.7" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<text x="92" y="460.7" font-size="12" text-anchor="end" fill="#455A64">200</text>
+<line x1="100" y1="425" x2="700" y2="425" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<text x="92" y="429" font-size="12" text-anchor="end" fill="#455A64">300</text>
+<line x1="100" y1="393.3" x2="700" y2="393.3" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<text x="92" y="397.3" font-size="12" text-anchor="end" fill="#455A64">400</text>
+<line x1="100" y1="361.7" x2="700" y2="361.7" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<text x="92" y="365.7" font-size="12" text-anchor="end" fill="#455A64">500</text>
+<line x1="100" y1="330" x2="700" y2="330" stroke="#ECEFF1" stroke-width="1" stroke-linecap="round"/>
+<text x="92" y="334" font-size="12" text-anchor="end" fill="#455A64">600</text>
+<line x1="100" y1="520" x2="700" y2="520" stroke="#263238" stroke-width="2" stroke-linecap="round"/>
+<line x1="100" y1="520" x2="100" y2="320" stroke="#263238" stroke-width="2" stroke-linecap="round"/>
+<text x="96" y="314" font-size="13" text-anchor="start" font-weight="bold" fill="#263238">Altitude (m)</text>
+<line x1="110.2" y1="190" x2="110.2" y2="488.3" stroke="#90A4AE" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<circle cx="110.2" cy="488.3" r="4" fill="#D32F2F"/>
+<line x1="170.7" y1="190" x2="170.7" y2="456.7" stroke="#90A4AE" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<circle cx="170.7" cy="456.7" r="4" fill="#D32F2F"/>
+<line x1="229.5" y1="190" x2="229.5" y2="425" stroke="#90A4AE" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<circle cx="229.5" cy="425" r="4" fill="#D32F2F"/>
+<line x1="286.8" y1="190" x2="286.8" y2="393.3" stroke="#90A4AE" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<circle cx="286.8" cy="393.3" r="4" fill="#D32F2F"/>
+<line x1="340.6" y1="190" x2="340.6" y2="361.7" stroke="#90A4AE" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<circle cx="340.6" cy="361.7" r="4" fill="#D32F2F"/>
+<line x1="383.4" y1="190" x2="383.4" y2="361.7" stroke="#90A4AE" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<circle cx="383.4" cy="361.7" r="4" fill="#D32F2F"/>
+<line x1="417.2" y1="190" x2="417.2" y2="393.3" stroke="#90A4AE" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<circle cx="417.2" cy="393.3" r="4" fill="#D32F2F"/>
+<line x1="442.5" y1="190" x2="442.5" y2="425" stroke="#90A4AE" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<circle cx="442.5" cy="425" r="4" fill="#D32F2F"/>
+<line x1="465.3" y1="190" x2="465.3" y2="456.7" stroke="#90A4AE" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<circle cx="465.3" cy="456.7" r="4" fill="#D32F2F"/>
+<line x1="489.8" y1="190" x2="489.8" y2="488.3" stroke="#90A4AE" stroke-width="1" stroke-dasharray="4 4" stroke-linecap="round"/>
+<circle cx="489.8" cy="488.3" r="4" fill="#D32F2F"/>
+<path d="M 100 501 C 100.9 499.9 104.3 492 110.2 488.3 C 116.1 484.6 160.8 461.9 170.7 456.7 C 180.7 451.4 219.8 430.3 229.5 425 C 239.2 419.7 277.6 398.6 286.8 393.3 C 296.1 388.1 333.8 365.4 340.6 361.7 C 347.3 358 364.4 349 368 349 C 371.6 349 379.3 358 383.4 361.7 C 387.5 365.4 412.2 388.1 417.2 393.3 C 422.1 398.6 438.5 419.7 442.5 425 C 446.5 430.3 461.3 451.4 465.3 456.7 C 469.2 461.9 470.2 484.4 489.8 488.3 C 509.3 492.3 682.5 502.8 700 504.2" fill="none" stroke="#5D4037" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="540" font-size="16" text-anchor="end" font-weight="bold" fill="#D32F2F">A</text>
+<text x="708" y="540" font-size="16" text-anchor="start" font-weight="bold" fill="#D32F2F">B</text>
+<text x="400" y="550" font-size="13" text-anchor="middle" fill="#455A64">On reporte chaque intersection A–B / courbe de niveau à son altitude</text>
+</svg>

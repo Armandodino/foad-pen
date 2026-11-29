@@ -1,0 +1,129 @@
+﻿FOAD PEN                                                          version 2.3
+Annotation à l'écran et tableau numérique pour les cours en ligne
+FOAD – Université Jean Lorougnon Guédé (UJLoG)
+=============================================================================
+
+Écrivez, surlignez, tapez du texte et des formules, insérez des schémas de
+géosciences et d'hydrologie par-dessus n'importe quelle application
+(PowerPoint, PDF, navigateur, Zoom / Meet / Teams…) ou sur un tableau blanc
+de 16 pages, au doigt, au stylet ou à la souris. Fonctionne sur tout PC
+Windows 10 / 11, sans logiciel supplémentaire.
+
+
+1. INSTALLATION
+---------------
+  • Double-cliquez sur  FoadPen_Setup_2.3.1.exe  et suivez l'assistant.
+    Aucun droit administrateur n'est nécessaire. Foad Pen s'installe dans
+    « Applications installées » de Windows, avec raccourcis Bureau et menu
+    Démarrer, et se lance à chaque démarrage (option de l'assistant).
+  • Mise à jour : lancez simplement le nouveau programme d'installation
+    par-dessus l'ancien. Rien à désinstaller ; cours, captures et réglages
+    sont conservés. Si la FOAD a configuré l'adresse de mise à jour, Foad Pen
+    propose lui-même la nouvelle version (bandeau vert dans la barre).
+  • Pour retirer : Paramètres › Applications › Foad Pen › Désinstaller
+    (vos cours et captures du dossier « Foad Pen » du Bureau sont conservés).
+  • Vérifier un poste : Aide › « Vérifier le fonctionnement ».
+
+  Si Windows SmartScreen affiche « Windows a protégé votre ordinateur » :
+  « Informations complémentaires » puis « Exécuter quand même »
+  (le programme d'installation n'est pas encore signé numériquement).
+
+
+2. LA BARRE D'OUTILS
+--------------------
+  Elle apparaît sur le bord droit de l'écran ; glissez-la par son titre.
+  Après 12 secondes sans être utilisée, elle se rétracte en un petit onglet
+  (logo + outil en cours) : touchez l'onglet pour la rouvrir. Le cadenas
+  du titre la verrouille ouverte ; la double flèche la rétracte tout de suite.
+  Les boutons marqués d'un petit triangle ouvrent un panneau.
+
+  Souris ......... l'encre reste affichée, vos clics vont aux applications
+  Stylo .......... écrire / dessiner (sensible à la pression du stylet)
+  Surligneur ..... trait large et transparent
+  Laser .......... encre rouge qui disparaît toute seule
+  Gomme .......... efface la zone touchée ; touchez un objet pour l'enlever
+  Sélection ...... entourer / toucher pour déplacer, agrandir, supprimer
+  Formes ▸ ....... ligne, flèche, double flèche, pointillés, rectangle,
+                   ellipse, triangle, repère gradué
+  Texte .......... touchez puis tapez (Entrée valide, Maj+Entrée = ligne) ;
+                   touchez un texte déjà posé pour le modifier
+  Maths ▸ ........ symboles + 55 formules prêtes + éditeur de formule
+  Schémas ▸ ...... 13 schémas pédagogiques + vos propres schémas
+  Image .......... insérer une image (.png, .jpg, .svg…)
+  Halo ........... cercle jaune autour du curseur
+  Couleurs ....... 16 couleurs + « + » pour n'importe quelle couleur
+  Épaisseurs ..... fin, moyen, épais (règle aussi la taille du texte)
+  Annuler / Rétablir / Effacer (la page, ou la sélection)
+  Tableau ▸ ...... tableau de 16 pages, fonds : blanc, quadrillé, ligné,
+                   millimétré, pointillé, ardoise, noir. Les flèches ‹ › en
+                   bas du tableau changent de page ; toucher le numéro
+                   affiche toutes les pages
+  Masquer ........ cache les annotations sans les perdre
+  Capture ........ écran annoté → Bureau › Foad Pen › Captures (+ copié)
+  Cours ▸ ........ nouveau, ouvrir, enregistrer (.foadpen), exporter les
+                   pages du tableau en images
+  Projecteur ..... assombrit l'écran sauf autour du curseur
+  Aide ........... guide, raccourcis, vérification, à propos
+
+
+3. MATHÉMATIQUES
+----------------
+  Formules prêtes : hydrologie (bilan, coefficient de ruissellement, méthode
+  rationnelle, Thiessen, Gravelius, rectangle équivalent, densité de drainage,
+  Kirpich, Giandotti, Turc, Coutagne, Thornthwaite, Manning, Strickler,
+  courbe de tarage, Maillet, Gumbel, Weibull…), hydrogéologie (Darcy,
+  gradient, transmissivité, emmagasinement, Dupuit, Thiem, Theis,
+  Cooper-Jacob…), géosciences (pentes, Horton, Stokes, Bernoulli…) et
+  statistiques.
+
+  Éditeur : écriture de type LaTeX avec aperçu immédiat, par exemple
+     Q = K \cdot A \cdot \frac{\Delta h}{L}
+     \bar{P} = \frac{\sum_{i=1}^{n} A_i P_i}{\sum_{i=1}^{n} A_i}
+  Les boutons de l'éditeur insèrent fractions, puissances, indices, racines,
+  sommes, intégrales, parenthèses, lettres grecques et opérateurs.
+
+
+4. SCHÉMAS INTÉGRÉS
+-------------------
+  Bassin versant (vue en plan) · Cycle de l'eau · Hydrogramme de crue et
+  hyétogramme · Aquifères libre et captif · Hiérarchisation de Strahler ·
+  Profil en long d'un cours d'eau · Polygones de Thiessen · Courbe
+  hypsométrique · Coupe géologique avec faille · Repère gradué · Courbe de
+  tarage · Bilan hydrologique · Courbes de niveau et profil topographique.
+
+  Vos schémas : déposez des fichiers .svg, .png ou .jpg dans
+  Bureau › Foad Pen › Mes schémas ; ils apparaissent dans le panneau.
+
+
+5. RACCOURCIS (Ctrl + Maj + touche, actifs partout)
+---------------------------------------------------
+  D dessin/souris   H surligneur   L laser        E gomme        X texte
+  U halo            J projecteur   Z annuler      Y rétablir     K effacer
+  B tableau         Page suiv. / Page préc. : pages du tableau
+  I masquer         P capture      Q quitter
+  Modifiables : Aide › Raccourcis › « Modifier les raccourcis… ».
+
+
+6. OÙ SONT MES FICHIERS ?
+-------------------------
+  Bureau › Foad Pen › Captures       captures d'écran
+  Bureau › Foad Pen › Cours          cours enregistrés et pages exportées
+  Bureau › Foad Pen › Mes schémas    vos schémas personnels
+  Les annotations sont gardées automatiquement à la fermeture et réaffichées
+  au lancement suivant (« Effacer » ou Cours › Nouveau pour repartir à zéro).
+  Au démarrage de l'ordinateur, seules les pages du tableau sont reprises :
+  les annotations faites sur l'écran la veille ne réapparaissent pas.
+
+
+7. POUR LES INFORMATICIENS
+--------------------------
+  • Code source : dossier src (C# 5 / WPF), ressources : dossier assets.
+  • compiler.bat utilise le csc.exe intégré à Windows
+    (%WINDIR%\Microsoft.NET\Framework64\v4.0.30319) : aucun SDK requis.
+  • Journal des erreurs : %APPDATA%\FoadPen\erreurs.log
+    (Aide › À propos › « Journal des erreurs »).
+  • Le dossier dev contient les scripts Python qui génèrent les schémas.
+
+-----------------------------------------------------------------------------
+© 2026 FOAD – Université Jean Lorougnon Guédé (UJLoG). Tous droits réservés.
+Conception et développement : Armando ANZAN.
