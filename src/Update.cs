@@ -68,7 +68,7 @@ namespace FoadPen
             get { return Assembly.GetExecutingAssembly().GetName().Version; }
         }
 
-        /// <summary>Vérification discrète 30 s après le démarrage, puis toutes les 6 heures.</summary>
+        /// <summary>Vérification discrète 30 s après le démarrage, puis toutes les 2 heures.</summary>
         public static void StartAutomaticChecks(Overlay ov)
         {
             if (!Configured) return;
@@ -76,7 +76,7 @@ namespace FoadPen
             timer.Interval = TimeSpan.FromSeconds(30);
             timer.Tick += delegate
             {
-                timer.Interval = TimeSpan.FromHours(6);
+                timer.Interval = TimeSpan.FromHours(2);
                 Check(ov, false);
             };
             timer.Start();

@@ -76,7 +76,7 @@ namespace FoadPen
         TextBlock toastText;
         readonly DispatcherTimer toastTimer = new DispatcherTimer();
         const double IdleSeconds = 12;
-        Border updateBanner;
+        Border updateBanner, tabBadge;
         TextBlock updateText;
         readonly DispatcherTimer flashTimer = new DispatcherTimer();
 
@@ -1026,10 +1026,33 @@ namespace FoadPen
             FrameworkElement chev = Ui.Icon("left", 14, Ui.Muted);
             chev.HorizontalAlignment = HorizontalAlignment.Center;
             sp.Children.Add(chev);
+            tabBadge = new Border();
+            tabBadge.Width = 30;
+            tabBadge.Height = 22;
+            tabBadge.CornerRadius = new CornerRadius(11);
+            tabBadge.Background = Ui.B("#F59E0B");
+            tabBadge.Margin = new Thickness(0, 6, 0, 0);
+            tabBadge.HorizontalAlignment = HorizontalAlignment.Center;
+            tabBadge.ToolTip = "Mise à jour disponible";
+            FrameworkElement upd = Ui.Icon("update", 14, Brushes.White);
+            upd.HorizontalAlignment = HorizontalAlignment.Center;
+            upd.VerticalAlignment = VerticalAlignment.Center;
+            tabBadge.Child = upd;
+            tabBadge.Visibility = Visibility.Collapsed;
+            sp.Children.Add(tabBadge);
             Border panel = Ui.Panel(sp);
             panel.Cursor = Cursors.Hand;
             panel.ToolTip = "Afficher la barre d'outils Foad Pen";
-            Ui.OnClick(panel, Expand);
+            panel.ToolTip = "Toucher pour afficher la barre · glisser pour la déplacer";
+            // Toucher = déplier ; glisser = déplacer l'onglet (et la barre avec lui)
+            panel.MouseLeftButtonDown += delegate(object s, MouseButtonEventArgs e)
+            {
+                e.Handled = true;
+                double l = Left, t = Top;
+                try { DragMove(); } catch (Exception) { }
+                if (Math.Abs(Left - l) > 4 || Math.Abs(Top - t) > 4) { userMoved = true; Touch(); }
+                else Expand();
+            };
             return panel;
         }
 
@@ -1134,10 +1157,12 @@ namespace FoadPen
 
         public void ShowUpdate(UpdateInfo info)
         {
-            updateText.Text = "Mise à jour " + info.Version.ToString(2) + " disponible";
-            updateBanner.ToolTip = "Toucher pour installer la nouvelle version (sans désinstaller)";
+            string v = info.Version.Build > 0 ? info.Version.ToString(3) : info.Version.ToString(2);
+            updateText.Text = "Mettre à jour (" + v + ")";
+            updateBanner.ToolTip = "Toucher pour installer la version " + v + " maintenant : sans désinstaller, Foad Pen se relance tout seul";
             updateBanner.Visibility = Visibility.Visible;
-            Flash("Une nouvelle version de Foad Pen est disponible");
+            if (tabBadge != null) tabBadge.Visibility = Visibility.Visible;
+            Flash("Foad Pen " + v + " est disponible : touchez « Mettre à jour » dans la barre");
         }
 
         public void Flash(string msg)

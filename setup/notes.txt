@@ -1,1 +1,1 @@
-Barre rétractable avec verrou, nouvelle icône UJLoG, installateur Windows et mises à jour automatiques.
+Onglet rétracté déplaçable ; mise à jour en un toucher depuis la barre (pastille orange sur l'onglet quand une nouvelle version est disponible).

@@ -12,14 +12,16 @@ Windows 10 / 11, sans logiciel supplémentaire.
 
 1. INSTALLATION
 ---------------
-  • Double-cliquez sur  FoadPen_Setup_2.3.2.exe  et suivez l'assistant.
+  • Double-cliquez sur  FoadPen_Setup_2.3.3.exe  et suivez l'assistant.
     Aucun droit administrateur n'est nécessaire. Foad Pen s'installe dans
     « Applications installées » de Windows, avec raccourcis Bureau et menu
     Démarrer, et se lance à chaque démarrage (option de l'assistant).
   • Mise à jour : lancez simplement le nouveau programme d'installation
     par-dessus l'ancien. Rien à désinstaller ; cours, captures et réglages
     sont conservés. Si la FOAD a configuré l'adresse de mise à jour, Foad Pen
-    propose lui-même la nouvelle version (bandeau vert dans la barre).
+    propose lui-même la nouvelle version : pastille orange sur l'onglet et
+    bouton « Mettre à jour » dans la barre. Un toucher l'installe et relance
+    Foad Pen, sans rien retélécharger à la main.
   • Pour retirer : Paramètres › Applications › Foad Pen › Désinstaller
     (vos cours et captures du dossier « Foad Pen » du Bureau sont conservés).
   • Vérifier un poste : Aide › « Vérifier le fonctionnement ».
@@ -33,7 +35,8 @@ Windows 10 / 11, sans logiciel supplémentaire.
 --------------------
   Elle apparaît sur le bord droit de l'écran ; glissez-la par son titre.
   Après 12 secondes sans être utilisée, elle se rétracte en un petit onglet
-  (logo + outil en cours) : touchez l'onglet pour la rouvrir. Le cadenas
+  (logo + outil en cours) : touchez l'onglet pour la rouvrir, glissez-le
+  pour le déplacer. Le cadenas
   du titre la verrouille ouverte ; la double flèche la rétracte tout de suite.
   Les boutons marqués d'un petit triangle ouvrent un panneau.
 
