@@ -15,7 +15,7 @@ Foad Pen permet aux enseignants d'écrire par-dessus n'importe quel support de c
 
 ## Installer
 
-Téléchargez **[FoadPen_Setup_2.3.1.exe](publication/FoadPen_Setup_2.3.1.exe)** et lancez-le. L'assistant installe Foad Pen pour l'utilisateur courant, sans droits administrateur, avec raccourcis Bureau et menu Démarrer et lancement automatique au démarrage de l'ordinateur.
+Téléchargez le programme d'installation **FoadPen_Setup_x.y.z.exe** dans le dossier [`publication`](publication) et lancez-le. L'assistant installe Foad Pen pour l'utilisateur courant, sans droits administrateur, avec raccourcis Bureau et menu Démarrer et lancement automatique au démarrage de l'ordinateur.
 
 Windows 10 ou 11 suffit : le .NET Framework 4 nécessaire est déjà présent.
 
@@ -39,13 +39,11 @@ Chaque poste consulte [`publication/version.txt`](publication/version.txt). Quan
 
 Pour publier une nouvelle version :
 
-```bash
-# 1. changer le numéro de version dans src/App.cs (Info.Version, AssemblyVersion)
-# 2. construire l'installateur et le manifeste
-dev/publier_mise_a_jour.sh "https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication" "Notes de version"
-# 3. publier
-git add -A && git commit -m "Version x.y.z" && git push
-```
+1. changer le numéro de version dans `src/App.cs` (`Info.Version`, `AssemblyVersion`, `AssemblyFileVersion`) ;
+2. décrire les nouveautés dans `setup/notes.txt` ;
+3. pousser sur `main`.
+
+GitHub Actions ([`.github/workflows/build.yml`](.github/workflows/build.yml)) compile alors `FoadPen.exe` sur un serveur Windows avec le compilateur du .NET Framework, construit l'installateur avec NSIS, et publie dans `publication/` l'installateur et le manifeste `version.txt` (version, adresse, empreinte SHA-256, notes).
 
 ## Organisation du dépôt
 
@@ -54,11 +52,12 @@ src/          code de l'application (C# 5 / WPF, .NET Framework 4)
 assets/       logo, icône, schémas SVG intégrés
 setup/        script de l'installateur (NSIS), visuels, conditions d'utilisation
 publication/  installateur courant et manifeste de mise à jour
-dev/          scripts : génération des schémas et des icônes, construction de l'installateur
+dev/          scripts : génération des schémas, des icônes et du fichier .ico
+.github/      construction automatique sur Windows (GitHub Actions)
 compiler.bat  compilation rapide sous Windows avec le compilateur fourni par Windows
 ```
 
-L'installateur se construit avec [NSIS 3](https://nsis.sourceforge.io) (`dev/build_setup.sh`). Il contient le code source et le compile pendant l'installation avec le compilateur C# du .NET Framework présent sur chaque poste Windows.
+L'installateur, construit avec [NSIS 3](https://nsis.sourceforge.io), copie simplement le programme déjà compilé : aucune compilation n'a lieu sur les postes.
 
 ## Auteur et droits
 

@@ -1,15 +1,18 @@
-; =====================================================================
+﻿; =====================================================================
 ;  Foad Pen : programme d'installation (NSIS 3, Unicode)
 ;  © 2026 FOAD - Université Jean Lorougnon Guédé (UJLoG)
 ;  Conception et développement : Armando ANZAN
 ;
-;  Construit par build_setup.sh :  makensis -DVERSION=2.3.0 FoadPen.nsi
+;  Construit automatiquement par GitHub Actions (.github/workflows/build.yml) :
+;  FoadPen.exe est compilé sur Windows, puis :  makensis /DVERSION=x.y.z FoadPen.nsi
+;  L'installateur ne fait que copier des fichiers : aucune compilation sur le poste.
 ;  Installation par utilisateur (pas de droits administrateur requis).
 ;  Une nouvelle version s'installe par-dessus l'ancienne : pas besoin de
 ;  désinstaller. Mode silencieux pour les mises à jour : /S /relancer
 ; =====================================================================
 Unicode true
-SetCompressor /SOLID lzma
+ManifestDPIAware true
+SetCompressor zlib
 
 !ifndef VERSION
   !define VERSION "2.3.0"
@@ -94,35 +97,10 @@ Section "Foad Pen (obligatoire)" SecMain
   Pop $0
   Sleep 600
 
-  ; --- préparation de l'application avec le compilateur fourni par Windows (.NET Framework 4)
-  InitPluginsDir
-  SetOutPath "$PLUGINSDIR\build"
-  File /r "build\*.*"
-  StrCpy $1 "$WINDIR\Microsoft.NET\Framework64\v4.0.30319"
-  ${IfNot} ${FileExists} "$1\csc.exe"
-    StrCpy $1 "$WINDIR\Microsoft.NET\Framework\v4.0.30319"
-  ${EndIf}
-  ${IfNot} ${FileExists} "$1\csc.exe"
-    MessageBox MB_ICONSTOP "Le .NET Framework 4 est introuvable sur cet ordinateur.$\r$\nIl est présent d'origine sur Windows 10 et 11 : vérifiez les mises à jour Windows." /SD IDOK
-    Abort
-  ${EndIf}
-  DetailPrint "Préparation de Foad Pen ${VERSION}…"
-  nsExec::ExecToLog '"$1\csc.exe" @build.rsp /r:"$1\WPF\PresentationCore.dll" /r:"$1\WPF\PresentationFramework.dll" /r:"$1\WPF\WindowsBase.dll" /r:"$1\System.Xaml.dll"'
-  Pop $0
-  ${IfNot} ${FileExists} "$PLUGINSDIR\build\${EXENAME}"
-    ; second essai sans icône (anciens compilateurs)
-    nsExec::ExecToLog '"$1\csc.exe" @build_sans_icone.rsp /r:"$1\WPF\PresentationCore.dll" /r:"$1\WPF\PresentationFramework.dll" /r:"$1\WPF\WindowsBase.dll" /r:"$1\System.Xaml.dll"'
-    Pop $0
-  ${EndIf}
-  ${IfNot} ${FileExists} "$PLUGINSDIR\build\${EXENAME}"
-    MessageBox MB_ICONSTOP "La préparation de Foad Pen a échoué (code $0).$\r$\nAfficher les détails de l'installation et transmettez-les à la FOAD UJLoG." /SD IDOK
-    Abort
-  ${EndIf}
-
   ; --- copie des fichiers
   SetOutPath "$INSTDIR"
   SetOverwrite on
-  CopyFiles /SILENT "$PLUGINSDIR\build\${EXENAME}" "$INSTDIR\${EXENAME}"
+  File "${EXENAME}"
   File "FoadPen.ico"
   File "LISEZMOI.txt"
   File "Conditions.txt"

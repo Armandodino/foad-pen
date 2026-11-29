@@ -1,0 +1,94 @@
+# Construit FoadPen.exe sur Windows, fabrique l'installateur et publie la mise à jour.
+# Déclenché à chaque modification du code, des ressources ou de l'installateur,
+# ou à la main depuis l'onglet « Actions » de GitHub.
+name: Construire et publier Foad Pen
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'assets/**'
+      - 'setup/**'
+      - '.github/workflows/build.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path src\App.cs -Pattern 'public const string Version = "([0-9.]+)"').Matches[0].Groups[1].Value
+          if ($v.Split('.').Count -eq 2) { $v = "$v.0" }
+          "VERSION=$v" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          Write-Host "Version : $v"
+
+      - name: Compiler FoadPen.exe (compilateur C# du .NET Framework 4 de Windows)
+        shell: pwsh
+        run: |
+          $fw  = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
+          $wpf = "$fw\WPF"
+          $args = @('/nologo','/target:winexe','/optimize+','/codepage:65001','/out:FoadPen.exe',
+                    '/win32icon:assets\FoadPen.ico',
+                    "/r:$wpf\PresentationCore.dll", "/r:$wpf\PresentationFramework.dll",
+                    "/r:$wpf\WindowsBase.dll", "/r:$fw\System.Xaml.dll",
+                    '/r:System.dll','/r:System.Core.dll','/r:System.Xml.dll',
+                    '/resource:assets\logo.png,FoadPen.logo.png',
+                    '/resource:assets\logo_small.png,FoadPen.logo_small.png')
+          Get-ChildItem assets\schemas\*.svg | Sort-Object Name | ForEach-Object { $args += "/resource:assets\schemas\$($_.Name),FoadPen.schemas.$($_.Name)" }
+          Get-ChildItem src\*.cs | Sort-Object Name | ForEach-Object { $args += $_.FullName }
+          & "$fw\csc.exe" @args
+          if ($LASTEXITCODE -ne 0 -or !(Test-Path FoadPen.exe)) { throw "La compilation a échoué" }
+          (Get-Item FoadPen.exe).VersionInfo | Format-List ProductName, FileVersion, CompanyName, LegalCopyright
+
+      - name: Préparer NSIS
+        shell: pwsh
+        run: |
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (!(Test-Path $nsis)) { choco install nsis -y --no-progress | Out-Null }
+          if (!(Test-Path $nsis)) { throw "NSIS introuvable" }
+
+      - name: Construire l'installateur
+        shell: pwsh
+        run: |
+          Copy-Item FoadPen.exe, assets\FoadPen.ico, LISEZMOI.txt setup\
+          & "${env:ProgramFiles(x86)}\NSIS\makensis.exe" /V2 /INPUTCHARSET UTF8 "/DVERSION=$env:VERSION" setup\FoadPen.nsi
+          if ($LASTEXITCODE -ne 0) { throw "La construction de l'installateur a échoué" }
+
+      - name: Publier (installateur + manifeste de mise à jour)
+        shell: pwsh
+        run: |
+          $setup = "FoadPen_Setup_$env:VERSION.exe"
+          New-Item -ItemType Directory -Force publication | Out-Null
+          Get-ChildItem publication\FoadPen_Setup_*.exe -ErrorAction SilentlyContinue | Remove-Item
+          Move-Item "setup\$setup" "publication\$setup"
+          $sha   = (Get-FileHash "publication\$setup" -Algorithm SHA256).Hash.ToLower()
+          $notes = (Get-Content setup\notes.txt -Raw -Encoding UTF8).Trim() -replace "`r?`n", ' '
+          $base  = "https://raw.githubusercontent.com/${{ github.repository }}/main/publication"
+          $lines = @('# Manifeste de mise à jour de Foad Pen (généré automatiquement)',
+                     "version=$env:VERSION", "url=$base/$setup", "sha256=$sha", "notes=$notes")
+          [IO.File]::WriteAllLines("$PWD\publication\version.txt", $lines, (New-Object Text.UTF8Encoding $false))
+          Get-Content publication\version.txt
+          git config user.name  "Armando ANZAN"
+          git config user.email "173473616+Armandodino@users.noreply.github.com"
+          git add -A publication
+          git commit -m "Publication de Foad Pen $env:VERSION [skip ci]"
+          git push
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FoadPen-${{ env.VERSION }}
+          path: |
+            FoadPen.exe
+            publication/FoadPen_Setup_*.exe
