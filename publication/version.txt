@@ -1,5 +1,5 @@
 # Manifeste de mise à jour de Foad Pen (généré automatiquement)
-version=2.3.6
-url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.3.6.exe
-sha256=5810c4b4e5a9a951f75516ea5735fa1774b0d3d63dd83cd32255d7bf0f37eb3d
-notes=Formules modifiables : touchez une formule posée puis « Modifier la formule » (ou touchez-la deux fois) pour changer ses données ; elle est remplacée au même endroit et à la même taille. Même chose pour les textes.
+version=2.3.7
+url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.3.7.exe
+sha256=a6b025c71787ed43a578265f454c27a25a343191226ffd26bad081d1795dc639
+notes=Stylo noir au lancement. Formules modifiables : touchez une formule posée puis « Modifier la formule » (ou touchez-la deux fois) pour changer ses données ; elle est remplacée au même endroit et à la même taille. Aide : le bouton « Vérifier le fonctionnement » s'affiche en entier.
