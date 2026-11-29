@@ -1,1 +1,1 @@
-Curseur visible à la couleur et à la taille du stylo, du surligneur et du laser. Sélection : refermez la boucle sans lever le doigt et le contenu entouré suit aussitôt ; un simple toucher choisit un élément ou un trait.
+Formules modifiables : touchez une formule posée puis « Modifier la formule » (ou touchez-la deux fois) pour changer ses données ; elle est remplacée au même endroit et à la même taille. Même chose pour les textes.

@@ -584,11 +584,15 @@ namespace FoadPen
             else ov.InsertElement("text", Ui.Hex(ov.PenColor) + "\u001F" + "48" + "\u001F" + sym, 0);
         }
 
-        public void OpenEditor(string latex)
+        public void OpenEditor(string latex) { OpenEditor(latex, null); }
+
+        /// <summary>Ouvre l'éditeur ; avec une formule posée en cible, il la modifie au lieu d'en ajouter une.</summary>
+        public void OpenEditor(string latex, FrameworkElement target)
         {
-            if (editor == null || !editor.IsLoaded)
+            if (editor == null || !editor.IsLoaded || editor.Target != target)
             {
-                editor = new FormulaEditor(ov);
+                if (editor != null && editor.IsLoaded) editor.Close();
+                editor = new FormulaEditor(ov, target);
                 editor.Owner = this;
             }
             if (latex != null) editor.SetFormula(latex);

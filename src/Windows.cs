@@ -295,6 +295,8 @@ namespace FoadPen
                 g.Children.Add(row);
             }
             s.Children.Add(g);
+            s.Children.Add(Theme.Heading("MODIFIER UNE FORMULE POSÉE"));
+            s.Children.Add(Theme.Para("Touchez la formule avec l'outil Sélection, puis le bouton « Modifier la formule » qui apparaît au-dessus (ou touchez-la deux fois). L'éditeur s'ouvre avec la formule : changez les lettres, les valeurs ou la structure, puis « Mettre à jour la formule ». Elle est remplacée au même endroit et à la même taille ; Ctrl+Z revient à l'ancienne."));
             Border open = Theme.Primary("Ouvrir l'éditeur de formule", "maths", delegate { Close(); if (ov.Bar != null) ov.Bar.OpenEditor(null); });
             open.Margin = new Thickness(0, 8, 0, 0);
             s.Children.Add(open);
@@ -527,10 +529,15 @@ namespace FoadPen
         readonly TextBox input = new TextBox();
         readonly Border preview = new Border();
 
-        public FormulaEditor(Overlay o) : base(760, 0)
+        public readonly FrameworkElement Target;
+
+        public FormulaEditor(Overlay o) : this(o, null) { }
+
+        public FormulaEditor(Overlay o, FrameworkElement target) : base(760, 0)
         {
             ov = o;
-            Title = "Éditeur de formule";
+            Target = target;
+            Title = target != null ? "Modifier la formule" : "Éditeur de formule";
             StackPanel s = new StackPanel();
             s.Margin = new Thickness(30, 26, 30, 26);
 
@@ -542,8 +549,9 @@ namespace FoadPen
             head.Children.Add(tile);
             StackPanel ht = new StackPanel();
             ht.VerticalAlignment = VerticalAlignment.Center;
-            ht.Children.Add(Ui.Text("Éditeur de formule", 20, Theme.Ink, true));
-            ht.Children.Add(Ui.Text("Écriture proche de LaTeX, aperçu en direct", 13, Theme.Muted, false));
+            ht.Children.Add(Ui.Text(target != null ? "Modifier la formule" : "Éditeur de formule", 20, Theme.Ink, true));
+            ht.Children.Add(Ui.Text(target != null ? "Changez les lettres, les valeurs ou la structure : la formule est remplacée sur place"
+                                                   : "Écriture proche de LaTeX, aperçu en direct", 13, Theme.Muted, false));
             head.Children.Add(ht);
             MakeDraggable(head);
             s.Children.Add(head);
@@ -602,7 +610,7 @@ namespace FoadPen
 
             StackPanel foot = Theme.Row(
                 Theme.Secondary("Fermer", null, Close),
-                Theme.Primary("Insérer la formule", "check", Insert));
+                Theme.Primary(target != null ? "Mettre à jour la formule" : "Insérer la formule", "check", Insert));
             foot.HorizontalAlignment = HorizontalAlignment.Right;
             foot.Margin = new Thickness(0, 22, 0, 0);
             s.Children.Add(foot);
@@ -649,7 +657,8 @@ namespace FoadPen
         void Insert()
         {
             if (input.Text.Trim().Length == 0) return;
-            ov.InsertElement("math", Ui.Hex(ov.PenColor) + "\u001F" + input.Text, 0);
+            if (Target != null) ov.ReplaceFormula(Target, input.Text);
+            else ov.InsertElement("math", Ui.Hex(ov.PenColor) + "\u001F" + input.Text, 0);
             Close();   // sinon la fenêtre cacherait la formule posée au centre de l'écran
         }
     }

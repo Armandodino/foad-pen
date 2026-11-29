@@ -139,8 +139,10 @@ namespace FoadPen
             Ink.LostMouseCapture += delegate { EndShape(true); if (lassoPts != null) LassoUp(lassoPts[lassoPts.Count - 1]); };
             Ink.SelectionMoving += delegate { selSnapshot = Snapshot(null); };
             Ink.SelectionResizing += delegate { selSnapshot = Snapshot(null); };
-            Ink.SelectionMoved += delegate { PushSnapshotChange(); };
-            Ink.SelectionResized += delegate { PushSnapshotChange(); };
+            Ink.SelectionMoved += delegate { PushSnapshotChange(); UpdateEditChip(); };
+            Ink.SelectionResized += delegate { PushSnapshotChange(); UpdateEditChip(); };
+            Ink.SelectionMoving += delegate { if (editChip != null) editChip.Visibility = Visibility.Collapsed; };
+            Ink.SelectionResizing += delegate { if (editChip != null) editChip.Visibility = Visibility.Collapsed; };
             Ink.SelectionChanged += delegate
             {
                 Refresh();
@@ -541,6 +543,139 @@ namespace FoadPen
         {
             if (Bar != null) Bar.Refresh();
             RefreshBoardNav();
+            // après la mise en page, pour connaître la taille réelle de l'élément sélectionné
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(UpdateEditChip));
+        }
+
+        // ================= Modifier une formule ou un texte posé =================
+        Border editChip;
+        FrameworkElement editChipTarget;
+
+        /// <summary>Élément formule ou texte seul dans la sélection, sinon null.</summary>
+        FrameworkElement EditableSelection()
+        {
+            if (!HasSelection || lassoPts != null || Ink.GetSelectedStrokes().Count > 0) return null;
+            var els = Ink.GetSelectedElements();
+            if (els.Count != 1) return null;
+            FrameworkElement fe = els[0] as FrameworkElement;
+            ElementInfo info = fe != null ? fe.Tag as ElementInfo : null;
+            return info != null && (info.Kind == "math" || info.Kind == "text") ? fe : null;
+        }
+
+        /// <summary>Bouton « Modifier » posé juste au-dessus de la formule ou du texte sélectionné.</summary>
+        void UpdateEditChip()
+        {
+            if (navLayer == null) return;
+            FrameworkElement target = MouseMode ? null : EditableSelection();
+            if (target == null)
+            {
+                if (editChip != null) editChip.Visibility = Visibility.Collapsed;
+                editChipTarget = null;
+                return;
+            }
+            if (editChip == null)
+            {
+                editChip = new Border();
+                editChip.Background = Ui.B("#1E88E5");
+                editChip.CornerRadius = new CornerRadius(17);
+                editChip.Padding = new Thickness(12, 6, 15, 7);
+                editChip.Cursor = Cursors.Hand;
+                editChip.Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 10, ShadowDepth = 2, Opacity = 0.3 };
+                StackPanel row = new StackPanel();
+                row.Orientation = Orientation.Horizontal;
+                FrameworkElement ic = Ui.Icon("edit", 17, Brushes.White);
+                ic.Margin = new Thickness(0, 0, 7, 0);
+                ic.VerticalAlignment = VerticalAlignment.Center;
+                row.Children.Add(ic);
+                TextBlock tx = new TextBlock();
+                tx.Foreground = Brushes.White;
+                tx.FontFamily = new FontFamily("Segoe UI");
+                tx.FontSize = 14;
+                tx.FontWeight = FontWeights.SemiBold;
+                tx.VerticalAlignment = VerticalAlignment.Center;
+                row.Children.Add(tx);
+                editChip.Child = row;
+                editChip.MouseLeftButtonUp += delegate(object sender, MouseButtonEventArgs e) { e.Handled = true; EditSelected(); };
+                editChip.MouseLeftButtonDown += delegate(object sender, MouseButtonEventArgs e) { e.Handled = true; };
+                navLayer.Children.Add(editChip);
+            }
+            ElementInfo info = (ElementInfo)target.Tag;
+            ((TextBlock)((StackPanel)editChip.Child).Children[1]).Text = info.Kind == "math" ? "Modifier la formule" : "Modifier le texte";
+            editChipTarget = target;
+            editChip.Visibility = Visibility.Visible;
+            editChip.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            Rect b = Ink.GetSelectionBounds();
+            double x = b.X + b.Width / 2 - editChip.DesiredSize.Width / 2;
+            double y = b.Y - editChip.DesiredSize.Height - 22;   // au-dessus des poignées
+            if (y < 4) y = b.Bottom + 22;
+            Canvas.SetLeft(editChip, Math.Max(4, x));
+            Canvas.SetTop(editChip, y);
+        }
+
+        void EditSelected()
+        {
+            FrameworkElement el = editChipTarget;
+            if (el == null || !Ink.Children.Contains(el)) return;
+            ElementInfo info = el.Tag as ElementInfo;
+            if (info == null) return;
+            if (info.Kind == "math") EditFormula(el);
+            else if (info.Kind == "text")
+            {
+                ClearSelection();
+                CurrentTool = Tool.Text;
+                ApplyTool();
+                EditText(el, info);
+                Refresh();
+            }
+        }
+
+        /// <summary>Ouvre l'éditeur de formule sur une formule déjà posée.</summary>
+        public void EditFormula(FrameworkElement el)
+        {
+            ElementInfo info = el.Tag as ElementInfo;
+            if (info == null || info.Kind != "math" || Bar == null) return;
+            string[] f = info.Data.Split('\u001F');
+            Bar.OpenEditor(f.Length > 1 ? f[1] : info.Data, el);
+        }
+
+        /// <summary>Remplace une formule posée par sa version modifiée, au même endroit et à la même échelle.</summary>
+        public void ReplaceFormula(FrameworkElement old, string latex)
+        {
+            if (old == null || !Ink.Children.Contains(old)) { InsertElement("math", Ui.Hex(PenColor) + "\u001F" + latex, 0); return; }
+            ElementInfo info = (ElementInfo)old.Tag;
+            string color = info.Data.Split('\u001F')[0];
+            Viewbox nv;
+            try { nv = (Viewbox)CreateElement("math", color + "\u001F" + latex); }
+            catch (Exception ex)
+            {
+                Log.Error("Formule", ex);
+                if (Bar != null) Bar.Flash("Formule illisible : " + ex.Message);
+                return;
+            }
+            Viewbox oldBox = old as Viewbox;
+            double scale = 1;
+            if (oldBox != null && oldBox.Child != null && old.ActualWidth > 0)
+            {
+                oldBox.Child.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                if (oldBox.Child.DesiredSize.Width > 0) scale = old.ActualWidth / oldBox.Child.DesiredSize.Width;
+            }
+            nv.Child.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            Size nat = nv.Child.DesiredSize;
+            if (nat.Width < 1 || nat.Height < 1) nat = new Size(200, 60);
+            nv.Width = nat.Width * scale;
+            nv.Height = nat.Height * scale;
+            double x = InkCanvas.GetLeft(old), y = InkCanvas.GetTop(old);
+            InkCanvas.SetLeft(nv, double.IsNaN(x) ? 0 : x);
+            InkCanvas.SetTop(nv, double.IsNaN(y) ? 0 : y);
+            ClearSelection();
+            int at = Ink.Children.IndexOf(old);
+            Ink.Children.Remove(old);
+            Ink.Children.Insert(Math.Max(0, at), nv);
+            Push(ElemChange(new List<UIElement> { nv }, new List<UIElement> { old }));
+            CurrentTool = Tool.Select;
+            ApplyTool();
+            SelectItems(new List<Stroke>(), new List<UIElement> { nv });
+            if (Bar != null) Bar.Flash("Formule modifiée");
         }
 
         // ============================== Pages ===============================
@@ -1156,7 +1291,8 @@ namespace FoadPen
             ApplyTool();
             SelectItems(new List<Stroke>(), new List<UIElement> { v });
             Refresh();
-            if (Bar != null) Bar.Flash("Faites glisser l'élément ou ses poignées, puis choisissez un outil");
+            if (Bar != null) Bar.Flash(kind == "math" ? "Faites glisser la formule ; « Modifier la formule » pour changer ses données"
+                                                      : "Faites glisser l'élément ou ses poignées, puis choisissez un outil");
         }
 
         public void InsertImageFile(string file)
@@ -1431,6 +1567,21 @@ namespace FoadPen
             if (MouseMode) return;
             if (CurrentTool == Tool.Select)
             {
+                // double toucher sur une formule ou un texte : modification directe
+                if (e.ClickCount >= 2)
+                {
+                    FrameworkElement hit = FindElement(e.OriginalSource) as FrameworkElement;
+                    if (hit == null && HasSelection && SelectionHit(e.GetPosition(Ink))) hit = EditableSelection();
+                    ElementInfo info = hit != null ? hit.Tag as ElementInfo : null;
+                    if (info != null && (info.Kind == "math" || info.Kind == "text"))
+                    {
+                        if (lassoPts != null) LassoUp(e.GetPosition(Ink));
+                        editChipTarget = hit;
+                        EditSelected();
+                        e.Handled = true;
+                        return;
+                    }
+                }
                 if (SelectDown(e.GetPosition(Ink))) e.Handled = true;
                 return;
             }
@@ -1452,6 +1603,7 @@ namespace FoadPen
                 FrameworkElement hit = FindElement(e.OriginalSource) as FrameworkElement;
                 ElementInfo info = hit != null ? hit.Tag as ElementInfo : null;
                 if (info != null && info.Kind == "text") EditText(hit, info);
+                else if (info != null && info.Kind == "math") EditFormula(hit);
                 else StartText(e.GetPosition(Ink));
                 e.Handled = true;
                 return;
