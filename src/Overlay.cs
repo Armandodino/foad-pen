@@ -1701,11 +1701,15 @@ namespace FoadPen
                     Head(p, a, b, PenSize);
                     break;
                 case Tool.DoubleArrow:
-                    Add(p, a.X, a.Y);
-                    Head(p, b, a, PenSize);
-                    Add(p, b.X, b.Y);
+                {
+                    // tige + pointe droite d'un seul trait, pointe gauche à part : les deux pointes sont identiques
+                    Add(p, a.X, a.Y); Add(p, b.X, b.Y);
                     Head(p, a, b, PenSize);
+                    StylusPointCollection left = new StylusPointCollection();
+                    Head(left, b, a, PenSize);
+                    if (left.Count > 0) parts.Add(left);
                     break;
+                }
                 case Tool.Dashed:
                 {
                     double dx = b.X - a.X, dy = b.Y - a.Y, len = Math.Sqrt(dx * dx + dy * dy);

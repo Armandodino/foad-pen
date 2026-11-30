@@ -12,7 +12,7 @@ Windows 10 / 11, sans logiciel supplémentaire.
 
 1. INSTALLATION
 ---------------
-  • Double-cliquez sur  FoadPen_Setup_2.3.7.exe  et suivez l'assistant.
+  • Double-cliquez sur  FoadPen_Setup_2.3.8.exe  et suivez l'assistant.
     Aucun droit administrateur n'est nécessaire. Foad Pen s'installe dans
     « Applications installées » de Windows, avec raccourcis Bureau et menu
     Démarrer, et se lance à chaque démarrage (option de l'assistant).
