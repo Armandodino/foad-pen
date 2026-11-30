@@ -15,7 +15,7 @@ Foad Pen permet aux enseignants d'écrire par-dessus n'importe quel support de c
 
 ## Installer
 
-Téléchargez le programme d'installation **FoadPen_Setup_x.y.z.exe** depuis le dépôt public [foad-pen-mises-a-jour](https://github.com/Armandodino/foad-pen-mises-a-jour) et lancez-le. L'assistant installe Foad Pen pour l'utilisateur courant, sans droits administrateur, avec raccourcis Bureau et menu Démarrer et lancement automatique au démarrage de l'ordinateur.
+Téléchargez le programme d'installation **FoadPen_Setup_x.y.z.exe** avec ce lien, qui donne toujours la dernière version : https://github.com/Armandodino/foad-pen-mises-a-jour/raw/main/FoadPen_Setup.exe , puis lancez-le. L'assistant installe Foad Pen pour l'utilisateur courant, sans droits administrateur, avec raccourcis Bureau et menu Démarrer et lancement automatique au démarrage de l'ordinateur.
 
 Windows 10 ou 11 suffit : le .NET Framework 4 nécessaire est déjà présent.
 

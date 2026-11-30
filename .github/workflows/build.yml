@@ -100,6 +100,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Impossible de cloner $env:DEPOT_MAJ" }
           Get-ChildItem maj\FoadPen_Setup_*.exe -ErrorAction SilentlyContinue | Remove-Item
           Copy-Item "publication\$setup" "maj\$setup"
+          # copie au nom fixe : le lien de téléchargement ne change jamais
+          Copy-Item "publication\$setup" "maj\FoadPen_Setup.exe" -Force
           $sha   = (Get-FileHash "maj\$setup" -Algorithm SHA256).Hash.ToLower()
           $notes = (Get-Content setup\notes.txt -Raw -Encoding UTF8).Trim() -replace "`r?`n", ' '
           $lines = @('# Manifeste de mise à jour de Foad Pen (généré automatiquement)',
