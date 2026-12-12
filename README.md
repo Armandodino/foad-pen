@@ -85,10 +85,10 @@ makensis /INPUTCHARSET UTF8 /DVERSION=2.3.9 setup\FoadPen.nsi
 ### Releasing a version
 
 1. Bump the version in `src/App.cs` (`Info.Version`, `AssemblyVersion`, `AssemblyFileVersion`).
-2. Describe the changes in `setup/notes.txt`.
+2. Describe the changes in [`CHANGELOG.md`](CHANGELOG.md) (English and French) and, for the in-app notice, in `setup/notes.txt`.
 3. Push to `main`.
 
-The [workflow](.github/workflows/build.yml) compiles, packages and publishes the installer and `version.txt` to the public repository [foad-pen-mises-a-jour](https://github.com/Armandodino/foad-pen-mises-a-jour). It uses the `MAJ_TOKEN` secret, a fine-grained token limited to that one repository. Every installed copy picks up the new version within two hours.
+The [workflow](.github/workflows/build.yml) compiles, packages, creates the GitHub [Release](https://github.com/Armandodino/foad-pen/releases) with the installer attached, and publishes the installer and `version.txt` to the public repository [foad-pen-mises-a-jour](https://github.com/Armandodino/foad-pen-mises-a-jour). It uses the `MAJ_TOKEN` secret, a fine-grained token limited to that one repository. Every installed copy picks up the new version within two hours.
 
 ### Repository layout
 
@@ -174,10 +174,10 @@ makensis /INPUTCHARSET UTF8 /DVERSION=2.3.9 setup\FoadPen.nsi
 ### Publier une version
 
 1. Changer le numéro de version dans `src/App.cs` (`Info.Version`, `AssemblyVersion`, `AssemblyFileVersion`).
-2. Décrire les nouveautés dans `setup/notes.txt`.
+2. Décrire les nouveautés dans [`CHANGELOG.md`](CHANGELOG.md) (anglais et français) et, pour l'annonce dans l'application, dans `setup/notes.txt`.
 3. Pousser sur `main`.
 
-Le [workflow](.github/workflows/build.yml) compile, empaquette et publie l'installateur et `version.txt` dans le dépôt public [foad-pen-mises-a-jour](https://github.com/Armandodino/foad-pen-mises-a-jour), grâce au secret `MAJ_TOKEN`, un jeton limité à ce seul dépôt. Chaque poste installé reçoit la nouvelle version dans les deux heures.
+Le [workflow](.github/workflows/build.yml) compile, empaquette, crée la [Release](https://github.com/Armandodino/foad-pen/releases) GitHub avec l'installateur en pièce jointe, et publie l'installateur et `version.txt` dans le dépôt public [foad-pen-mises-a-jour](https://github.com/Armandodino/foad-pen-mises-a-jour), grâce au secret `MAJ_TOKEN`, un jeton limité à ce seul dépôt. Chaque poste installé reçoit la nouvelle version dans les deux heures.
 
 ### Organisation du dépôt
 
