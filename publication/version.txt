@@ -1,5 +1,5 @@
 # Manifeste de mise à jour de Foad Pen (généré automatiquement)
 version=2.3.9
 url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.3.9.exe
-sha256=dffdc8dfa76e9ba36542aeb0ff97f08c459a21bd7307d285622c41c2f714953c
+sha256=65bef44af3089836aa147337f4befb43e838a6684661eab13a92b26f72fe1c87
 notes=Foad Pen devient un logiciel libre (licence MIT). Aide › À propos : nouveau bouton « Code source ».
