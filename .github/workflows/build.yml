@@ -116,6 +116,26 @@ jobs:
           git push origin HEAD:main
           if ($LASTEXITCODE -ne 0) { throw "La publication publique a échoué" }
 
+      - name: Créer la release GitHub
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $tag = "v$env:VERSION"
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) { Write-Host "La release $tag existe déjà"; exit 0 }
+          # notes : section de CHANGELOG.md pour cette version (anglais et français), sinon setup/notes.txt
+          $log = Get-Content CHANGELOG.md -Raw -Encoding UTF8
+          $m = [regex]::Match($log, "(?ms)^## " + [regex]::Escape($env:VERSION) + "\b[^\n]*\n(.*?)(?=^## |\z)")
+          $notes = if ($m.Success) { $m.Groups[1].Value.Trim() } else { (Get-Content setup\notes.txt -Raw -Encoding UTF8).Trim() }
+          $body = $notes + "`n`n**Download / Télécharger :** https://github.com/$env:DEPOT_MAJ/raw/main/FoadPen_Setup.exe" +
+                  "`n`nInstalled copies update themselves. / Les postes installés se mettent à jour d'eux-mêmes."
+          $file = "notes_release.md"
+          [IO.File]::WriteAllText("$PWD\$file", $body, (New-Object Text.UTF8Encoding $false))
+          gh release create $tag "publication\FoadPen_Setup_$env:VERSION.exe" --title "Foad Pen $env:VERSION" --notes-file $file --target $env:GITHUB_SHA --latest
+          if ($LASTEXITCODE -ne 0) { throw "La création de la release $tag a échoué" }
+
       - uses: actions/upload-artifact@v4
         with:
           name: FoadPen-${{ env.VERSION }}
