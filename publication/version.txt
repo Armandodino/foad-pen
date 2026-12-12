@@ -1,5 +1,5 @@
 # Manifeste de mise à jour de Foad Pen (généré automatiquement)
-version=2.3.8
-url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.3.8.exe
-sha256=e9ff64ce3895702ca18bd20aa333200e55ad8201ad06d4549b680a94ab90f7f4
-notes=Double flèche : les deux pointes sont maintenant identiques et bien formées.
+version=2.3.9
+url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.3.9.exe
+sha256=dffdc8dfa76e9ba36542aeb0ff97f08c459a21bd7307d285622c41c2f714953c
+notes=Foad Pen devient un logiciel libre (licence MIT). Aide › À propos : nouveau bouton « Code source ».
