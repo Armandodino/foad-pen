@@ -19,6 +19,7 @@
   <img alt=".NET Framework 4" src="https://img.shields.io/badge/.NET%20Framework-4.x-512BD4">
   <img alt="C# / WPF" src="https://img.shields.io/badge/C%23-WPF-239120">
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-success">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue">
   <img alt="Build" src="https://github.com/Armandodino/foad-pen/actions/workflows/build.yml/badge.svg">
 </p>
 
@@ -30,7 +31,7 @@
 
 The distance learning department (FOAD) of Université Jean Lorougnon Guédé (UJLoG) in Daloa, Côte d'Ivoire, teaches online on touch-screen PCs. Teachers needed a way to write over any course material (PowerPoint, PDF, a browser, Zoom, Meet or Teams) and to switch to a whiteboard, with tools fitted to their subjects: mathematics, geosciences and hydrology.
 
-Commercial tools such as Epic Pen cover the annotation part, but not the subject content; their full feature set is paid and they cannot be adapted. Foad Pen is a free, self-contained alternative built for these classrooms. It is used today on the FOAD machines.
+Commercial tools such as Epic Pen cover the annotation part, but not the subject content; their full feature set is paid and they cannot be adapted. Foad Pen is a free and open-source alternative built for these classrooms. It is used today on the FOAD machines, and any school or university can use and adapt it.
 
 ### Features
 
@@ -78,7 +79,7 @@ This calls `csc.exe` from `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319` and pr
 To build the installer, install [NSIS 3](https://nsis.sourceforge.io) and run:
 
 ```bat
-makensis /INPUTCHARSET UTF8 /DVERSION=2.3.8 setup\FoadPen.nsi
+makensis /INPUTCHARSET UTF8 /DVERSION=2.3.9 setup\FoadPen.nsi
 ```
 
 ### Releasing a version
@@ -94,16 +95,22 @@ The [workflow](.github/workflows/build.yml) compiles, packages and publishes the
 ```
 src/          application source (C# 5 / WPF, .NET Framework 4)
 assets/       logo, icon, built-in SVG diagrams
-setup/        NSIS installer script, wizard artwork, terms of use, release notes
+setup/        NSIS installer script, wizard artwork, license page, release notes
 publication/  current installer and update manifest
 dev/          scripts that generate the diagrams, icons and .ico file
 .github/      automated Windows build and release (GitHub Actions)
 compiler.bat  one-step build on Windows
 ```
 
-### Author
+### Contributing
 
-Designed and developed by **Armando ANZAN** for the FOAD of Université Jean Lorougnon Guédé.
+Contributions are welcome: new teaching diagrams, formulas for other subjects, translations, bug reports and fixes. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### Author and license
+
+Designed, developed and maintained by **Armando ANZAN** for the FOAD of Université Jean Lorougnon Guédé.
+
+Foad Pen is free software released under the [MIT License](LICENSE). The UJLoG emblem and name belong to the university and are not covered by this license: a modified version distributed outside UJLoG must use its own logo.
 
 ---
 
@@ -113,7 +120,7 @@ Designed and developed by **Armando ANZAN** for the FOAD of Université Jean Lor
 
 La Formation Ouverte et À Distance (FOAD) de l'Université Jean Lorougnon Guédé (UJLoG) de Daloa, en Côte d'Ivoire, donne ses cours en ligne sur des ordinateurs tactiles. Les enseignants avaient besoin d'écrire par-dessus n'importe quel support (PowerPoint, PDF, navigateur, Zoom, Meet ou Teams) et de passer sur un tableau blanc, avec des outils adaptés à leurs matières : mathématiques, géosciences et hydrologie.
 
-Les outils commerciaux comme Epic Pen couvrent l'annotation, mais pas le contenu disciplinaire ; leur version complète est payante et ils ne peuvent pas être adaptés. Foad Pen est une alternative gratuite et autonome, conçue pour ces salles. Il est utilisé aujourd'hui sur les postes de la FOAD.
+Les outils commerciaux comme Epic Pen couvrent l'annotation, mais pas le contenu disciplinaire ; leur version complète est payante et ils ne peuvent pas être adaptés. Foad Pen est une alternative libre et gratuite, conçue pour ces salles. Il est utilisé aujourd'hui sur les postes de la FOAD, et toute école ou université peut l'utiliser et l'adapter.
 
 ### Fonctions
 
@@ -161,7 +168,7 @@ Le script appelle `csc.exe` dans `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319`
 Pour construire l'installateur, installez [NSIS 3](https://nsis.sourceforge.io) puis lancez :
 
 ```bat
-makensis /INPUTCHARSET UTF8 /DVERSION=2.3.8 setup\FoadPen.nsi
+makensis /INPUTCHARSET UTF8 /DVERSION=2.3.9 setup\FoadPen.nsi
 ```
 
 ### Publier une version
@@ -177,20 +184,26 @@ Le [workflow](.github/workflows/build.yml) compile, empaquette et publie l'insta
 ```
 src/          code de l'application (C# 5 / WPF, .NET Framework 4)
 assets/       logo, icône, schémas SVG intégrés
-setup/        script de l'installateur NSIS, visuels, conditions d'utilisation, notes de version
+setup/        script de l'installateur NSIS, visuels, page de licence, notes de version
 publication/  installateur courant et manifeste de mise à jour
 dev/          scripts de génération des schémas, des icônes et du fichier .ico
 .github/      construction et publication automatiques sous Windows (GitHub Actions)
 compiler.bat  compilation en une étape sous Windows
 ```
 
-### Auteur
+### Contribuer
 
-Conception et développement : **Armando ANZAN**, pour la FOAD de l'Université Jean Lorougnon Guédé.
+Les contributions sont les bienvenues : nouveaux schémas pédagogiques, formules pour d'autres disciplines, traductions, signalements et corrections de bugs. Voir [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### Auteur et licence
+
+Conception, développement et maintenance : **Armando ANZAN**, pour la FOAD de l'Université Jean Lorougnon Guédé.
+
+Foad Pen est un logiciel libre distribué sous [licence MIT](LICENSE). Le macaron et le nom de l'UJLoG appartiennent à l'université et ne sont pas couverts par cette licence : une version modifiée diffusée en dehors de l'UJLoG doit utiliser son propre logo.
 
 ---
 
 <p align="center">
-  © 2026 FOAD, Université Jean Lorougnon Guédé (UJLoG), Daloa, Côte d'Ivoire.<br>
-  See the <a href="setup/Conditions.txt">terms of use</a> / Voir les <a href="setup/Conditions.txt">conditions d'utilisation</a>.
+  © 2026 Armando ANZAN · MIT License / licence MIT<br>
+  Built for the FOAD of Université Jean Lorougnon Guédé (UJLoG), Daloa, Côte d'Ivoire.
 </p>

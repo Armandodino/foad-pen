@@ -1,20 +1,42 @@
-﻿CONDITIONS D'UTILISATION DE FOAD PEN
+﻿LICENCE DE FOAD PEN
 
-Foad Pen est un outil d'annotation à l'écran et de tableau numérique conçu pour les cours en ligne de la Formation Ouverte et à Distance (FOAD) de l'Université Jean Lorougnon Guédé (UJLoG), Daloa, Côte d'Ivoire.
+Foad Pen est un logiciel libre d'annotation à l'écran et de tableau numérique, conçu pour les cours en ligne de la Formation Ouverte et à Distance (FOAD) de l'Université Jean Lorougnon Guédé (UJLoG), Daloa, Côte d'Ivoire.
 
-1. Propriété
-Foad Pen est la propriété de la FOAD de l'Université Jean Lorougnon Guédé (UJLoG). Conception et développement : Armando ANZAN. © 2026 FOAD UJLoG. Tous droits réservés.
+Conception et développement : Armando ANZAN.
+Code source : https://github.com/Armandodino/foad-pen
 
-2. Usage autorisé
-L'installation et l'utilisation sont autorisées pour les enseignants, tuteurs, apprenants et personnels de l'UJLoG, dans le cadre des activités pédagogiques de l'université. Toute diffusion en dehors de ce cadre nécessite l'accord de la FOAD UJLoG.
+1. Logiciel libre
+Foad Pen est distribué sous licence MIT (texte ci-dessous). Vous pouvez l'utiliser, le copier, le modifier et le redistribuer librement, y compris en dehors de l'UJLoG, à condition de conserver la mention de copyright et le texte de la licence.
+
+2. Logo de l'université
+Le macaron et le nom de l'Université Jean Lorougnon Guédé restent la propriété de l'université. Ils ne sont pas couverts par la licence MIT : une version modifiée et redistribuée en dehors de l'UJLoG doit utiliser un autre logo.
 
 3. Données
-Foad Pen fonctionne entièrement sur votre ordinateur. Vos annotations, captures, cours enregistrés et schémas personnels restent sur ce poste (dossier « Foad Pen » du Bureau et dossier des réglages de l'utilisateur). Aucune donnée n'est envoyée à l'extérieur. Si les mises à jour automatiques sont activées par la FOAD, Foad Pen consulte uniquement l'adresse de mise à jour de l'université pour connaître le numéro de la dernière version.
+Foad Pen fonctionne entièrement sur votre ordinateur. Vos annotations, captures, cours enregistrés et schémas personnels restent sur ce poste (dossier « Foad Pen » du Bureau et dossier des réglages de l'utilisateur). Aucune donnée personnelle n'est envoyée. Pour les mises à jour, Foad Pen consulte uniquement le numéro de la dernière version publiée.
 
 4. Mises à jour
 Les nouvelles versions s'installent par-dessus la version existante, sans désinstallation et sans perte de vos cours ni de vos réglages.
 
-5. Garantie
-Foad Pen est fourni en l'état, sans garantie d'aucune sorte. La FOAD UJLoG et l'auteur ne sauraient être tenus responsables d'un dommage résultant de son utilisation.
+-----------------------------------------------------------------------------
 
-En cliquant sur « J'accepte », vous acceptez ces conditions.
+MIT License
+
+Copyright (c) 2026 Armando ANZAN
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

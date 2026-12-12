@@ -1,0 +1,39 @@
+name: Bug / Problème
+description: Something does not work as expected / Quelque chose ne fonctionne pas
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Que s'est-il passé ?
+      description: Steps to reproduce and what you expected. / Étapes pour reproduire et résultat attendu.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Foad Pen version / Version de Foad Pen
+      description: Help › About / Aide › À propos
+      placeholder: "2.3.9"
+    validations:
+      required: true
+  - type: dropdown
+    id: input
+    attributes:
+      label: Input / Saisie
+      multiple: true
+      options:
+        - Touch / Doigt
+        - Pen / Stylet
+        - Mouse / Souris
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version / Version de Windows
+      placeholder: "Windows 11 23H2"
+  - type: textarea
+    id: log
+    attributes:
+      label: Error log / Journal des erreurs
+      description: "%APPDATA%\\FoadPen\\erreurs.log (Help › About › Error log / Aide › À propos › Journal des erreurs)"
+      render: text

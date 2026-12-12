@@ -1,0 +1,22 @@
+name: Idea, diagram or formula / Idée, schéma ou formule
+description: Suggest a feature, a teaching diagram or formulas for a subject / Proposer une fonction, un schéma ou des formules
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - Feature / Fonction
+        - Teaching diagram / Schéma pédagogique
+        - Formulas / Formules
+        - Translation / Traduction
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details / Détails
+      description: Subject, level, how it would be used in class. A sketch or photo helps. / Discipline, niveau, usage en cours. Un croquis ou une photo aide.
+    validations:
+      required: true

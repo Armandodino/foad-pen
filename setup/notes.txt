@@ -1,1 +1,1 @@
-Double flèche : les deux pointes sont maintenant identiques et bien formées.
+Foad Pen devient un logiciel libre (licence MIT). Aide › À propos : nouveau bouton « Code source ».

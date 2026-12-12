@@ -56,7 +56,7 @@ ShowUninstDetails hide
 !define MUI_WELCOMEPAGE_TITLE "Bienvenue dans l'installation de Foad Pen ${VERSION}"
 !define MUI_WELCOMEPAGE_TEXT "Foad Pen est l'outil d'annotation à l'écran et de tableau numérique de la FOAD de l'Université Jean Lorougnon Guédé.$\r$\n$\r$\nIl permet d'écrire par-dessus n'importe quel support de cours, d'utiliser un tableau de 16 pages, d'insérer des formules mathématiques et des schémas de géosciences et d'hydrologie, au doigt, au stylet ou à la souris.$\r$\n$\r$\nConception et développement : ${AUTHOR}.$\r$\n$\r$\nSi une version précédente est installée, elle sera mise à jour : vos cours et vos réglages sont conservés.$\r$\n$\r$\nCliquez sur Suivant pour continuer."
 !insertmacro MUI_PAGE_WELCOME
-!define MUI_LICENSEPAGE_TEXT_TOP "Veuillez lire les conditions d'utilisation de Foad Pen."
+!define MUI_LICENSEPAGE_TEXT_TOP "Foad Pen est un logiciel libre (licence MIT). Veuillez lire ces conditions."
 !insertmacro MUI_PAGE_LICENSE "Conditions.txt"
 !insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
@@ -82,7 +82,7 @@ VIAddVersionKey /LANG=${LANG_FRENCH} "ProductVersion" "${VERSION}"
 VIAddVersionKey /LANG=${LANG_FRENCH} "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=${LANG_FRENCH} "FileDescription" "Installation de Foad Pen, annotation et tableau numérique pour les cours en ligne"
 VIAddVersionKey /LANG=${LANG_FRENCH} "CompanyName" "${PUBLISHER}"
-VIAddVersionKey /LANG=${LANG_FRENCH} "LegalCopyright" "© 2026 ${PUBLISHER}. Tous droits réservés."
+VIAddVersionKey /LANG=${LANG_FRENCH} "LegalCopyright" "© 2026 ${AUTHOR}. Licence MIT."
 VIAddVersionKey /LANG=${LANG_FRENCH} "Comments" "Conception et développement : ${AUTHOR}"
 
 Var Relaunch

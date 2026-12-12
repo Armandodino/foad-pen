@@ -494,8 +494,15 @@ namespace FoadPen
 
             Center(s, Info.Copyright, 12, Theme.Muted, false, new Thickness(0, 24, 0, 2));
             Center(s, "Windows 10 et 11  ·  .NET Framework 4", 11.5, Theme.Faint, false, new Thickness(0, 0, 0, 18));
-            StackPanel b = Theme.Row(
+            // boutons sur une ou deux lignes selon la largeur, jamais coupés
+            WrapPanel b = new WrapPanel();
+            foreach (UIElement btn in new UIElement[] {
                 Theme.Primary("Rechercher une mise à jour", "update", delegate { Updater.Check(ov, true); }),
+                Theme.Secondary("Code source", "book", delegate
+                {
+                    try { System.Diagnostics.Process.Start(Info.SourceUrl); }
+                    catch (Exception ex) { Log.Error("Code source", ex); }
+                }),
                 Theme.Secondary("Journal des erreurs", "info", delegate
                 {
                     try
@@ -504,7 +511,12 @@ namespace FoadPen
                         System.Diagnostics.Process.Start("notepad.exe", "\"" + Paths.LogFile + "\"");
                     }
                     catch (Exception ex) { Log.Error("Journal", ex); }
-                }));
+                }) })
+            {
+                FrameworkElement fe = (FrameworkElement)btn;
+                fe.Margin = new Thickness(5, 0, 5, 10);
+                b.Children.Add(btn);
+            }
             b.HorizontalAlignment = HorizontalAlignment.Center;
             s.Children.Add(b);
             return s;
