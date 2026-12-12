@@ -1,66 +1,196 @@
 <p align="center">
-  <img src="assets/logo.png" width="140" alt="Logo Foad Pen, macaron de l'UJLoG">
+  <img src="assets/logo.png" width="140" alt="Foad Pen logo, UJLoG emblem">
 </p>
 
 <h1 align="center">Foad Pen</h1>
 
 <p align="center">
-  Annotation à l'écran et tableau numérique pour les cours en ligne<br>
-  de la FOAD de l'Université Jean Lorougnon Guédé (UJLoG)
+  <b>On-screen annotation and digital whiteboard for online teaching</b><br>
+  <b>Annotation à l'écran et tableau numérique pour l'enseignement en ligne</b>
+</p>
+
+<p align="center">
+  <a href="#english">English</a> · <a href="#français">Français</a> ·
+  <a href="https://github.com/Armandodino/foad-pen-mises-a-jour/raw/main/FoadPen_Setup.exe"><b>Download / Télécharger</b></a>
+</p>
+
+<p align="center">
+  <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4">
+  <img alt=".NET Framework 4" src="https://img.shields.io/badge/.NET%20Framework-4.x-512BD4">
+  <img alt="C# / WPF" src="https://img.shields.io/badge/C%23-WPF-239120">
+  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-none-success">
+  <img alt="Build" src="https://github.com/Armandodino/foad-pen/actions/workflows/build.yml/badge.svg">
 </p>
 
 ---
 
-Foad Pen permet aux enseignants d'écrire par-dessus n'importe quel support de cours (PowerPoint, PDF, navigateur, Zoom, Meet, Teams) ou sur un tableau blanc de 16 pages, au doigt, au stylet ou à la souris. Il est pensé pour les ordinateurs tactiles de la FOAD et pour les cours de géosciences et d'hydrologie.
+## English
 
-## Installer
+### Why Foad Pen
 
-Téléchargez le programme d'installation **FoadPen_Setup_x.y.z.exe** avec ce lien, qui donne toujours la dernière version : https://github.com/Armandodino/foad-pen-mises-a-jour/raw/main/FoadPen_Setup.exe , puis lancez-le. L'assistant installe Foad Pen pour l'utilisateur courant, sans droits administrateur, avec raccourcis Bureau et menu Démarrer et lancement automatique au démarrage de l'ordinateur.
+The distance learning department (FOAD) of Université Jean Lorougnon Guédé (UJLoG) in Daloa, Côte d'Ivoire, teaches online on touch-screen PCs. Teachers needed a way to write over any course material (PowerPoint, PDF, a browser, Zoom, Meet or Teams) and to switch to a whiteboard, with tools fitted to their subjects: mathematics, geosciences and hydrology.
 
-Windows 10 ou 11 suffit : le .NET Framework 4 nécessaire est déjà présent.
+Commercial tools such as Epic Pen cover the annotation part, but not the subject content; their full feature set is paid and they cannot be adapted. Foad Pen is a free, self-contained alternative built for these classrooms. It is used today on the FOAD machines.
 
-## Fonctions
+### Features
 
 | | |
 |---|---|
-| **Écriture** | stylo sensible à la pression, surligneur, laser qui s'efface, gomme, sélection pour déplacer et agrandir |
+| **Writing** | pressure-sensitive pen, highlighter, fading laser pointer, eraser, lasso selection (close the loop and the content follows your finger) |
+| **Shapes** | line, arrow, double arrow, dashed line, rectangle, ellipse, triangle, graduated axes |
+| **Text** | typed with a physical or on-screen keyboard; placed text stays editable |
+| **Mathematics** | symbol palette, 55 ready-made formulas (hydrology, hydrogeology, geosciences, statistics), LaTeX-like editor with live preview; placed formulas stay editable |
+| **Diagrams** | 13 teaching diagrams (watershed, water cycle, flood hydrograph, aquifers, Strahler order, Thiessen polygons, hypsometric curve, geological cross-section…) plus the teacher's own |
+| **Whiteboard** | 16 pages, 7 backgrounds (white, grid, lined, graph paper, dotted, slate, black), page navigation built into the bottom of the board |
+| **Presenting** | cursor halo, spotlight, hide or show annotations |
+| **Course files** | screen capture to a Desktop folder, save and reopen a whole lesson, export pages as images |
+| **Toolbar** | docked on the right at startup, retracts after 12 seconds of inactivity, lock to keep it open, movable tab when collapsed |
+| **Updates** | the installed app announces new versions and installs them in one tap, with SHA-256 verification |
+
+### Install
+
+Download the installer, which always points to the latest version:
+
+**https://github.com/Armandodino/foad-pen-mises-a-jour/raw/main/FoadPen_Setup.exe**
+
+Run it. It installs for the current user, with no administrator rights, and adds Desktop and Start menu shortcuts and an optional launch at startup. Windows 10 or 11 is enough: the required .NET Framework 4 ships with Windows.
+
+### Technical highlights
+
+- **Zero dependencies.** About 6,400 lines of C# 5 and WPF, compiled with the C# compiler that ships with every Windows installation. No NuGet packages, no runtime to install.
+- **Own math renderer.** A LaTeX subset (fractions, roots, indices and exponents, sums, integrals, products, limits, stretchy brackets, Greek letters, accents) is laid out with a box model and drawn as vector geometry.
+- **Own SVG renderer.** The diagram library is stored as SVG and rendered natively, so diagrams stay sharp at any size and can be recoloured.
+- **Transparent overlay.** A topmost layered window switches between drawing mode and click-through mode (`WS_EX_TRANSPARENT`), with global hotkeys and GDI screen capture.
+- **Per-page undo history**, session saving in a compact text format, and a built-in self-test that checks every tool and writes a report.
+- **Safe in-place updates.** A public manifest gives the version, the installer URL and its SHA-256 hash. The app downloads the installer, verifies the hash, then runs it silently and restarts. Teachers never uninstall or reinstall.
+- **Reproducible releases.** GitHub Actions compiles the app on Windows, builds the NSIS installer and publishes it. The installer only copies a prebuilt binary; nothing is compiled on the teachers' machines, which also keeps antivirus software quiet.
+
+### Build from source
+
+On Windows, with no extra tooling:
+
+```bat
+compiler.bat
+```
+
+This calls `csc.exe` from `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319` and produces `FoadPen.exe`. Run `FoadPen.exe /test` to launch the self-test.
+
+To build the installer, install [NSIS 3](https://nsis.sourceforge.io) and run:
+
+```bat
+makensis /INPUTCHARSET UTF8 /DVERSION=2.3.8 setup\FoadPen.nsi
+```
+
+### Releasing a version
+
+1. Bump the version in `src/App.cs` (`Info.Version`, `AssemblyVersion`, `AssemblyFileVersion`).
+2. Describe the changes in `setup/notes.txt`.
+3. Push to `main`.
+
+The [workflow](.github/workflows/build.yml) compiles, packages and publishes the installer and `version.txt` to the public repository [foad-pen-mises-a-jour](https://github.com/Armandodino/foad-pen-mises-a-jour). It uses the `MAJ_TOKEN` secret, a fine-grained token limited to that one repository. Every installed copy picks up the new version within two hours.
+
+### Repository layout
+
+```
+src/          application source (C# 5 / WPF, .NET Framework 4)
+assets/       logo, icon, built-in SVG diagrams
+setup/        NSIS installer script, wizard artwork, terms of use, release notes
+publication/  current installer and update manifest
+dev/          scripts that generate the diagrams, icons and .ico file
+.github/      automated Windows build and release (GitHub Actions)
+compiler.bat  one-step build on Windows
+```
+
+### Author
+
+Designed and developed by **Armando ANZAN** for the FOAD of Université Jean Lorougnon Guédé.
+
+---
+
+## Français
+
+### Pourquoi Foad Pen
+
+La Formation Ouverte et À Distance (FOAD) de l'Université Jean Lorougnon Guédé (UJLoG) de Daloa, en Côte d'Ivoire, donne ses cours en ligne sur des ordinateurs tactiles. Les enseignants avaient besoin d'écrire par-dessus n'importe quel support (PowerPoint, PDF, navigateur, Zoom, Meet ou Teams) et de passer sur un tableau blanc, avec des outils adaptés à leurs matières : mathématiques, géosciences et hydrologie.
+
+Les outils commerciaux comme Epic Pen couvrent l'annotation, mais pas le contenu disciplinaire ; leur version complète est payante et ils ne peuvent pas être adaptés. Foad Pen est une alternative gratuite et autonome, conçue pour ces salles. Il est utilisé aujourd'hui sur les postes de la FOAD.
+
+### Fonctions
+
+| | |
+|---|---|
+| **Écriture** | stylo sensible à la pression, surligneur, laser qui s'efface, gomme, sélection au lasso (on referme la boucle et le contenu suit le doigt) |
 | **Formes** | ligne, flèche, double flèche, pointillés, rectangle, ellipse, triangle, repère gradué |
-| **Texte** | saisie au clavier physique ou tactile, modification d'un texte déjà posé |
-| **Mathématiques** | symboles, 55 formules prêtes (hydrologie, hydrogéologie, géosciences, statistiques), éditeur de type LaTeX avec aperçu |
-| **Schémas** | 13 schémas pédagogiques (bassin versant, cycle de l'eau, hydrogramme, aquifères, Strahler, Thiessen, hypsométrie, coupe géologique…) et schémas personnels |
+| **Texte** | saisie au clavier physique ou tactile ; un texte posé reste modifiable |
+| **Mathématiques** | palette de symboles, 55 formules prêtes (hydrologie, hydrogéologie, géosciences, statistiques), éditeur de type LaTeX avec aperçu ; une formule posée reste modifiable |
+| **Schémas** | 13 schémas pédagogiques (bassin versant, cycle de l'eau, hydrogramme de crue, aquifères, ordre de Strahler, polygones de Thiessen, courbe hypsométrique, coupe géologique…) et schémas personnels |
 | **Tableau** | 16 pages, 7 fonds (blanc, quadrillé, ligné, millimétré, pointillé, ardoise, noir), navigation intégrée au bas du tableau |
 | **Présentation** | halo autour du curseur, projecteur, masquage des annotations |
-| **Cours** | capture d'écran, enregistrement et réouverture d'un cours complet, export des pages en images |
-| **Barre d'outils** | placée à droite, se rétracte toute seule après 12 secondes, cadenas pour la garder ouverte |
+| **Cours** | capture d'écran dans un dossier du Bureau, enregistrement et réouverture d'un cours complet, export des pages en images |
+| **Barre d'outils** | placée à droite au démarrage, se rétracte après 12 secondes sans usage, cadenas pour la garder ouverte, onglet déplaçable une fois rétractée |
+| **Mises à jour** | l'application annonce les nouvelles versions et les installe en un toucher, avec vérification SHA-256 |
 
-## Mises à jour
+### Installer
 
-Chaque poste consulte le manifeste public `https://raw.githubusercontent.com/Armandodino/foad-pen-mises-a-jour/main/version.txt`. Ce dépôt de mises à jour reste public ; le dépôt du code source peut donc être privé. Quand une version plus récente y est publiée, la barre d'outils affiche un bandeau « Mise à jour disponible » : un toucher télécharge le nouvel installateur, vérifie son empreinte SHA-256 et l'installe par-dessus l'ancienne version, sans désinstaller et sans perdre les cours ni les réglages.
+Téléchargez l'installateur ; ce lien donne toujours la dernière version :
 
-Pour publier une nouvelle version :
+**https://github.com/Armandodino/foad-pen-mises-a-jour/raw/main/FoadPen_Setup.exe**
 
-1. changer le numéro de version dans `src/App.cs` (`Info.Version`, `AssemblyVersion`, `AssemblyFileVersion`) ;
-2. décrire les nouveautés dans `setup/notes.txt` ;
-3. pousser sur `main`.
+Lancez-le. Il installe Foad Pen pour l'utilisateur courant, sans droits administrateur, avec raccourcis Bureau et menu Démarrer et lancement facultatif au démarrage. Windows 10 ou 11 suffit : le .NET Framework 4 nécessaire est fourni avec Windows.
 
-GitHub Actions ([`.github/workflows/build.yml`](.github/workflows/build.yml)) compile alors `FoadPen.exe` sur un serveur Windows avec le compilateur du .NET Framework, construit l'installateur avec NSIS, et publie l'installateur et le manifeste `version.txt` (version, adresse, empreinte SHA-256, notes) dans le dépôt public `foad-pen-mises-a-jour`, grâce au secret `MAJ_TOKEN` (jeton GitHub à accès limité à ce seul dépôt). Une copie reste dans `publication/`.
+### Points techniques
 
-## Organisation du dépôt
+- **Aucune dépendance.** Environ 6 400 lignes de C# 5 et WPF, compilées avec le compilateur C# présent dans toute installation de Windows. Aucun paquet NuGet, aucun environnement à installer.
+- **Moteur de formules maison.** Un sous-ensemble de LaTeX (fractions, racines, indices et exposants, sommes, intégrales, produits, limites, parenthèses extensibles, lettres grecques, accents) est mis en page selon un modèle de boîtes et dessiné en vectoriel.
+- **Moteur SVG maison.** Les schémas sont stockés en SVG et rendus nativement : ils restent nets à toute taille et changent de couleur.
+- **Calque transparent.** Une fenêtre au premier plan bascule entre mode dessin et mode souris qui laisse passer les clics (`WS_EX_TRANSPARENT`), avec raccourcis clavier globaux et capture d'écran GDI.
+- **Historique d'annulation par page**, enregistrement des cours dans un format texte compact, et vérification intégrée qui teste chaque outil et produit un rapport.
+- **Mises à jour sûres, sur place.** Un manifeste public donne la version, l'adresse de l'installateur et son empreinte SHA-256. L'application télécharge l'installateur, vérifie l'empreinte, l'exécute en silence et redémarre. Les enseignants ne désinstallent ni ne réinstallent jamais.
+- **Publications reproductibles.** GitHub Actions compile l'application sous Windows, construit l'installateur NSIS et le publie. L'installateur se contente de copier le programme déjà compilé : rien n'est compilé sur les postes, ce qui évite aussi les alertes des antivirus.
+
+### Compiler depuis les sources
+
+Sous Windows, sans aucun outil supplémentaire :
+
+```bat
+compiler.bat
+```
+
+Le script appelle `csc.exe` dans `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319` et produit `FoadPen.exe`. `FoadPen.exe /test` lance la vérification intégrée.
+
+Pour construire l'installateur, installez [NSIS 3](https://nsis.sourceforge.io) puis lancez :
+
+```bat
+makensis /INPUTCHARSET UTF8 /DVERSION=2.3.8 setup\FoadPen.nsi
+```
+
+### Publier une version
+
+1. Changer le numéro de version dans `src/App.cs` (`Info.Version`, `AssemblyVersion`, `AssemblyFileVersion`).
+2. Décrire les nouveautés dans `setup/notes.txt`.
+3. Pousser sur `main`.
+
+Le [workflow](.github/workflows/build.yml) compile, empaquette et publie l'installateur et `version.txt` dans le dépôt public [foad-pen-mises-a-jour](https://github.com/Armandodino/foad-pen-mises-a-jour), grâce au secret `MAJ_TOKEN`, un jeton limité à ce seul dépôt. Chaque poste installé reçoit la nouvelle version dans les deux heures.
+
+### Organisation du dépôt
 
 ```
 src/          code de l'application (C# 5 / WPF, .NET Framework 4)
 assets/       logo, icône, schémas SVG intégrés
-setup/        script de l'installateur (NSIS), visuels, conditions d'utilisation
+setup/        script de l'installateur NSIS, visuels, conditions d'utilisation, notes de version
 publication/  installateur courant et manifeste de mise à jour
-dev/          scripts : génération des schémas, des icônes et du fichier .ico
-.github/      construction automatique sur Windows (GitHub Actions)
-compiler.bat  compilation rapide sous Windows avec le compilateur fourni par Windows
+dev/          scripts de génération des schémas, des icônes et du fichier .ico
+.github/      construction et publication automatiques sous Windows (GitHub Actions)
+compiler.bat  compilation en une étape sous Windows
 ```
 
-L'installateur, construit avec [NSIS 3](https://nsis.sourceforge.io), copie simplement le programme déjà compilé : aucune compilation n'a lieu sur les postes.
+### Auteur
 
-## Auteur et droits
+Conception et développement : **Armando ANZAN**, pour la FOAD de l'Université Jean Lorougnon Guédé.
 
-Conception et développement : **Armando ANZAN**.
+---
 
-© 2026 FOAD, Université Jean Lorougnon Guédé (UJLoG), Daloa, Côte d'Ivoire. Tous droits réservés. Voir les [conditions d'utilisation](setup/Conditions.txt).
+<p align="center">
+  © 2026 FOAD, Université Jean Lorougnon Guédé (UJLoG), Daloa, Côte d'Ivoire.<br>
+  See the <a href="setup/Conditions.txt">terms of use</a> / Voir les <a href="setup/Conditions.txt">conditions d'utilisation</a>.
+</p>
