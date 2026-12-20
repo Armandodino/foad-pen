@@ -5,3 +5,5 @@ build/
 FoadPen.exe
 __pycache__/
 *.pyc
+
+tests/*.exe

@@ -106,7 +106,8 @@ namespace FoadPen
 
         public Page Cur { get { return BoardOn ? Board[BoardIndex] : Screen; } }
 
-        public Overlay()
+        public Overlay() : this(false) { }
+        internal Overlay(bool forSelfTest)
         {
             Title = "Foad Pen - calque";
             WindowStyle = WindowStyle.None;
@@ -174,6 +175,7 @@ namespace FoadPen
             autosaveTimer.Interval = TimeSpan.FromMinutes(2);
             autosaveTimer.Tick += delegate { SaveSession(Paths.Session); };
 
+            if (forSelfTest) return;
             SourceInitialized += OnSourceInitialized;
             Loaded += OnLoaded;
             Closed += OnClosed;

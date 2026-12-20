@@ -79,7 +79,7 @@ This calls `csc.exe` from `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319` and pr
 To build the installer, install [NSIS 3](https://nsis.sourceforge.io) and run:
 
 ```bat
-makensis /INPUTCHARSET UTF8 /DVERSION=2.3.9 setup\FoadPen.nsi
+makensis /INPUTCHARSET UTF8 /DVERSION=2.4.0 setup\FoadPen.nsi
 ```
 
 ### Releasing a version
@@ -168,7 +168,7 @@ Le script appelle `csc.exe` dans `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319`
 Pour construire l'installateur, installez [NSIS 3](https://nsis.sourceforge.io) puis lancez :
 
 ```bat
-makensis /INPUTCHARSET UTF8 /DVERSION=2.3.9 setup\FoadPen.nsi
+makensis /INPUTCHARSET UTF8 /DVERSION=2.4.0 setup\FoadPen.nsi
 ```
 
 ### Publier une version

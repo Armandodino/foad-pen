@@ -86,6 +86,33 @@ namespace FoadPen
             for (int i = 0; i < other.Length; i += 3) Symbols[other[i]] = new string[] { other[i + 1], other[i + 2] };
         }
 
+        // ---- utilisé par l'éditeur visuel (FormulaModel.cs) ----
+        static Dictionary<string, string> reverseSymbols;
+
+        /// <summary>Caractère d'un symbole nommé : "Delta" -> "Δ", sinon null.</summary>
+        public static string SymbolChar(string name)
+        {
+            string[] v;
+            return name != null && Symbols.TryGetValue(name, out v) ? v[0] : null;
+        }
+
+        /// <summary>Nom de commande d'un caractère : "Δ" -> "Delta", sinon null (le nom le plus long quand il y en a plusieurs).</summary>
+        public static string SymbolCommand(string ch)
+        {
+            if (reverseSymbols == null)
+            {
+                Dictionary<string, string> r = new Dictionary<string, string>();
+                foreach (KeyValuePair<string, string[]> kv in Symbols)
+                {
+                    string cur;
+                    if (!r.TryGetValue(kv.Value[0], out cur) || kv.Key.Length > cur.Length) r[kv.Value[0]] = kv.Key;
+                }
+                reverseSymbols = r;
+            }
+            string name;
+            return ch != null && reverseSymbols.TryGetValue(ch, out name) ? name : null;
+        }
+
         // ------------------------------------------------------------------
         public static FrameworkElement Build(string latex, Color color, double size)
         {

@@ -1,1 +1,1 @@
-Foad Pen devient un logiciel libre (licence MIT). Aide › À propos : nouveau bouton « Code source ».
+Éditeur de formules en cases : fraction, puissance, racine, limite, dérivée… d'un toucher, sans syntaxe ; chiffres, lettres grecques et symboles d'analyse. Import SVG enrichi : dégradés, motifs, flèches, découpes, CSS, texte multiligne, images intégrées.

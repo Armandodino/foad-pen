@@ -4,6 +4,17 @@ All notable changes to Foad Pen. Every version is built and published by GitHub 
 
 Toutes les évolutions notables de Foad Pen. Chaque version est construite et publiée par GitHub Actions, et les postes installés se mettent à jour d'eux-mêmes.
 
+## 2.4.0 (2026-12-20)
+
+- **Visual formula editor.** Formulas are built in boxes: tap Fraction and type directly in the numerator and denominator, with no braces or syntax. Power, index, root, n-th root, brackets, absolute value, mean, vector; limit with an editable "x → …" box, sums, products, integrals (single, double, contour) with editable bounds, derivatives d/dx and ∂/∂x; ln, log, exp, sin, cos, tan, max, min. Palette in tabs: digits 0–9 and operations, logic and sets, the Greek alphabet. Tap to place at the cursor, or drag into a box. The LaTeX text mode is kept, and existing formulas stay editable unchanged.
+- **Formula window on small screens.** The window never exceeds the screen height; the content scrolls and the Close / Insert buttons always stay visible (tested need: 1024×576).
+- **SVG import.** `<use>` and `<defs>` (including symbols), CSS styles, linear and radial gradients, patterns (hatching), clip paths, arrowheads (markers), multi-line text, nested `<svg>`, `<switch>` (draw.io files), images embedded in the file, blur and drop shadow. References to other files or to the web are never loaded. Anything that cannot be shown is reported by a "Schéma incomplet" badge on the drawing, instead of disappearing silently.
+- **Self-test.** The built-in check no longer touches the current session and writes its report under a unique name.
+- **Éditeur visuel de formules.** Les formules se construisent en cases : touchez Fraction et tapez directement au numérateur et au dénominateur, sans accolades ni syntaxe. Puissance, indice, racine, racine n-ième, parenthèses, valeur absolue, moyenne, vecteur ; limite avec une case « x → … » modifiable, sommes, produits, intégrales (simple, double, fermée) aux bornes modifiables, dérivées d/dx et ∂/∂x ; ln, log, exp, sin, cos, tan, max, min. Palette en onglets : chiffres 0 à 9 et opérations, logique et ensembles, alphabet grec. Toucher pour poser au curseur, ou glisser dans une case. Le mode texte LaTeX reste disponible, et les formules existantes restent modifiables sans changement.
+- **Fenêtre des formules sur petit écran.** La fenêtre ne dépasse plus la hauteur de l'écran ; le contenu défile et les boutons Fermer / Insérer restent toujours visibles (besoin constaté en 1024×576).
+- **Import SVG.** `<use>` et `<defs>` (dont les symboles), styles CSS, dégradés linéaires et radiaux, motifs (hachures), découpes, pointes de flèche, texte sur plusieurs lignes, `<svg>` imbriqués, `<switch>` (fichiers draw.io), images intégrées au fichier, flou et ombre portée. Les références vers d'autres fichiers ou vers le web ne sont jamais chargées. Ce qui ne peut pas être affiché est signalé par une pastille « Schéma incomplet » sur le dessin, au lieu de disparaître sans prévenir.
+- **Vérification intégrée.** Elle ne touche plus à la séance en cours et enregistre son rapport sous un nom unique.
+
 ## 2.3.9 (2026-12-12)
 
 - Foad Pen is now free software under the MIT License. New "Source code" button in Help › About. Bilingual contributing guide and issue templates.

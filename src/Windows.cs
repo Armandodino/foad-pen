@@ -542,6 +542,11 @@ namespace FoadPen
         readonly Overlay ov;
         readonly TextBox input = new TextBox();
         readonly Border preview = new Border();
+        readonly FormulaVisualEditor visual = new FormulaVisualEditor();
+        bool visualMode = true;
+        Border field, tabVisual, tabText;
+        FrameworkElement textPalette, visualPalette;
+        TextBlock rawNote;
 
         public readonly FrameworkElement Target;
 
@@ -553,7 +558,6 @@ namespace FoadPen
             Target = target;
             Title = target != null ? "Modifier la formule" : "Éditeur de formule";
             StackPanel s = new StackPanel();
-            s.Margin = new Thickness(30, 26, 30, 26);
 
             StackPanel head = new StackPanel();
             head.Orientation = Orientation.Horizontal;
@@ -565,12 +569,33 @@ namespace FoadPen
             ht.VerticalAlignment = VerticalAlignment.Center;
             ht.Children.Add(Ui.Text(target != null ? "Modifier la formule" : "Éditeur de formule", 20, Theme.Ink, true));
             ht.Children.Add(Ui.Text(target != null ? "Changez les lettres, les valeurs ou la structure : la formule est remplacée sur place"
-                                                   : "Écriture proche de LaTeX, aperçu en direct", 13, Theme.Muted, false));
+                                                   : "Tapez dans les cases ; fraction, puissance, racine d'un toucher", 13, Theme.Muted, false));
             head.Children.Add(ht);
             MakeDraggable(head);
             s.Children.Add(head);
 
-            Border field = new Border();
+            // deux façons d'écrire la même formule : en cases (visuel) ou en texte LaTeX
+            StackPanel tabs = new StackPanel();
+            tabs.Orientation = Orientation.Horizontal;
+            tabs.Margin = new Thickness(0, 0, 0, 10);
+            tabVisual = ModeTab("Visuel (cases)", delegate { SetMode(true); });
+            tabText = ModeTab("Texte (LaTeX)", delegate { SetMode(false); });
+            tabs.Children.Add(tabVisual);
+            tabs.Children.Add(tabText);
+            s.Children.Add(tabs);
+
+            visual.Changed += delegate
+            {
+                input.Text = visual.Latex;      // l'aperçu suit par input.TextChanged
+                UpdateRawNote();
+            };
+            visual.Submit += Insert;
+            s.Children.Add(visual);
+            rawNote = Ui.Text("Les blocs grisés (∑, ln, texte…) se modifient dans l'onglet Texte.", 12, Theme.Muted, false);
+            rawNote.Margin = new Thickness(2, 6, 0, 0);
+            s.Children.Add(rawNote);
+
+            field = new Border();
             field.CornerRadius = new CornerRadius(10);
             field.BorderBrush = Theme.Line;
             field.BorderThickness = new Thickness(1.5);
@@ -581,7 +606,7 @@ namespace FoadPen
             input.FontSize = 17;
             input.Foreground = Theme.Ink;
             input.Padding = new Thickness(12, 10, 12, 10);
-            input.Text = @"Q = K \cdot A \cdot \frac{\Delta h}{L}";
+            input.Text = "";
             input.TextChanged += delegate { UpdatePreview(); };
             input.KeyDown += delegate(object sender, KeyEventArgs e) { if (e.Key == Key.Return) { Insert(); e.Handled = true; } };
             input.GotKeyboardFocus += delegate { field.BorderBrush = Ui.Accent; };
@@ -592,7 +617,10 @@ namespace FoadPen
             TextBlock h1 = Theme.Heading("INSÉRER");
             h1.Margin = new Thickness(0, 18, 0, 8);
             s.Children.Add(h1);
+            visualPalette = visual.BuildPalette();
+            s.Children.Add(visualPalette);
             WrapPanel tpl = new WrapPanel();
+            textPalette = tpl;
             foreach (string[] t in Library.Templates)
             {
                 string code = t[1];
@@ -618,7 +646,9 @@ namespace FoadPen
             preview.BorderBrush = Theme.Line;
             preview.BorderThickness = new Thickness(1);
             preview.CornerRadius = new CornerRadius(12);
-            preview.Height = 170;
+            // petit écran (ex. 1024×576) : aperçu plus bas pour garder la place utile
+            bool small = SystemParameters.WorkArea.Height < 760;
+            preview.Height = small ? 110 : 170;
             preview.Padding = new Thickness(16);
             s.Children.Add(preview);
 
@@ -626,18 +656,79 @@ namespace FoadPen
                 Theme.Secondary("Fermer", null, Close),
                 Theme.Primary(target != null ? "Mettre à jour la formule" : "Insérer la formule", "check", Insert));
             foot.HorizontalAlignment = HorizontalAlignment.Right;
-            foot.Margin = new Thickness(0, 22, 0, 0);
-            s.Children.Add(foot);
 
-            SetBody(s);
+            // Le contenu défile ; les boutons restent toujours visibles en bas,
+            // et la fenêtre ne dépasse jamais la hauteur utile de l'écran.
+            s.Margin = new Thickness(30, 26, 30, 12);
+            ScrollViewer scroll = new ScrollViewer();
+            scroll.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
+            scroll.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
+            scroll.Content = s;
+            Border footBar = new Border();
+            footBar.BorderBrush = Theme.Line;
+            footBar.BorderThickness = new Thickness(0, 1, 0, 0);
+            footBar.Background = Brushes.White;
+            footBar.Padding = new Thickness(30, 12, 30, 16);
+            footBar.Child = foot;
+            Grid body = new Grid();
+            body.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+            body.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            body.Children.Add(scroll);
+            Grid.SetRow(footBar, 1);
+            body.Children.Add(footBar);
+            MaxHeight = SystemParameters.WorkArea.Height;
+            SetBody(body);
             AddClose();
-            Loaded += delegate { input.Focus(); input.CaretIndex = input.Text.Length; UpdatePreview(); };
+            SetMode(true);
+            Loaded += delegate
+            {
+                if (visualMode) visual.FocusEnd();
+                else { input.Focus(); input.CaretIndex = input.Text.Length; }
+                UpdatePreview();
+            };
+        }
+
+        Border ModeTab(string text, Action click)
+        {
+            Border b = new Border();
+            b.CornerRadius = new CornerRadius(8);
+            b.Padding = new Thickness(14, 6, 14, 7);
+            b.Margin = new Thickness(0, 0, 6, 0);
+            b.Cursor = Cursors.Hand;
+            b.Child = Ui.Text(text, 13, Theme.Ink, true);
+            Ui.OnClick(b, click);
+            return b;
+        }
+
+        void SetMode(bool visualOn)
+        {
+            if (visualOn && !visualMode) visual.Load(input.Text);   // le texte a pu changer dans l'onglet Texte
+            visualMode = visualOn;
+            visual.Visibility = visualOn ? Visibility.Visible : Visibility.Collapsed;
+            visualPalette.Visibility = visualOn ? Visibility.Visible : Visibility.Collapsed;
+            field.Visibility = visualOn ? Visibility.Collapsed : Visibility.Visible;
+            textPalette.Visibility = visualOn ? Visibility.Collapsed : Visibility.Visible;
+            tabVisual.Background = visualOn ? Theme.SideActive : Ui.B("#F1F5F3");
+            tabText.Background = visualOn ? Ui.B("#F1F5F3") : Theme.SideActive;
+            UpdateRawNote();
+            if (IsLoaded)
+            {
+                if (visualOn) visual.FocusEnd();
+                else { input.Focus(); input.CaretIndex = input.Text.Length; }
+            }
+        }
+
+        void UpdateRawNote()
+        {
+            if (rawNote != null) rawNote.Visibility = visualMode && visual.HasRawBlocks ? Visibility.Visible : Visibility.Collapsed;
         }
 
         public void SetFormula(string latex)
         {
             input.Text = latex;
             input.CaretIndex = input.Text.Length;
+            if (visualMode) { visual.Load(latex); visual.FocusEnd(); }
+            UpdateRawNote();
         }
 
         void InsertCode(string code)
@@ -670,6 +761,7 @@ namespace FoadPen
 
         void Insert()
         {
+            if (visualMode) input.Text = visual.Latex;
             if (input.Text.Trim().Length == 0) return;
             if (Target != null) ov.ReplaceFormula(Target, input.Text);
             else ov.InsertElement("math", Ui.Hex(ov.PenColor) + "\u001F" + input.Text, 0);
@@ -689,9 +781,10 @@ namespace FoadPen
             Check(r, "Dossiers sur le Bureau (Foad Pen › Captures, Cours, Mes schémas)", delegate
             {
                 Paths.EnsureAll();
-                string f = Path.Combine(Paths.Captures, "_test_ecriture.tmp");
-                File.WriteAllText(f, "ok");
-                File.Delete(f);
+                string f = Path.Combine(Paths.Captures, "_test_" + Guid.NewGuid().ToString("N") + ".tmp");
+                bool created = false;
+                try { using (FileStream fs = new FileStream(f, FileMode.CreateNew, FileAccess.Write)) { created = true; fs.WriteByte(1); } }
+                finally { if (created) File.Delete(f); }
                 return Paths.Root;
             });
             Check(r, "Raccourcis clavier", delegate
@@ -769,17 +862,23 @@ namespace FoadPen
             });
             Check(r, "Enregistrement / réouverture d'un cours", delegate
             {
-                string s1 = ov.Serialize();
-                string tmp = Path.Combine(Path.GetTempPath(), "foadpen_test.foadpen");
-                File.WriteAllText(tmp, s1, Encoding.UTF8);
-                string back = File.ReadAllText(tmp, Encoding.UTF8);
-                File.Delete(tmp);
-                if (back != s1) throw new Exception("fichier différent après relecture");
-                string before = Summary(ov);
-                ov.Deserialize(back);
-                string after = Summary(ov);
-                if (before != after) throw new Exception("contenu différent après réouverture (" + before + " / " + after + ")");
-                return "identique après réouverture (" + before + ")";
+                Overlay sample = new Overlay(true);
+                try
+                {
+                    sample.Ink.Strokes.Add(new System.Windows.Ink.Stroke(new System.Windows.Input.StylusPointCollection { new System.Windows.Input.StylusPoint(20, 20), new System.Windows.Input.StylusPoint(100, 100) }));
+                    string s1 = sample.Serialize();
+                    string tmp = Path.Combine(Path.GetTempPath(), "foadpen_test_" + Guid.NewGuid().ToString("N") + ".foadpen");
+                    string back;
+                    bool created = false;
+                    try { using (FileStream fs = new FileStream(tmp, FileMode.CreateNew, FileAccess.Write)) { created = true; using (StreamWriter w = new StreamWriter(fs, Encoding.UTF8)) w.Write(s1); } back = File.ReadAllText(tmp, Encoding.UTF8); }
+                    finally { if (created) File.Delete(tmp); }
+                    if (back != s1) throw new Exception("fichier différent après relecture");
+                    string before = Summary(sample);
+                    sample.Deserialize(back);
+                    string after = Summary(sample);
+                    if (before != after) throw new Exception("contenu différent après réouverture (" + before + " / " + after + ")");
+                    return "identique après réouverture (" + before + ")";
+                } finally { sample.Close(); }
             });
             Check(r, "Capture d'écran", delegate
             {
@@ -845,9 +944,11 @@ namespace FoadPen
             sb.AppendLine();
             foreach (string l in lines) sb.AppendLine(l);
             sb.AppendLine();
-            sb.AppendLine(bad == 0 ? (warn == 0 ? "RÉSULTAT : tout fonctionne." : "RÉSULTAT : fonctionne, avec " + warn + " remarque(s).") : "RÉSULTAT : " + bad + " problème(s) détecté(s).");
+            sb.AppendLine(bad == 0 ? (warn == 0 ? "RÉSULTAT : contrôles automatiques réussis." : "RÉSULTAT : contrôles terminés, avec " + warn + " remarque(s).") : "RÉSULTAT : " + bad + " problème(s) détecté(s).");
             string report = sb.ToString();
-            try { File.WriteAllText(Path.Combine(Paths.Ensure(Paths.Root), "verification.txt"), report, Encoding.UTF8); }
+            bool reportSaved = false;
+            string reportName = "verification-" + Guid.NewGuid().ToString("N") + ".txt";
+            try { using (FileStream fs = new FileStream(Path.Combine(Paths.Ensure(Paths.Root), reportName), FileMode.CreateNew, FileAccess.Write)) using (StreamWriter writer = new StreamWriter(fs, Encoding.UTF8)) { writer.Write(report); } reportSaved = true; }
             catch (Exception ex) { Log.Error("Rapport", ex); }
 
             CardWindow w = new CardWindow(660, 0);
@@ -872,8 +973,8 @@ namespace FoadPen
             head.Children.Add(badge);
             StackPanel ht = new StackPanel();
             ht.VerticalAlignment = VerticalAlignment.Center;
-            ht.Children.Add(Ui.Text(bad > 0 ? bad + " point(s) à corriger" : (warn > 0 ? "Fonctionne, avec " + warn + " remarque(s)" : "Tout fonctionne"), 20, Theme.Ink, true));
-            ht.Children.Add(Ui.Text("Rapport enregistré dans Bureau › Foad Pen › verification.txt", 12.5, Theme.Muted, false));
+            ht.Children.Add(Ui.Text(bad > 0 ? bad + " point(s) à corriger" : (warn > 0 ? "Contrôles terminés, avec " + warn + " remarque(s)" : "Contrôles automatiques réussis"), 20, Theme.Ink, true));
+            ht.Children.Add(Ui.Text(reportSaved ? "Rapport : Bureau / Foad Pen / " + reportName : "Rapport non enregistré", 12.5, Theme.Muted, false));
             head.Children.Add(ht);
             w.MakeDraggable(head);
             s.Children.Add(head);
@@ -930,7 +1031,7 @@ namespace FoadPen
             else if (ov.Bar != null) w.Owner = ov.Bar;
             w.Show();
             w.Activate();
-            if (ov.Bar != null) ov.Bar.Flash(bad == 0 ? "Vérification : tout fonctionne" : "Vérification : " + bad + " point(s) à corriger");
+            if (ov.Bar != null) ov.Bar.Flash(bad == 0 ? "Vérification : contrôles automatiques réussis" : "Vérification : " + bad + " point(s) à corriger");
         }
     }
 }
