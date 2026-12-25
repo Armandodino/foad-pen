@@ -68,9 +68,6 @@ jobs:
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.Drawing
-          $b = [Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\FoadPen_Setup_essai.exe"))
-          for ($k = 0; $k -lt $b.Length; $k += 8000) { "@@FoadPen_Setup_essai.exe@@" + $b.Substring($k, [Math]::Min(8000, $b.Length - $k)) }
-          "SHA256 " + (Get-FileHash FoadPen_Setup_essai.exe).Hash
           foreach ($f in Get-ChildItem captures\*.png) {
             $i = New-Object Drawing.Bitmap $f.FullName
             $j = "$($f.FullName).jpg"; $i.Save($j, [Drawing.Imaging.ImageFormat]::Jpeg)

@@ -870,7 +870,8 @@ namespace FoadPen
             Loaded += delegate
             {
                 Rect wa = SystemParameters.WorkArea;
-                Left = Math.Max(wa.Left, wa.Right - ActualWidth - 70);
+                double right = ov.Bar != null && ov.Bar.Left > wa.Left + wa.Width / 2 ? Math.Min(ov.Bar.Left + 12, wa.Right) : wa.Right;
+                Left = Math.Max(wa.Left, right - ActualWidth);
                 Top = Math.Max(wa.Top, wa.Bottom - ActualHeight - 4);
             };
             Closed += delegate { Settings.Set(Key, Current); };
