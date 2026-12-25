@@ -468,7 +468,7 @@ namespace FoadPen
             s.Children.Add(Theme.Title("Classe virtuelle"));
             s.Children.Add(Theme.Lead("Vous réduisez BigBlueButton pour montrer un PDF ou écrire au tableau ? De petites bulles en haut de l'écran vous disent ce qui se passe en classe."));
             UniformGrid g = Grid2(2);
-            g.Children.Add(Cell(Theme.Feature("hand", "Main levée", "Le nom de l'étudiant, avec un bouton pour baisser sa main. Les mains en attente restent affichées.")));
+            g.Children.Add(Cell(Theme.Feature("hand", "Main levée", "Une bulle avec le nom, 10 secondes. À partir de 3 mains, une seule liste. La pastille reste tant qu'une main est levée : touchez-la pour rouvrir la liste.")));
             g.Children.Add(Cell(Theme.Feature("mic", "Prise de parole", "Le nom de celui qui parle, tant qu'il parle.")));
             g.Children.Add(Cell(Theme.Feature("chat", "Message", "Le nom et le texte des messages de la discussion publique.")));
             g.Children.Add(Cell(Theme.Feature("eyeoff", "Discret", "Les bulles disparaissent toutes seules, et quand vous revenez sur BigBlueButton.")));

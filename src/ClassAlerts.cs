@@ -253,9 +253,11 @@ namespace FoadPen
     {
         // couleurs de BigBlueButton
         static readonly Brush Dark = Ui.B("#06172A"), Gray = Ui.B("#4E5A66"), Blue = Ui.B("#0F70D7"), BlueHover = Ui.B("#0C57A7"),
-            Teal = Ui.B("#008081"), Border1 = Ui.B("#DCE4EC"), Off = Ui.B("#F3F6F9");
+            Teal = Ui.B("#008081"), Border1 = Ui.B("#DCE4EC"), Off = Ui.B("#F3F6F9"), Fresh = Ui.B("#E5F0FB");
         const double Wide = 440;
         const int MaxCards = 3;
+        const int GroupFrom = 3;            // à partir de 3 mains levées : une seule bulle avec la liste
+        const double RowHeight = 38;
 
         readonly ClassLink link = new ClassLink();
         readonly Dispatcher ui;
@@ -275,8 +277,12 @@ namespace FoadPen
             public ClassAlert Alert;
             public FrameworkElement View;
             public DateTime End;
-            public bool Hover;
+            public bool Hover, Pinned;          // Pinned : liste ouverte par l'enseignant, elle reste jusqu'à ce qu'il la ferme
         }
+
+        List<ClassUser> demoHands;
+        readonly Dictionary<string, DateTime> fresh = new Dictionary<string, DateTime>();   // mains tout juste levées
+        Card Group { get { return cards.FirstOrDefault(c => c.Alert.Kind == "groupe"); } }
 
         [DllImport("user32.dll")] static extern bool SetWindowDisplayAffinity(IntPtr h, uint affinity);
 
@@ -369,6 +375,8 @@ namespace FoadPen
                 foreach (ClassUser v in voices) if (!now.Contains(v.Id) && v.Seen == DateTime.MaxValue) v.Seen = DateTime.Now;
                 // main baissée : sa bulle s'en va
                 foreach (Card c in cards.Where(c => c.Alert.Kind == "main" && !c.Alert.Force && !hands.Any(x => x.Id == c.Alert.Id)).ToList()) Remove(c);
+                Card gr = Group;
+                if (gr != null && !gr.Alert.Force) { if (hands.Count == 0) Remove(gr); else FillGroup(gr); }
                 Draw();
             }
             else if (t == "alerte")
@@ -381,30 +389,174 @@ namespace FoadPen
         {
             if (!active && !a.Force) return;
             EnsureWindow();
+            if (a.Kind == "main" && !a.Force)
+            {
+                fresh[a.Id] = DateTime.Now;
+                if (hands.Count >= GroupFrom) { ShowGroup(false, false); return; }
+            }
             Card same = cards.FirstOrDefault(c => a.Kind == "main" && c.Alert.Kind == "main" && c.Alert.Id == a.Id);
             if (same != null) Remove(same);
             while (cards.Count >= MaxCards) Remove(cards.FirstOrDefault(c => c.Alert.Kind != "main") ?? cards[0]);
             Card n = new Card();
             n.Alert = a;
-            n.End = DateTime.Now.AddSeconds(a.Kind == "main" ? 10 : 7);
+            n.End = DateTime.Now.AddSeconds(a.Kind == "main" ? 10 : Math.Min(14, 7 + a.Text.Length / 25.0));   // un long message reste plus longtemps
             n.View = BuildCard(n);
             cards.Add(n);
             stack.Children.Add(n.View);
             Draw();
+            Appear(n.View);
+        }
+
+        static void Appear(FrameworkElement view)
+        {
             TranslateTransform tr = new TranslateTransform(0, -14);
-            n.View.RenderTransform = tr;
+            view.RenderTransform = tr;
             QuadraticEase ease = new QuadraticEase();
             DoubleAnimation move = new DoubleAnimation(-14, 0, TimeSpan.FromMilliseconds(220));
             move.EasingFunction = ease;
             tr.BeginAnimation(TranslateTransform.YProperty, move);
-            n.View.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(180)));
+            view.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(180)));
+        }
+
+        /// <summary>Plusieurs mains levées : une seule bulle, avec tous les noms par ordre d'arrivée.</summary>
+        void ShowGroup(bool pinned, bool demo)
+        {
+            EnsureWindow();
+            Card g = Group;
+            if (g != null && g.Alert.Force != demo) { Remove(g); g = null; }
+            foreach (Card c in cards.Where(c => c.Alert.Kind == "main").ToList()) Remove(c);
+            bool isNew = g == null;
+            if (isNew)
+            {
+                g = new Card();
+                g.Alert = new ClassAlert { Kind = "groupe", Id = "groupe", Name = "", Text = "", Force = demo };
+                g.View = new Grid();
+                while (cards.Count >= MaxCards) Remove(cards[0]);
+                cards.Insert(0, g);
+                stack.Children.Insert(0, g.View);
+            }
+            g.Pinned |= pinned;
+            g.End = DateTime.Now.AddSeconds(15);
+            FillGroup(g);
+            Draw();
+            if (isNew) Appear(g.View);
+        }
+
+        void ToggleGroup()
+        {
+            Card g = Group;
+            if (g != null) { Remove(g); Draw(); } else ShowGroup(true, false);
+        }
+
+        void FillGroup(Card c)
+        {
+            bool demo = c.Alert.Force;
+            List<ClassUser> l = demo ? demoHands : hands;
+            StackPanel rows = new StackPanel();
+            FrameworkElement last = null;
+            for (int i = 0; i < l.Count; i++)
+            {
+                ClassUser u = l[i];
+                DateTime when;
+                bool recent = fresh.TryGetValue(u.Id, out when) && (DateTime.Now - when).TotalSeconds < 10;
+                Grid row = new Grid();
+                row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(24) });
+                row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                row.ColumnDefinitions.Add(new ColumnDefinition());
+                row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                TextBlock no = Ui.Text((i + 1).ToString(), 12.5, Gray, false);
+                no.VerticalAlignment = VerticalAlignment.Center;
+                row.Children.Add(no);
+                Border av = new Border();
+                av.Width = 26; av.Height = 26;
+                av.CornerRadius = new CornerRadius(13);
+                av.Background = UserBrush(u.Color);
+                av.Margin = new Thickness(0, 0, 9, 0);
+                TextBlock ini = Ui.Text(Initials(u.Name), 10.5, Brushes.White, true);
+                ini.HorizontalAlignment = HorizontalAlignment.Center;
+                ini.VerticalAlignment = VerticalAlignment.Center;
+                av.Child = ini;
+                Grid.SetColumn(av, 1);
+                row.Children.Add(av);
+                TextBlock name = Ui.Text(u.Name, 13.5, Dark, true);
+                name.VerticalAlignment = VerticalAlignment.Center;
+                name.TextTrimming = TextTrimming.CharacterEllipsis;
+                name.ToolTip = u.Name;
+                Grid.SetColumn(name, 2);
+                row.Children.Add(name);
+                Border low = LowerButton(u.Name, delegate
+                {
+                    if (demo) { demoHands.Remove(u); if (demoHands.Count == 0) { Remove(c); Draw(); } else FillGroup(c); }
+                    else Lower(u.Id);
+                });
+                low.Padding = new Thickness(10, 3, 10, 4);
+                Grid.SetColumn(low, 3);
+                row.Children.Add(low);
+                Border line = new Border();
+                line.Height = RowHeight;
+                line.CornerRadius = new CornerRadius(5);
+                line.Padding = new Thickness(8, 0, 6, 0);
+                line.Background = recent ? Fresh : Brushes.Transparent;
+                line.Child = row;
+                rows.Children.Add(line);
+                if (recent) last = line;
+            }
+            ScrollViewer sv = new ScrollViewer();
+            sv.MaxHeight = RowHeight * 6.5;     // au-delà de 6 noms, la liste défile (la demi-ligne le montre)
+            sv.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
+            sv.PanningMode = PanningMode.VerticalOnly;
+            sv.Content = rows;
+
+            Grid head = new Grid();
+            head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            head.ColumnDefinitions.Add(new ColumnDefinition());
+            head.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            head.Margin = new Thickness(8, 0, 0, 4);
+            head.Children.Add(Dot("hand", Blue, 26));
+            TextBlock title = Ui.Text(l.Count + (l.Count > 1 ? " mains levées" : " main levée"), 14.5, Dark, true);
+            title.VerticalAlignment = VerticalAlignment.Center;
+            Grid.SetColumn(title, 1);
+            head.Children.Add(title);
+            Border x = CloseButton(c);
+            Grid.SetColumn(x, 2);
+            head.Children.Add(x);
+            StackPanel body = new StackPanel();
+            body.Children.Add(head);
+            body.Children.Add(sv);
+
+            Grid host = (Grid)c.View;
+            host.Children.Clear();
+            Shell(host, body, new Thickness(6, 7, 8, 8));
+            if (c.Alert.Id.Length > 0)
+            {
+                c.Alert.Id = "";                // une seule fois : la bulle est redessinée à chaque changement
+                Hoverable(host, c);
+            }
+            if (last != null)
+            {
+                FrameworkElement target = last;
+                sv.Loaded += delegate { target.BringIntoView(); };
+            }
+        }
+
+        void Lower(string id)
+        {
+            if (source != null) source.Send("t=baisser&id=" + Uri.EscapeDataString(id));
         }
 
         /// <summary>Exemple, depuis l'aide de Foad Pen.</summary>
         public void Demo()
         {
-            Show(new ClassAlert { Kind = "main", Id = "ex1", Name = "KOUAMÉ Awa", Color = "#7B1FA2", Force = true });
-            Show(new ClassAlert { Kind = "message", Id = "ex2", Name = "YAO Serge", Color = "#0277BD", Text = "Monsieur, pouvez-vous reprendre la deuxième formule ?", Force = true });
+            demoHands = new List<ClassUser>
+            {
+                new ClassUser { Id = "ex1", Name = "KOUAMÉ Awa", Color = "#7B1FA2" },
+                new ClassUser { Id = "ex2", Name = "TRAORÉ Issa", Color = "#AD1457" },
+                new ClassUser { Id = "ex3", Name = "N'GUESSAN Kouadio", Color = "#4527A0" },
+                new ClassUser { Id = "ex4", Name = "KONÉ Fatou", Color = "#00695C" },
+            };
+            fresh["ex4"] = DateTime.Now;
+            ShowGroup(false, true);
+            Show(new ClassAlert { Kind = "message", Id = "ex5", Name = "YAO Serge", Color = "#0277BD", Text = "Monsieur, pouvez-vous reprendre la deuxième formule ?", Force = true });
         }
 
         void Remove(Card c)
@@ -418,7 +570,7 @@ namespace FoadPen
         {
             DateTime now = DateTime.Now;
             bool changed = false;
-            foreach (Card c in cards.Where(c => !c.Hover && c.End < now).ToList()) { Remove(c); changed = true; }
+            foreach (Card c in cards.Where(c => !c.Hover && !c.Pinned && c.End < now).ToList()) { Remove(c); changed = true; }
             changed |= voices.RemoveAll(v => v.Seen != DateTime.MaxValue && (now - v.Seen).TotalSeconds > 2.5) > 0;
             if (changed) Draw();
         }
@@ -544,7 +696,9 @@ namespace FoadPen
         {
             string text = hands[0].Name + (hands.Count > 1 ? "  +" + (hands.Count - 1) : "");
             Border b = Pill(Dark, Dot("hand", Blue, 22), text);
-            b.ToolTip = "Mains levées, par ordre d'arrivée :\n" + string.Join("\n", hands.Select((h, i) => (i + 1) + ". " + h.Name));
+            b.ToolTip = "Mains levées, par ordre d'arrivée :\n" + string.Join("\n", hands.Select((h, i) => (i + 1) + ". " + h.Name)) + "\n\nToucher pour ouvrir la liste";
+            b.Cursor = Cursors.Hand;
+            Ui.OnClick(b, ToggleGroup);
             return b;
         }
 
@@ -606,27 +760,72 @@ namespace FoadPen
 
             if (a.Kind == "main")
             {
-                Border low = new Border();
-                low.Background = Blue;
-                low.CornerRadius = new CornerRadius(4);
-                low.Padding = new Thickness(12, 6, 12, 7);
-                low.Margin = new Thickness(10, 0, 0, 0);
-                low.VerticalAlignment = VerticalAlignment.Center;
-                low.Cursor = Cursors.Hand;
-                low.ToolTip = "Baisser la main de " + a.Name;
-                low.Child = Ui.Text("Baisser", 13, Brushes.White, true);
-                low.MouseEnter += delegate { low.Background = BlueHover; };
-                low.MouseLeave += delegate { low.Background = Blue; };
-                Ui.OnClick(low, delegate
+                Border low = LowerButton(a.Name, delegate
                 {
-                    if (!a.Force && source != null) source.Send("t=baisser&id=" + Uri.EscapeDataString(a.Id));
+                    if (!a.Force) Lower(a.Id);
                     Remove(c);
                     Draw();
                 });
+                low.Margin = new Thickness(10, 0, 0, 0);
                 Grid.SetColumn(low, 2);
                 g.Children.Add(low);
             }
 
+            Border x = CloseButton(c);
+            Grid.SetColumn(x, 3);
+            g.Children.Add(x);
+
+            Grid host = new Grid();
+            Shell(host, g, new Thickness(12, 9, 8, 9));
+            Hoverable(host, c);
+            return host;
+        }
+
+        static void Shell(Grid host, UIElement body, Thickness padding)
+        {
+            Border b = new Border();
+            b.Background = Brushes.White;
+            b.BorderBrush = Border1;
+            b.BorderThickness = new Thickness(1);
+            b.CornerRadius = new CornerRadius(8);
+            b.Padding = padding;
+            b.Margin = new Thickness(0, 6, 0, 2);
+            b.Child = body;
+            // l'ombre est sur un calque séparé : le texte reste net
+            Border shade = new Border();
+            shade.Background = Brushes.White;
+            shade.CornerRadius = new CornerRadius(8);
+            shade.Margin = b.Margin;
+            shade.Effect = Shadow(12, 0.28);
+            host.Children.Add(shade);
+            host.Children.Add(b);
+        }
+
+        /// <summary>Tant que la souris est dessus, la bulle ne disparaît pas.</summary>
+        static void Hoverable(FrameworkElement e, Card c)
+        {
+            e.MouseEnter += delegate(object s, MouseEventArgs a) { if (a.StylusDevice == null) c.Hover = true; };
+            e.MouseLeave += delegate { c.Hover = false; DateTime min = DateTime.Now.AddSeconds(3); if (c.End < min) c.End = min; };
+        }
+
+        static Border LowerButton(string who, Action click)
+        {
+            Border low = new Border();
+            low.Background = Blue;
+            low.CornerRadius = new CornerRadius(4);
+            low.Padding = new Thickness(12, 6, 12, 7);
+            low.VerticalAlignment = VerticalAlignment.Center;
+            low.Cursor = Cursors.Hand;
+            low.ToolTip = "Baisser la main de " + who;
+            low.Child = Ui.Text("Baisser", 13, Brushes.White, true);
+            low.MouseEnter += delegate { low.Background = BlueHover; };
+            low.MouseLeave += delegate { low.Background = Blue; };
+            Ui.OnClick(low, click);
+            return low;
+        }
+
+        Border CloseButton(Card c)
+        {
             Border x = new Border();
             x.Width = 28;
             x.Height = 28;
@@ -642,29 +841,7 @@ namespace FoadPen
             x.MouseEnter += delegate { x.Background = Off; };
             x.MouseLeave += delegate { x.Background = Brushes.Transparent; };
             Ui.OnClick(x, delegate { Remove(c); Draw(); });
-            Grid.SetColumn(x, 3);
-            g.Children.Add(x);
-
-            Border b = new Border();
-            b.Background = Brushes.White;
-            b.BorderBrush = Border1;
-            b.BorderThickness = new Thickness(1);
-            b.CornerRadius = new CornerRadius(8);
-            b.Padding = new Thickness(12, 9, 8, 9);
-            b.Margin = new Thickness(0, 6, 0, 2);
-            b.Child = g;
-            // l'ombre est sur un calque séparé : le texte reste net
-            Border shade = new Border();
-            shade.Background = Brushes.White;
-            shade.CornerRadius = new CornerRadius(8);
-            shade.Margin = b.Margin;
-            shade.Effect = Shadow(12, 0.28);
-            Grid host = new Grid();
-            host.Children.Add(shade);
-            host.Children.Add(b);
-            host.MouseEnter += delegate { c.Hover = true; };
-            host.MouseLeave += delegate { c.Hover = false; c.End = DateTime.Now.AddSeconds(3); };
-            return host;
+            return x;
         }
     }
 }

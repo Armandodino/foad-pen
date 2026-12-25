@@ -44,6 +44,14 @@ const refus = (origine) => new Promise((r) => { const s = net.connect(47615, '12
   await attendre(3500);
   await maj({ mains: { user: [...deux.user, { userId: 'f', name: 'N\'GUESSAN Kouadio Jean-Baptiste Emmanuel', color: '#4527a0' }] } });
   await attendre(4500); photo('5-tableau-blanc.png');
+  // beaucoup de mains : une seule bulle avec la liste, qui part toute seule et se rouvre par la pastille
+  const noms = ['KOUAMÉ Awa', 'YAO Serge', 'N\'GUESSAN Kouadio', 'KONÉ Fatou', 'BAMBA Moussa', 'GNAMIEN Ange', 'DIALLO Mariam', 'ZADI Franck'];
+  const huit = { user: noms.map((name, i) => ({ userId: 'g' + i, name, color: ['#7b1fa2', '#0277bd', '#4527a0', '#00695c', '#ad1457'][i % 5] })) };
+  await maj({ mains: { user: [] } }); await attendre(600); await maj({ mains: { user: huit.user.slice(0, 5) } }); await attendre(1500); photo('6-cinq-mains.png');
+  await maj({ mains: huit }); await attendre(1500); photo('7-huit-mains.png');
+  await attendre(16000); photo('8-apres-15-secondes.png');
+  ps(`Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public class S { [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f,uint x,uint y,uint d,int e); }'; [S]::SetCursorPos(430,27); Start-Sleep -m 300; [S]::mouse_event(2,0,0,0,0); Start-Sleep -m 80; [S]::mouse_event(4,0,0,0,0); Start-Sleep -m 200; [S]::SetCursorPos(100,600)`);
+  await attendre(17000); photo('9-liste-rouverte.png');
   await maj({ paroles: { user_voice: [] } }); await reduire(false); await attendre(4000); photo('4-retour-classe.png');
   await nav.close(); console.log(rate ? rate + ' échec(s)' : 'Tout est passé'); process.exit(rate ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
