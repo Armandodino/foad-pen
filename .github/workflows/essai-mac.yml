@@ -1,13 +1,18 @@
-# Foad Classe pour Mac : construit l'application et l'essaie avec un vrai Chrome. Ne publie rien.
-name: Essayer la bulle sur Mac
+# Foad Classe pour Mac : construit l'application et l'essaie avec un vrai Chrome.
+# Sur la branche principale, met ensuite le fichier en ligne, toujours à la même adresse :
+# https://github.com/Armandodino/foad-pen/releases/download/mac/FoadClasse_Mac.dmg
+name: Bulle de la classe pour Mac
 
 on:
   workflow_dispatch:
   push:
-    branches: ['bulle-mac**']
+    branches: [main, 'bulle-mac**']
+    paths:
+      - 'mac/**'
+      - '.github/workflows/essai-mac.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   mac:
@@ -30,3 +35,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: foad-classe-mac, path: mac/sortie }
+      - name: Mettre en ligne
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(sed -n 's/^let versionApp = "\(.*\)"/\1/p' mac/main.swift)
+          printf '%s\n' "La bulle de la classe virtuelle pour les enseignants qui ont un Mac (macOS 13 ou plus récent, Intel et Apple Silicon). Le stylo et le tableau de Foad Pen restent réservés à Windows." "" "**Version d'essai**, testée avec une classe simulée." "" "1. Téléchargez \`FoadClasse_Mac.dmg\`, ouvrez-le et glissez « Foad Classe » dans Applications." "2. Ouvrez l'application. macOS la bloque la première fois, car elle n'est pas signée auprès d'Apple : allez dans Réglages Système > Confidentialité et sécurité, puis « Ouvrir quand même »." "3. Faites vos classes avec Google Chrome. S'il demande l'accès aux applications de cet appareil, choisissez « Autoriser »." > notes.md
+          if gh release view mac >/dev/null 2>&1; then
+            gh release edit mac --title "Foad Classe pour Mac $V (essai)" --notes-file notes.md --prerelease
+            gh release upload mac mac/sortie/FoadClasse_Mac.dmg --clobber
+          else
+            gh release create mac mac/sortie/FoadClasse_Mac.dmg --target "$GITHUB_SHA" --title "Foad Classe pour Mac $V (essai)" --notes-file notes.md --prerelease
+          fi

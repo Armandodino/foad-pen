@@ -11,7 +11,8 @@
 
 <p align="center">
   <a href="#english">English</a> · <a href="#français">Français</a> ·
-  <a href="https://github.com/Armandodino/foad-pen-mises-a-jour/raw/main/FoadPen_Setup.exe"><b>Download / Télécharger</b></a>
+  <a href="https://github.com/Armandodino/foad-pen-mises-a-jour/raw/main/FoadPen_Setup.exe"><b>Windows</b></a> ·
+  <a href="https://github.com/Armandodino/foad-pen/releases/download/mac/FoadClasse_Mac.dmg"><b>Mac (class bubble / bulle de la classe)</b></a>
 </p>
 
 <p align="center">
@@ -51,9 +52,14 @@ Commercial tools such as Epic Pen cover the annotation part, but not the subject
 
 ### Install
 
-Download the installer, which always points to the latest version:
+Both links always point to the latest version.
 
-**https://github.com/Armandodino/foad-pen-mises-a-jour/raw/main/FoadPen_Setup.exe**
+| Computer | Download | What it contains |
+|---|---|---|
+| **Windows 10, 11** | [FoadPen_Setup.exe](https://github.com/Armandodino/foad-pen-mises-a-jour/raw/main/FoadPen_Setup.exe) | Foad Pen and the virtual class bubble |
+| **Mac** (macOS 13+) | [FoadClasse_Mac.dmg](https://github.com/Armandodino/foad-pen/releases/download/mac/FoadClasse_Mac.dmg) | The virtual class bubble only, trial version |
+
+On a Mac, the app is not signed with Apple: on first launch, go to System Settings > Privacy & Security and click "Open Anyway". Teach with Chrome; Safari blocks the link with the bubble.
 
 Run it. It installs for the current user, with no administrator rights, and adds Desktop and Start menu shortcuts and an optional launch at startup. Windows 10 or 11 is enough: the required .NET Framework 4 ships with Windows.
 
@@ -100,6 +106,7 @@ setup/        NSIS installer script, wizard artwork, license page, release notes
 publication/  current installer and update manifest
 dev/          scripts that generate the diagrams, icons and .ico file
 bigbluebutton/  BigBlueButton 3.0 plugin that feeds the virtual class bubble
+mac/            the virtual class bubble for Mac (Swift)
 .github/      automated Windows build and release (GitHub Actions)
 compiler.bat  one-step build on Windows
 ```
@@ -142,9 +149,14 @@ Les outils commerciaux comme Epic Pen couvrent l'annotation, mais pas le contenu
 
 ### Installer
 
-Téléchargez l'installateur ; ce lien donne toujours la dernière version :
+Ces deux liens donnent toujours la dernière version.
 
-**https://github.com/Armandodino/foad-pen-mises-a-jour/raw/main/FoadPen_Setup.exe**
+| Ordinateur | Téléchargement | Contenu |
+|---|---|---|
+| **Windows 10, 11** | [FoadPen_Setup.exe](https://github.com/Armandodino/foad-pen-mises-a-jour/raw/main/FoadPen_Setup.exe) | Foad Pen et la bulle de la classe virtuelle |
+| **Mac** (macOS 13 ou plus récent) | [FoadClasse_Mac.dmg](https://github.com/Armandodino/foad-pen/releases/download/mac/FoadClasse_Mac.dmg) | La bulle de la classe virtuelle seulement, version d'essai |
+
+Sur Mac, l'application n'est pas signée auprès d'Apple : à la première ouverture, allez dans Réglages Système > Confidentialité et sécurité, puis cliquez sur « Ouvrir quand même ». Faites vos classes avec Chrome ; Safari bloque la liaison avec la bulle.
 
 Lancez-le. Il installe Foad Pen pour l'utilisateur courant, sans droits administrateur, avec raccourcis Bureau et menu Démarrer et lancement facultatif au démarrage. Windows 10 ou 11 suffit : le .NET Framework 4 nécessaire est fourni avec Windows.
 
