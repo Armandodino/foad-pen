@@ -1,0 +1,40 @@
+# Essai des bulles de la classe virtuelle : compile Foad Pen, le lance avec un vrai Chrome
+# et prend des photos de l'écran. Ne publie aucune mise à jour.
+name: Essayer les bulles de la classe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['bulles-**']
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler
+        shell: cmd
+        run: compiler.bat /q
+      - name: Essayer
+        shell: pwsh
+        run: |
+          if (!(Test-Path FoadPen.exe)) { throw "La compilation a échoué" }
+          New-Item -ItemType Directory -Force "$env:APPDATA\FoadPen" | Out-Null
+          "classe_sites = http://127.0.0.1:8765" | Set-Content "$env:APPDATA\FoadPen\reglages.txt" -Encoding ascii
+          npm install --no-save --no-audit --no-fund playwright-core@1.54
+          Start-Process .\FoadPen.exe
+          Start-Sleep 8
+          node tests\classe\essai.js
+          $code = $LASTEXITCODE
+          if (Test-Path "$env:APPDATA\FoadPen\erreurs.log") { Get-Content "$env:APPDATA\FoadPen\erreurs.log" }
+          exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: essai
+          path: |
+            FoadPen.exe
+            captures

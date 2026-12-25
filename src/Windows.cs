@@ -93,6 +93,7 @@ namespace FoadPen
             AddNav(list, "maths", "Mathématiques", PageMaths);
             AddNav(list, "schema", "Schémas", PageSchemas);
             AddNav(list, "board", "Tableau et cours", PageBoard);
+            AddNav(list, "hand", "Classe virtuelle", PageClass);
             AddNav(list, "keyboard", "Raccourcis", PageKeys);
             AddNav(list, "info", "À propos", PageAbout);
             sd.Children.Add(list);
@@ -458,6 +459,31 @@ namespace FoadPen
             });
             edit.Margin = new Thickness(0, 18, 0, 0);
             s.Children.Add(edit);
+            return s;
+        }
+
+        UIElement PageClass()
+        {
+            StackPanel s = new StackPanel();
+            s.Children.Add(Theme.Title("Classe virtuelle"));
+            s.Children.Add(Theme.Lead("Vous réduisez BigBlueButton pour montrer un PDF ou écrire au tableau ? De petites bulles en haut de l'écran vous disent ce qui se passe en classe."));
+            UniformGrid g = Grid2(2);
+            g.Children.Add(Cell(Theme.Feature("hand", "Main levée", "Le nom de l'étudiant, avec un bouton pour baisser sa main. Les mains en attente restent affichées.")));
+            g.Children.Add(Cell(Theme.Feature("mic", "Prise de parole", "Le nom de celui qui parle, tant qu'il parle.")));
+            g.Children.Add(Cell(Theme.Feature("chat", "Message", "Le nom et le texte des messages de la discussion publique.")));
+            g.Children.Add(Cell(Theme.Feature("eyeoff", "Discret", "Les bulles disparaissent toutes seules, et quand vous revenez sur BigBlueButton.")));
+            s.Children.Add(g);
+            bool on = ClassAlerts.Enabled, linked = ov.Class != null && ov.Class.Connected;
+            s.Children.Add(Theme.Heading(!on ? "BULLES DÉSACTIVÉES" : (linked ? "BULLES ACTIVÉES, CLASSE RELIÉE" : "BULLES ACTIVÉES, AUCUNE CLASSE OUVERTE")));
+            s.Children.Add(Theme.Row(
+                Theme.Primary("Voir un exemple", "eye", delegate { if (ov.Class != null) ov.Class.Demo(); }),
+                Theme.Secondary(on ? "Désactiver les bulles" : "Activer les bulles", null, delegate
+                {
+                    ClassAlerts.Enabled = !on;
+                    if (ov.Class != null) { if (on) ov.Class.Stop(); else ov.Class.Start(); }
+                    page.Content = PageClass();
+                })));
+            s.Children.Add(Theme.TipBox("La première fois, Chrome demande si la classe virtuelle peut accéder aux applications de cet appareil : choisissez « Autoriser »."));
             return s;
         }
 
@@ -885,6 +911,12 @@ namespace FoadPen
                 BitmapSource bs = Native.CaptureScreen();
                 if (bs.PixelWidth < 100 || bs.PixelHeight < 100) throw new Exception("capture vide");
                 return bs.PixelWidth + " × " + bs.PixelHeight + " px";
+            });
+            Check(r, "Bulles de la classe virtuelle", delegate
+            {
+                if (!ClassAlerts.Enabled) return "désactivées par l'utilisateur";
+                if (ov.Class == null || !ov.Class.Listening) throw new Warning("liaison indisponible (port " + ClassLink.Port + " déjà utilisé ?)");
+                return ov.Class.Connected ? "prêtes, classe reliée" : "prêtes";
             });
             Check(r, "Halo et projecteur", delegate
             {

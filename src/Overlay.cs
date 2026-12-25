@@ -66,6 +66,7 @@ namespace FoadPen
         public List<string> FailedHotkeys = new List<string>();
         public bool RunSelfTestOnStart;
         public bool StartedAtBoot;
+        public ClassAlerts Class;
 
         public readonly Page Screen = new Page();
         public readonly Page[] Board = new Page[PageCount];
@@ -227,6 +228,8 @@ namespace FoadPen
             topmostTimer.Start();
             autosaveTimer.Start();
             Updater.StartAutomaticChecks(this);
+            Class = new ClassAlerts(Dispatcher);
+            Class.Start();
             if (Application.Current != null)
                 Application.Current.SessionEnding += delegate { CommitText(); SaveSession(Paths.Session); };
             if (FailedHotkeys.Count > 0)
@@ -241,6 +244,7 @@ namespace FoadPen
         {
             CommitText();
             SaveSession(Paths.Session);
+            if (Class != null) Class.Stop();
             foreach (int id in hotkeys.Keys) Native.UnregisterHotKey(Hwnd, id);
             Application.Current.Shutdown();
         }
@@ -251,6 +255,7 @@ namespace FoadPen
             if (spot != null && SpotOn) Native.BringTop(spot.Hwnd);
             if (halo != null && HaloOn) Native.BringTop(halo.Hwnd);
             if (Bar != null) { Native.BringTop(Bar.Hwnd); Bar.KeepFlyoutOnTop(); }
+            if (Class != null) Class.KeepOnTop();
         }
 
         // ============================ Raccourcis ============================
