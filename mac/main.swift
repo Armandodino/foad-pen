@@ -28,7 +28,9 @@ enum Raccourcis {
             installe = true
         }
         let touches = codes(); var n: UInt32 = 1
-        for (nom, code) in liste.map({ ($0.lettre, touches[$0.lettre]) }) + [("suivante", UInt32(kVK_PageDown)), ("precedente", UInt32(kVK_PageUp))] {
+        var tous: [(String, UInt32?)] = liste.map { ($0.lettre, touches[$0.lettre]) }
+        tous.append(("suivante", UInt32(kVK_PageDown))); tous.append(("precedente", UInt32(kVK_PageUp)))
+        for (nom, code) in tous {
             var r: EventHotKeyRef?
             if let c = code, RegisterEventHotKey(c, UInt32(controlKey | shiftKey), EventHotKeyID(signature: 0x464F4144, id: n), GetApplicationEventTarget(), 0, &r) == noErr, let r = r { prises.append(r); actions[n] = { f(nom) } } else { refuses.insert(nom) }
             n += 1

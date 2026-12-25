@@ -1,1 +1,1 @@
-Les prochaines mises à jour s'annonceront toutes seules en bas de l'écran. Avec aussi la bulle de la classe virtuelle : mains levées, prises de parole et messages, même quand BigBlueButton est réduit.
+Foad Pen existe maintenant aussi sur Mac, et vos cours enregistrés s'ouvrent sur les deux systèmes.

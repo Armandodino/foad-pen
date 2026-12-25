@@ -1882,6 +1882,7 @@ namespace FoadPen
                         new StrokeCollection(strokes).Save(ms);
                         sb.AppendLine("INK|" + Convert.ToBase64String(ms.ToArray()));
                     }
+                    foreach (Stroke st in strokes) sb.AppendLine(PlainStroke(st));   // les mêmes traits, lisibles par Foad Pen sur Mac
                 }
                 foreach (UIElement el in p.Elements)
                 {
@@ -1895,6 +1896,47 @@ namespace FoadPen
                 }
             }
             return sb.ToString();
+        }
+
+        /// <summary>Trait en texte : TR|genre|couleur|largeur|hauteur|x,y,pression …  (e : écriture, f : forme, s : surligneur)</summary>
+        static string PlainStroke(Stroke st)
+        {
+            DrawingAttributes da = st.DrawingAttributes;
+            StringBuilder sb = new StringBuilder("TR|" + (da.IsHighlighter ? "s" : da.FitToCurve ? "e" : "f") + "|" + Ui.Hex(da.Color) + "|" + Num(da.Width) + "|" + Num(da.Height) + "|");
+            bool first = true;
+            foreach (StylusPoint q in st.StylusPoints)
+            {
+                if (!first) sb.Append(' ');
+                first = false;
+                sb.Append(Num(q.X)).Append(',').Append(Num(q.Y)).Append(',').Append(Num(da.IgnorePressure ? 0.5 : q.PressureFactor));
+            }
+            return sb.ToString();
+        }
+
+        /// <summary>Relit un trait en texte (cours enregistré sur Mac) ; une forme peut y tenir en plusieurs morceaux.</summary>
+        static void ReadPlainStroke(string[] f, StrokeCollection target)
+        {
+            DrawingAttributes da = new DrawingAttributes();
+            da.Color = (Color)ColorConverter.ConvertFromString(f[2]);
+            da.Width = Math.Max(0.5, ParseNum(f[3]));
+            da.Height = Math.Max(0.5, ParseNum(f[4]));
+            da.IsHighlighter = f[1] == "s";
+            da.StylusTip = da.IsHighlighter ? StylusTip.Rectangle : StylusTip.Ellipse;
+            da.FitToCurve = f[1] != "f";
+            da.IgnorePressure = f[1] != "e";
+            foreach (string part in f[5].Split(';'))
+            {
+                StylusPointCollection pts = new StylusPointCollection();
+                foreach (string q in part.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    string[] v = q.Split(',');
+                    if (v.Length < 2) continue;
+                    double x = ParseNum(v[0]), y = ParseNum(v[1]), p = v.Length > 2 ? ParseNum(v[2]) : 0.5;
+                    if (double.IsNaN(x) || double.IsNaN(y) || double.IsNaN(p)) continue;
+                    pts.Add(new StylusPoint(x, y, (float)Math.Max(0, Math.Min(1, p))));
+                }
+                if (pts.Count > 0) target.Add(new Stroke(pts, da.Clone()));
+            }
         }
 
         static string Num(double d) { return double.IsNaN(d) ? "NaN" : d.ToString("0.##", CultureInfo.InvariantCulture); }
@@ -1922,6 +1964,7 @@ namespace FoadPen
                     p.Bg = 0;
                 }
                 Page target = null;
+                bool ink = false;   // les traits de Windows (INK) passent avant leur copie en texte (TR)
                 foreach (string raw in text.Split('\n'))
                 {
                     string line = raw.TrimEnd('\r');
@@ -1931,6 +1974,7 @@ namespace FoadPen
                         if (f[0] == "PAGE" && f.Length >= 3)
                         {
                             int idx;
+                            ink = false;
                             target = f[1] == "ecran" ? Screen : (int.TryParse(f[1], out idx) && idx >= 1 && idx <= PageCount ? Board[idx - 1] : null);
                             if (target != null) int.TryParse(f[2], out target.Bg);
                         }
@@ -1938,7 +1982,9 @@ namespace FoadPen
                         {
                             using (MemoryStream ms = new MemoryStream(Convert.FromBase64String(f[1])))
                                 target.Strokes.Add(new StrokeCollection(ms));
+                            ink = true;
                         }
+                        else if (f[0] == "TR" && target != null && !ink && f.Length >= 6) ReadPlainStroke(f, target.Strokes);
                         else if (f[0] == "EL" && target != null && f.Length >= 7)
                         {
                             UIElement el = CreateElement(f[1], Encoding.UTF8.GetString(Convert.FromBase64String(f[6])));

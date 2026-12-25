@@ -977,7 +977,9 @@ namespace FoadPen
                     sample.Deserialize(back);
                     string after = Summary(sample);
                     if (before != after) throw new Exception("contenu différent après réouverture (" + before + " / " + after + ")");
-                    return "identique après réouverture (" + before + ")";
+                    sample.Deserialize(string.Join("\n", back.Split('\n').Where(x => !x.StartsWith("INK|")).ToArray()));   // comme un cours venu d'un Mac
+                    if (Summary(sample) != before) throw new Exception("contenu différent au format du Mac (" + before + " / " + Summary(sample) + ")");
+                    return "identique après réouverture, aussi au format du Mac (" + before + ")";
                 } finally { sample.Close(); }
             });
             Check(r, "Capture d'écran", delegate

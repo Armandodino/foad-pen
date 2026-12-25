@@ -110,6 +110,7 @@ namespace FoadPen
             get
             {
                 if (ClassProcess.Connected) return true;
+                foreach (Window w in Application.Current.Windows) if (w is NewsWindow && w.IsVisible) return true;   // une seule annonce à la fois
                 StringBuilder name = new StringBuilder(64);
                 GetClassName(GetForegroundWindow(), name, 64);
                 return name.ToString() == "screenClass";

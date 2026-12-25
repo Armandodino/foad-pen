@@ -1,23 +1,32 @@
-FOAD CLASSE POUR MAC
-La bulle de la classe virtuelle - FOAD, Université Jean Lorougnon Guédé
+FOAD PEN POUR MAC
+Annotation à l'écran, tableau et bulle de la classe virtuelle
+FOAD, Université Jean Lorougnon Guédé
 macOS 13 ou plus récent, Mac Intel ou Apple Silicon
 
 INSTALLER
-1. Glissez « Foad Classe » sur le dossier « Applications ».
-2. Ouvrez « Foad Classe » depuis Applications.
+1. Glissez « Foad Pen » sur le dossier « Applications ».
+2. Ouvrez « Foad Pen » depuis Applications.
 3. La première fois, macOS bloque l'ouverture, car l'application n'est pas
    signée auprès d'Apple. Fermez le message, puis ouvrez
    Réglages Système > Confidentialité et sécurité, descendez,
    et cliquez sur « Ouvrir quand même ».
 
 UTILISER
-- Faites vos classes virtuelles avec Google Chrome ou Microsoft Edge.
-  Safari ne permet pas cette liaison.
+- La barre est sur le bord droit de l'écran. « Stylo » pour écrire,
+  « Souris » pour reprendre la main sur vos applications.
+- La croix ferme la barre. Le petit crayon, dans la barre des menus,
+  permet de la rouvrir ou de quitter.
+- La première capture d'écran demande une autorisation : acceptez-la dans
+  Réglages Système > Confidentialité et sécurité > Enregistrement de
+  l'écran, puis relancez Foad Pen.
+- Vos captures, cours et schémas sont dans Bureau > Foad Pen.
+
+CLASSE VIRTUELLE
+- Faites vos classes avec Google Chrome ou Microsoft Edge.
+  Safari ne permet pas la liaison avec la bulle.
 - Si le navigateur demande l'accès aux applications de cet appareil,
   choisissez « Autoriser ».
 - Réduisez BigBlueButton : la bulle montre qui lève la main, qui parle et
-  qui écrit. Cliquez dessus pour voir tout l'historique.
-- Le symbole de main, dans la barre des menus, permet de voir un exemple,
-  de choisir l'ouverture automatique ou de quitter.
+  qui écrit.
 
 © 2026 Armando ANZAN. Logiciel libre, licence MIT.

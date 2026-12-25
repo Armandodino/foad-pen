@@ -4,6 +4,15 @@ All notable changes to Foad Pen. Every version is built and published by GitHub 
 
 Toutes les évolutions notables de Foad Pen. Chaque version est construite et publiée par GitHub Actions, et les postes installés se mettent à jour d'eux-mêmes.
 
+## 2.6.0 (2026-12-25)
+
+- **Foad Pen for Mac.** The same application now runs on Macs (macOS 13 or later, Intel and Apple Silicon): pen, highlighter, laser, eraser, lasso, shapes, text, formulas, diagrams, 16-page whiteboard, captures, lessons and the virtual class bubble.
+- **Lessons shared between Windows and Mac.** A `.foadpen` file saved on one opens on the other. Lessons saved by an older Windows version must be saved again with 2.6.0 before opening them on a Mac.
+- **One notice at a time.** The update notice waits until the "what's new" note is closed.
+- **Foad Pen pour Mac.** La même application existe maintenant sur Mac (macOS 13 ou plus récent, Intel et Apple Silicon) : stylo, surligneur, laser, gomme, lasso, formes, texte, formules, schémas, tableau de 16 pages, captures, cours et bulle de la classe virtuelle.
+- **Des cours communs à Windows et au Mac.** Un fichier `.foadpen` enregistré sur l'un s'ouvre sur l'autre. Un cours enregistré par une ancienne version Windows doit être réenregistré avec la 2.6.0 avant d'être ouvert sur Mac.
+- **Une seule annonce à la fois.** L'annonce de mise à jour attend que la note des nouveautés soit fermée.
+
 ## 2.5.1 (2026-12-25)
 
 - **Updates come to you.** When a new version is out, a notice appears at the bottom right of the screen with an "Update now" button; no need to open Help any more. Foad Pen checks every 15 minutes instead of every 2 hours, and the notice also appears when Foad Pen is closed. It waits for the end of a virtual class or a PowerPoint slideshow.

@@ -31,15 +31,15 @@ using Path = System.Windows.Shapes.Path;
 [assembly: AssemblyDescription("Annotation à l'écran et tableau numérique pour les cours en ligne - FOAD UJLoG")]
 [assembly: AssemblyCompany("FOAD - Université Jean Lorougnon Guédé (UJLoG)")]
 [assembly: AssemblyCopyright("© 2026 Armando ANZAN. Logiciel libre, licence MIT.")]
-[assembly: AssemblyVersion("2.5.1.0")]
-[assembly: AssemblyFileVersion("2.5.1.0")]
+[assembly: AssemblyVersion("2.6.0.0")]
+[assembly: AssemblyFileVersion("2.6.0.0")]
 
 namespace FoadPen
 {
     public static class Info
     {
         public const string Name = "Foad Pen";
-        public const string Version = "2.5.1";
+        public const string Version = "2.6.0";
         public const string Author = "Armando ANZAN";
         public const string Owner = "FOAD – Université Jean Lorougnon Guédé (UJLoG)";
         public const string Copyright = "© 2026 Armando ANZAN. Logiciel libre sous licence MIT, conçu pour la FOAD de l'UJLoG.";

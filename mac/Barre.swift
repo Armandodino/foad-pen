@@ -145,18 +145,22 @@ struct VueBarre: View {
                     petit("close", "Fermer Foad Pen. Les annotations sont gardées et la bulle de la classe reste active.", .white) { b.quitter() }
                 }.frame(width: 174).padding(.bottom, 4)
                 LazyVGrid(columns: grille(3, 54, 4), spacing: 4) {
+                    Group {
                     faire("mouse", "Souris", "Utiliser les applications, l'encre reste affichée  (Ctrl+Maj+D)", choisi: k.souris) { k.modeSouris(true) }
                     outil(.stylo, "Stylo", "Écrire et dessiner  (Ctrl+Maj+D)")
                     outil(.surligneur, "Surligneur", "Surligneur  (Ctrl+Maj+H)")
                     outil(.laser, "Laser", "Pointeur laser : l'encre disparaît toute seule  (Ctrl+Maj+L)")
                     outil(.gomme, "Gomme", "Gomme. Touchez un texte, une formule ou un schéma pour l'enlever  (Ctrl+Maj+E)")
                     outil(.selection, "Sélection", "Entourez, refermez la boucle et déplacez sans lever le doigt")
+                    }
+                    Group {
                     volet(.formes, k.derniereForme.icone, "Formes", "Ligne, flèche, rectangle, cercle, repère…", choisi: !k.souris && k.outil.forme)
                     outil(.texte, "Texte", "Touchez l'écran puis tapez. Entrée pour valider, Maj+Entrée pour une nouvelle ligne  (Ctrl+Maj+X)")
                     volet(.maths, "maths", "Maths", "Symboles et formules mathématiques")
                     volet(.schemas, "schema", "Schémas", "Bassin versant, cycle de l'eau, hydrogramme, aquifères…")
                     faire("image", "Image", "Insérer une image ou un schéma depuis un fichier") { b.choisirImage() }
                     faire("halo", "Halo", "Halo jaune autour du curseur  (Ctrl+Maj+U)", choisi: k.halo) { k.basculerHalo() }
+                    }
                 }
                 filet
                 LazyVGrid(columns: grille(6, 22, 7), spacing: 6) {
