@@ -1,5 +1,5 @@
 # Manifeste de mise à jour de Foad Pen (généré automatiquement)
-version=2.5.1
-url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.5.1.exe
-sha256=8a968e944fef0f38c04a6e82127a8420ebe8685f8e1ad6c181da75a4bf3d72a3
-notes=Les prochaines mises à jour s'annonceront toutes seules en bas de l'écran. Avec aussi la bulle de la classe virtuelle : mains levées, prises de parole et messages, même quand BigBlueButton est réduit.
+version=2.6.0
+url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.6.0.exe
+sha256=7fc7dbefd07b56dc842554d06c4b684e98ce3d44f71f40bdfc5cd118f46523c1
+notes=Foad Pen existe maintenant aussi sur Mac, et vos cours enregistrés s'ouvrent sur les deux systèmes.
