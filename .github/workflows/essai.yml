@@ -38,7 +38,7 @@ jobs:
         run: |
           Get-Process FoadPen -ErrorAction SilentlyContinue | Stop-Process -Force
           $t = Get-Date; Start-Process .\FoadPen.exe -ArgumentList '/test'; Start-Sleep 25
-          $f = Get-ChildItem "$env:APPDATA\FoadPen","$env:TEMP" -Recurse -Filter 'verification-*.txt' -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt $t } | Select-Object -First 1
+          $f = Get-ChildItem "$([Environment]::GetFolderPath('Desktop'))\Foad Pen" -Filter 'verification-*.txt' -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt $t } | Select-Object -First 1
           if (!$f) { throw "Pas de rapport de vérification" }
           $r = Get-Content $f.FullName -Raw -Encoding UTF8; $r
           if ($r -notmatch 'format du Mac') { throw "Cours au format du Mac : non vérifié" }
