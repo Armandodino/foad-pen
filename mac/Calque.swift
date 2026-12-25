@@ -430,7 +430,18 @@ final class VueVive: NSView, NSTextViewDelegate {
             NSColor(teinte: t).withAlphaComponent(rond ? 1 : 0.6).setFill(); b.fill()
             b.lineWidth = 2.4; NSColor.white.withAlphaComponent(0.9).setStroke(); b.stroke(); b.lineWidth = 0.9; NSColor(white: 0.25, alpha: 1).setStroke(); b.stroke(); return true
         }
-        return NSCursor(image: i, hotSpot: NSPoint(x: s.width / 2, y: s.height / 2))
+        return NSCursor(image: VueVive.essaiCurseur == 2 ? i : VueVive.bitmap(i, VueVive.essaiCurseur == 1), hotSpot: NSPoint(x: s.width / 2, y: s.height / 2))
+    }
+    static var essaiCurseur = 0
+    /// Image du curseur au format natif de l'écran (BGRA), nette aussi sur les écrans Retina.
+    private static func bitmap(_ i: NSImage, _ rgba: Bool) -> NSImage {
+        let k: CGFloat = 2, w = Int(ceil(i.size.width * k)), h = Int(ceil(i.size.height * k))
+        let f = rgba ? CGImageAlphaInfo.premultipliedLast.rawValue : CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue
+        guard let s = CGColorSpace(name: CGColorSpace.sRGB), let c = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0, space: s, bitmapInfo: f) else { return i }
+        c.scaleBy(x: k, y: k)
+        NSGraphicsContext.saveGraphicsState(); NSGraphicsContext.current = NSGraphicsContext(cgContext: c, flipped: false)
+        i.draw(in: NSRect(origin: .zero, size: i.size)); NSGraphicsContext.restoreGraphicsState()
+        return c.makeImage().map { NSImage(cgImage: $0, size: i.size) } ?? i
     }
     private var rayonGomme: CGFloat { ((k?.taille ?? 5) * 5 + 14) / 2 }
     private func bougerGomme(_ q: CGPoint?) {

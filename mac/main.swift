@@ -149,6 +149,7 @@ final class Appli: NSObject, NSApplicationDelegate, NSMenuDelegate {
         switch c[0] {
         case "outil": if let o = Outil(rawValue: v) { calque.choisir(o) }
         case "souris": calque.modeSouris(true)
+        case "curseur": VueVive.essaiCurseur = Int(v) ?? 0; calque.vive.choisirCurseur()
         case "teinte": calque.choisir(teinte: lireTeinte(v))
         case "taille": calque.choisir(taille: CGFloat(Double(v) ?? 5))
         case "volet": if let w = Volet(rawValue: v) { barre.deployer(); barre.basculer(w); barre.etat.hauteur = barre.fenetre.frame.midY } else { barre.fermer() }
