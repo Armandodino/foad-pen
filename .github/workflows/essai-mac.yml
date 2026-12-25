@@ -1,12 +1,12 @@
-# Foad Classe pour Mac : construit l'application et l'essaie avec un vrai Chrome.
-# Sur la branche principale, met ensuite le fichier en ligne, toujours à la même adresse :
-# https://github.com/Armandodino/foad-pen/releases/download/mac/FoadClasse_Mac.dmg
-name: Bulle de la classe pour Mac
+# Foad Pen pour Mac : construit l'application et l'essaie (stylo, tableau, bulle, mise à jour).
+# Sur la branche principale, met ensuite les fichiers en ligne, toujours à la même adresse :
+# https://github.com/Armandodino/foad-pen/releases/download/mac/FoadPen_Mac.dmg
+name: Foad Pen pour Mac
 
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'bulle-mac**']
+    branches: [main, 'foad-pen-mac']
     paths:
       - 'mac/**'
       - '.github/workflows/essai-mac.yml'
@@ -16,35 +16,41 @@ permissions:
 
 jobs:
   mac:
-    runs-on: macos-latest
-    timeout-minutes: 15
+    runs-on: macos-15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Construire
         run: sw_vers && mac/construire.sh
-      - name: Essayer
+      - name: Préparer les essais
         run: |
           npm install --no-save --no-audit --no-fund playwright-core@1.54
-          brew install cliclick >/dev/null 2>&1 || true
-          FOAD_CLASSE_VISIBLE=1 FOAD_CLASSE_SITES=http://127.0.0.1:8765 "mac/sortie/Foad Classe.app/Contents/MacOS/FoadClasse" > mac/sortie/app.log 2>&1 &
+          brew install cliclick >/dev/null 2>&1; which cliclick
+      - name: Essayer le stylo
+        run: node mac/essai-pen.js
+      - name: Essayer la bulle de la classe
+        if: success() || failure()
+        run: |
+          pkill FoadPen || true; sleep 1
+          [ -d "mac/sortie/Foad Pen.app" ] || exit 1
+          FOAD_CLASSE_VISIBLE=1 FOAD_CLASSE_SITES=http://127.0.0.1:8765 "mac/sortie/Foad Pen.app/Contents/MacOS/FoadPen" > mac/sortie/app.log 2>&1 &
           sleep 4; node mac/essai.js; c=$?; tail -5 mac/sortie/app.log; exit $c
       - name: Photos dans le journal
         if: always()
         run: |
-          cd mac/sortie; for f in *.png; do sips -Z 1400 -s format jpeg -s formatOptions 70 "$f" --out "$f.jpg" >/dev/null; base64 -i "$f.jpg" | tr -d '\n' | fold -w 8000 | sed "s/^/@@${f%.png}@@/"; echo; done
+          cd mac/sortie; for f in *.png; do sips -Z 1200 -s format jpeg -s formatOptions 65 "$f" --out "$f.jpg" >/dev/null; base64 -i "$f.jpg" | tr -d '\n' | fold -w 8000 | sed "s/^/@@${f%.png}@@/"; echo; done; [ -f essai.foadpen ] && base64 -i essai.foadpen | tr -d '\n' | fold -w 8000 | sed "s/^/@@essai.foadpen@@/"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: foad-classe-mac, path: mac/sortie }
+        with: { name: foad-pen-mac, path: mac/sortie }
       - name: Mettre en ligne
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          V=$(sed -n 's/^let versionApp = "\(.*\)"/\1/p' mac/main.swift)
-          printf '%s\n' "La bulle de la classe virtuelle pour les enseignants qui ont un Mac (macOS 13 ou plus récent, Intel et Apple Silicon). Le stylo et le tableau de Foad Pen restent réservés à Windows." "" "**Version d'essai**, testée avec une classe simulée." "" "1. Téléchargez \`FoadClasse_Mac.dmg\`, ouvrez-le et glissez « Foad Classe » dans Applications." "2. Ouvrez l'application. macOS la bloque la première fois, car elle n'est pas signée auprès d'Apple : allez dans Réglages Système > Confidentialité et sécurité, puis « Ouvrir quand même »." "3. Faites vos classes avec Google Chrome. S'il demande l'accès aux applications de cet appareil, choisissez « Autoriser »." > notes.md
-          if gh release view mac >/dev/null 2>&1; then
-            gh release edit mac --title "Foad Classe pour Mac $V (essai)" --notes-file notes.md --prerelease
-            gh release upload mac mac/sortie/FoadClasse_Mac.dmg --clobber
-          else
-            gh release create mac mac/sortie/FoadClasse_Mac.dmg --target "$GITHUB_SHA" --title "Foad Classe pour Mac $V (essai)" --notes-file notes.md --prerelease
-          fi
+          cd mac/sortie; V=$(sed -n 's/^let versionApp = "\([^"]*\)".*/\1/p' ../Version.swift); B=https://github.com/${{ github.repository }}/releases/download/mac
+          printf '%s\n' "version=$V" "url=$B/FoadPen_Mac.zip" "sha256=$(shasum -a 256 FoadPen_Mac.zip | cut -d' ' -f1)" "notes=$(cat ../nouveautes.txt)" > version_mac.txt
+          cp FoadPen_Mac.dmg FoadClasse_Mac.dmg                 # l'ancien lien donne aussi l'application complète
+          gh release view mac >/dev/null 2>&1 || gh release create mac --target "$GITHUB_SHA" --title "Foad Pen pour Mac" --notes "" --prerelease
+          gh release upload mac FoadPen_Mac.zip FoadPen_Mac.dmg FoadClasse_Mac.dmg --clobber
+          gh release upload mac version_mac.txt --clobber       # en dernier : l'annonce ne part qu'avec les fichiers en place
+          gh release edit mac --title "Foad Pen pour Mac $V" --notes-file ../notes-mac.md --prerelease

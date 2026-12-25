@@ -1,0 +1,53 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Éditeur de formule</title>
+<link rel="stylesheet" href="mathlive-fonts.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:13px -apple-system,"Segoe UI",sans-serif;color:#1d2a30;background:#fff;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;cursor:default}
+main{flex:1;overflow:auto;padding:18px 24px 12px}
+button{font:inherit;border:0;border-radius:7px;background:#f1f5f3;color:#1d2a30;padding:7px 11px;cursor:pointer}
+button:hover{background:#dff3e8}button:focus-visible{outline:2px solid #0daa5b;outline-offset:1px}
+.onglets{display:flex;gap:6px;margin-bottom:12px}.onglets button{font-weight:600;padding:7px 14px}.onglets .oui{background:#cfeedd}
+math-field,textarea{display:block;width:100%;border:1.5px solid #dce5e1;border-radius:10px;background:#fbfcfc;color:#1d2a30;outline:none}
+math-field{font-size:30px;padding:14px 16px;min-height:96px;--caret-color:#0daa5b;--selection-background-color:#cfeedd;--placeholder-color:#0daa5b;--placeholder-opacity:.7;--contains-highlight-background-color:transparent}
+math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:none}
+textarea{font:17px ui-monospace,Menlo,Consolas,monospace;padding:12px 14px;height:96px;resize:none;-webkit-user-select:text;user-select:text}
+math-field:focus-within,textarea:focus{border-color:#0daa5b}
+h2{font-size:12px;font-weight:600;color:#66757c;margin:16px 0 8px}
+.pal{display:flex;flex-wrap:wrap;gap:6px}.pal button{min-width:44px;height:38px;padding:3px 9px;font-size:14px;display:flex;align-items:center;justify-content:center}.pal svg{display:block}
+#apercu{height:120px;border:1px solid #dce5e1;border-radius:12px;background:#fafcfb;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden}
+#apercu svg{max-width:100%;max-height:100%}.erreur{color:#a3352b;font-size:13px}
+footer{border-top:1px solid #dce5e1;padding:12px 24px;display:flex;gap:10px;align-items:center;justify-content:flex-end}
+#note{flex:1;color:#a3352b}#poser{background:#0daa5b;color:#fff;font-weight:600;padding:9px 18px}#poser:hover{background:#0b9650}#fermer{padding:9px 16px}
+[hidden]{display:none!important}
+</style>
+<main>
+<div class="onglets"><button id="oV" class="oui">Visuel (cases)</button><button id="oT">Texte (LaTeX)</button></div>
+<math-field id="mf"></math-field><textarea id="ta" spellcheck="false" autocapitalize="off" aria-label="Formule en LaTeX" hidden></textarea>
+<h2>Insérer</h2><div class="pal" id="pV"></div><div class="pal" id="pT" hidden></div>
+<h2>Aperçu</h2><div id="apercu"></div>
+</main>
+<footer><span id="note"></span><button id="fermer">Fermer</button><button id="poser">Insérer la formule</button></footer>
+<script src="mathlive.min.js"></script><script src="../formules.js"></script>
+<script>
+const $=i=>document.getElementById(i),mf=$('mf'),ta=$('ta');let visuel=true;
+const dire=(o)=>{const h=window.webkit?.messageHandlers?.foad;h?h.postMessage(o):console.log(JSON.stringify(o))};
+MathfieldElement.fontsDirectory=null;MathfieldElement.soundsDirectory=null;MathfieldElement.decimalSeparator=',';MathfieldElement.locale='fr';
+mf.mathVirtualKeyboardPolicy='manual';mf.menuItems=[];mf.smartFence=true;mf.inlineShortcuts={...mf.inlineShortcuts};
+const net=s=>s.replace(/\\exponentialE/g,'e').replace(/\\differentialD/g,'d').replace(/\\imaginaryI/g,'i').replace(/\\mleft/g,'\\left').replace(/\\mright/g,'\\right').replace(/\\placeholder(\[[^\]]*\])?\{\}/g,'\\square ');
+const valeur=()=>visuel?net(mf.getValue('latex')):ta.value.trim();
+function maj(){const v=valeur();$('note').textContent='';if(!v){$('apercu').innerHTML='';return}const r=formule(v,'#1d2a30');if(r[0]=='!'){const e=document.createElement('span');e.className='erreur';e.textContent='Formule incomplète : vérifiez les accolades et les commandes.';$('apercu').replaceChildren(e)}else $('apercu').innerHTML=r.split('|').slice(2).join('|')}
+function mode(v){if(v==visuel)return;if(v)mf.setValue(ta.value,{silenceNotifications:true});else ta.value=valeur().replace(/\\square /g,'');visuel=v;mf.hidden=$('pV').hidden=!v;ta.hidden=$('pT').hidden=v;$('oV').className=v?'oui':'';$('oT').className=v?'':'oui';(v?mf:ta).focus();maj()}
+const V=[['\\frac{a}{b}','\\frac{#@}{#?}','Fraction'],['x^{n}','#@^{#?}','Puissance'],['x_{i}','#@_{#?}','Indice'],['\\sqrt{x}','\\sqrt{#0}','Racine'],['\\sqrt[n]{x}','\\sqrt[#?]{#0}','Racine n'],['\\sum_{i=1}^{n}','\\sum_{#?}^{#?}','Somme'],['\\int_{a}^{b}','\\int_{#?}^{#?}','Intégrale'],['\\left(x\\right)','\\left(#0\\right)','Parenthèses'],['\\bar{x}','\\bar{#@}','Moyenne'],['\\vec{v}','\\vec{#@}','Vecteur'],['\\text{mot}','\\text{#?}','Texte']];
+const S='\\Delta \\pi \\lambda \\rho \\sigma \\mu \\alpha \\beta \\theta \\pm \\times \\cdot \\approx \\leq \\geq \\neq \\infty \\partial \\to \\ln \\log'.split(' ');
+const bouton=(p,t,titre,f)=>{const b=document.createElement('button');const r=formule(t,'#1d2a30');b.title=titre;b.setAttribute('aria-label',titre);if(r[0]=='!')b.textContent=titre;else{b.innerHTML=r.split('|').slice(2).join('|');const[w,h]=r.split('|').map(Number),k=Math.min(9,30/h),s=b.firstChild;s.setAttribute('width',w*k);s.setAttribute('height',h*k)}b.onmousedown=e=>e.preventDefault();b.onclick=f;p.append(b)};
+for(const[t,i,n]of V){bouton($('pV'),t,n,()=>{mf.insert(i,{focus:true,selectionMode:'placeholder'});maj()});bouton($('pT'),t,n,()=>texte(i.replace(/#[@?0]/g,'')))}
+for(const s of S){bouton($('pV'),s,s.slice(1),()=>{mf.insert(s,{focus:true});maj()});bouton($('pT'),s,s.slice(1),()=>texte(s+' '))}
+function texte(c){const a=ta.selectionStart,k=c.indexOf('{}');ta.setRangeText(c,a,ta.selectionEnd,'end');if(k>=0)ta.selectionStart=ta.selectionEnd=a+k+1;ta.focus();maj()}
+function poser(){const v=valeur();if(!v)return;if(/\\square/.test(v)){$('note').textContent='Remplissez les cases vides avant d\'insérer.';return}if(formule(v,'#000000')[0]=='!'){$('note').textContent='Cette formule n\'est pas complète.';return}dire({poser:v})}
+mf.addEventListener('input',maj);ta.addEventListener('input',maj);
+mf.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();poser()}},true);ta.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();poser()}});
+addEventListener('keydown',e=>{if(e.key=='Escape')dire({fermer:1})});
+$('oV').onclick=()=>mode(true);$('oT').onclick=()=>mode(false);$('poser').onclick=poser;$('fermer').onclick=()=>dire({fermer:1});
+window.ouvrir=(l,modif)=>{ta.value=l;mf.setValue(l.replace(/(\d),(\d)/g,'$1{,}$2'),{silenceNotifications:true});$('poser').textContent=modif?'Mettre à jour la formule':'Insérer la formule';maj();mf.focus();mf.executeCommand('moveToMathfieldEnd')};
+customElements.whenDefined('math-field').then(()=>dire({pret:1}));
+</script></html>

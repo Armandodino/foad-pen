@@ -1,7 +1,7 @@
 // =====================================================================
-//  Foad Classe pour Mac : la bulle de la classe virtuelle
+//  Foad Pen pour Mac : la bulle de la classe virtuelle
 //
-//  Même bulle que celle de Foad Pen sous Windows (src/ClassAlerts.cs),
+//  Même bulle que sous Windows (src/ClassAlerts.cs),
 //  même liaison avec la page BigBlueButton (plugin « ujlog-suivi ») :
 //  WebSocket interne à l'ordinateur, 127.0.0.1:47615, sites autorisés
 //  seulement. Rien ne passe par Internet.
@@ -10,10 +10,8 @@
 // =====================================================================
 import AppKit
 import Network
-import ServiceManagement
 import SwiftUI
 
-let versionApp = "1.0.0"
 let env = ProcessInfo.processInfo.environment
 let sites = (env["FOAD_CLASSE_SITES"] ?? UserDefaults.standard.string(forKey: "classe_sites") ?? "https://classevirtuelle-ujlog.online")
     .split(whereSeparator: { " ;,".contains($0) }).map { String($0).lowercased() }
@@ -64,7 +62,7 @@ final class Liaison {
         p.defaultProtocolStack.applicationProtocols.insert(ws, at: 0)
         guard let l = try? NWListener(using: p) else { reessayer(); return }
         l.newConnectionHandler = { [weak self] c in self?.accueillir(c) }
-        l.stateUpdateHandler = { [weak self] e in if case .failed(let err) = e { NSLog("Foad Classe, liaison : \(err)"); self?.ecoute = nil; self?.reessayer() } }
+        l.stateUpdateHandler = { [weak self] e in if case .failed(let err) = e { NSLog("Foad Pen, liaison : \(err)"); self?.ecoute = nil; self?.reessayer() } }
         l.start(queue: .main)
         ecoute = l
     }
@@ -426,7 +424,7 @@ final class Fenetre: NSPanel {
     init(_ c: Classe) {
         super.init(contentRect: NSRect(x: 0, y: 0, width: 464, height: 60), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
         isOpaque = false; backgroundColor = .clear; hasShadow = false; hidesOnDeactivate = false; isReleasedWhenClosed = false
-        level = .screenSaver                                                     // devant les diaporamas en plein écran
+        level = Niveau.bulle                                                     // devant les diaporamas en plein écran
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
         if env["FOAD_CLASSE_VISIBLE"] == nil { sharingType = .none }             // cachée pendant un partage d'écran, selon la version de macOS
         hote = NSHostingView(rootView: Racine(c: c))
@@ -462,48 +460,3 @@ final class Fenetre: NSPanel {
         return bouge
     }
 }
-
-// ---------------------------------------------------------------- application (icône dans la barre des menus)
-final class Appli: NSObject, NSApplicationDelegate, NSMenuDelegate {
-    let classe = Classe()
-    var fenetre: Fenetre!, menu: NSStatusItem!, minuterie: Timer?
-
-    func applicationDidFinishLaunching(_ n: Notification) {
-        fenetre = Fenetre(classe)
-        let t = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in guard let s = self else { return }; s.fenetre.ajuster(s.classe.visible) }
-        RunLoop.main.add(t, forMode: .common); minuterie = t
-        menu = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        menu.button?.image = NSImage(systemSymbolName: "hand.raised", accessibilityDescription: "Foad Classe")
-        let m = NSMenu(); m.delegate = self; menu.menu = m
-        if env["FOAD_CLASSE_VISIBLE"] == nil && !UserDefaults.standard.bool(forKey: "accueil_vu") {
-            UserDefaults.standard.set(true, forKey: "accueil_vu")
-            try? SMAppService.mainApp.register()                                 // avec l'ouverture de session, modifiable dans le menu
-            let a = NSAlert()
-            a.messageText = "La bulle de la classe virtuelle est prête"
-            a.informativeText = "Quand vous réduisez BigBlueButton, une petite bulle en haut de l'écran vous dit qui lève la main, qui parle et qui vous écrit.\n\nUtilisez Google Chrome ou Microsoft Edge pour vos classes. Si le navigateur demande l'accès aux applications de cet appareil, choisissez « Autoriser ».\n\nLe petit symbole de main, dans la barre des menus, permet de voir un exemple ou de quitter."
-            a.addButton(withTitle: "Voir un exemple"); a.addButton(withTitle: "Fermer")
-            NSApp.activate(ignoringOtherApps: true)
-            if a.runModal() == .alertFirstButtonReturn { classe.montrerExemple() }
-        }
-        if CommandLine.arguments.contains("--exemple") { classe.montrerExemple() }
-    }
-    func menuNeedsUpdate(_ m: NSMenu) {
-        m.removeAllItems()
-        m.addItem(withTitle: classe.reliee ? "Classe reliée" : "Aucune classe ouverte", action: nil, keyEquivalent: "")
-        m.addItem(.separator())
-        m.addItem(withTitle: "Voir un exemple", action: #selector(exemple), keyEquivalent: "").target = self
-        let s = m.addItem(withTitle: "Ouvrir avec la session", action: #selector(session), keyEquivalent: "")
-        s.target = self; s.state = SMAppService.mainApp.status == .enabled ? .on : .off
-        m.addItem(.separator())
-        m.addItem(withTitle: "Foad Classe \(versionApp), Armando ANZAN", action: nil, keyEquivalent: "")
-        m.addItem(withTitle: "Quitter", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-    }
-    @objc func exemple() { classe.montrerExemple() }
-    @objc func session() { if SMAppService.mainApp.status == .enabled { try? SMAppService.mainApp.unregister() } else { try? SMAppService.mainApp.register() } }
-}
-
-let app = NSApplication.shared
-let appli = Appli()
-app.delegate = appli
-app.setActivationPolicy(.accessory)
-app.run()

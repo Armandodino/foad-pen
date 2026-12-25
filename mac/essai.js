@@ -1,4 +1,4 @@
-// Essai complet sur Mac : page BigBlueButton simulée (plugin réel) -> Foad Classe -> photos de l'écran.
+// Essai complet sur Mac : page BigBlueButton simulée (plugin réel) -> Foad Pen -> photos de l'écran.
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright-core');
 const D = path.join(__dirname, '../tests/classe'), S = path.join(__dirname, 'sortie');
