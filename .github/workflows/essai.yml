@@ -31,14 +31,34 @@ jobs:
           $code = $LASTEXITCODE
           if (Test-Path "$env:APPDATA\FoadPen\erreurs.log") { Get-Content "$env:APPDATA\FoadPen\erreurs.log" }
           exit $code
+      - name: Installateur d'essai (construit, installé, vérifié)
+        shell: pwsh
+        run: |
+          Get-Process FoadPen -ErrorAction SilentlyContinue | Stop-Process -Force
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (!(Test-Path $nsis)) { choco install nsis -y --no-progress | Out-Null }
+          $v = (Select-String -Path src\App.cs -Pattern 'public const string Version = "([0-9.]+)"').Matches[0].Groups[1].Value
+          Copy-Item FoadPen.exe, assets\FoadPen.ico, LISEZMOI.txt setup\
+          & $nsis /V2 /INPUTCHARSET UTF8 "/DVERSION=$v" setup\FoadPen.nsi
+          if ($LASTEXITCODE -ne 0) { throw "La construction de l'installateur a échoué" }
+          Copy-Item "setup\FoadPen_Setup_$v.exe" FoadPen_Setup_essai.exe
+          Start-Process .\FoadPen_Setup_essai.exe -ArgumentList '/S' -Wait; Start-Sleep 5
+          $c = (Get-CimInstance Win32_Process -Filter "Name='FoadPen.exe'").CommandLine
+          "programme : $c"
+          $l = "$([Environment]::GetFolderPath('Startup'))\Foad Pen - classe virtuelle.lnk"
+          if ($c -notmatch '/classe' -or !(Test-Path $l)) { throw "La bulle n'est pas activée par l'installation" }
+          "OK    installation : bulle lancée tout de suite et à chaque ouverture de Windows"
+          Start-Process (Get-ChildItem "$env:LOCALAPPDATA\Programs\Foad Pen\D*.exe").FullName -ArgumentList '/S' -Wait; Start-Sleep 6
+          if ((Test-Path $l) -or (Get-Process FoadPen -ErrorAction SilentlyContinue)) { throw "La désinstallation laisse la bulle" }
+          "OK    désinstallation : plus rien"
       - name: Photos dans le journal
         if: always()
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.Drawing
-          $b = [Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\FoadPen.exe"))
-          for ($k = 0; $k -lt $b.Length; $k += 8000) { "@@FoadPen.exe@@" + $b.Substring($k, [Math]::Min(8000, $b.Length - $k)) }
-          "SHA256 " + (Get-FileHash FoadPen.exe).Hash
+          $b = [Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\FoadPen_Setup_essai.exe"))
+          for ($k = 0; $k -lt $b.Length; $k += 8000) { "@@FoadPen_Setup_essai.exe@@" + $b.Substring($k, [Math]::Min(8000, $b.Length - $k)) }
+          "SHA256 " + (Get-FileHash FoadPen_Setup_essai.exe).Hash
           foreach ($f in Get-ChildItem captures\*.png) {
             $i = New-Object Drawing.Bitmap $f.FullName
             $j = "$($f.FullName).jpg"; $i.Save($j, [Drawing.Imaging.ImageFormat]::Jpeg)
