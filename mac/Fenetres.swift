@@ -17,26 +17,36 @@ func fenetreClaire(_ titre: String, _ t: NSSize, _ v: AnyView) -> NSWindow {
 }
 
 // ---------------------------------------------------------------- éditeur de formule (visuel ou LaTeX)
-final class FenetreEditeur: NSObject, WKScriptMessageHandler {
-    private var fenetre: NSWindow!, vue: WKWebView!
-    private let latex: String, modifier: Bool, poser: (String) -> Void
-    init(_ l: String, _ m: Bool, _ k: Calque, _ p: @escaping (String) -> Void) {
-        latex = l; modifier = m; poser = p
+final class FenetreEditeur: NSObject, WKScriptMessageHandler {        // gardée en mémoire : la page n'est chargée qu'une fois
+    private var fenetre: NSWindow!, vue: WKWebView!, pret = false
+    private var latex = "", modifier = false, poser: (String) -> Void = { _ in }
+    private let attente = NSTextField(labelWithString: "Ouverture de l'éditeur…")
+    override init() {
         super.init()
         let c = WKWebViewConfiguration(); c.userContentController.add(self, name: "foad"); c.websiteDataStore = .nonPersistent()
         vue = WKWebView(frame: NSRect(x: 0, y: 0, width: 760, height: 580), configuration: c)
         fenetre = NSWindow(contentRect: vue.frame, styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
-        fenetre.title = m ? "Modifier la formule" : "Éditeur de formule"; fenetre.isReleasedWhenClosed = false; fenetre.level = Niveau.volet; fenetre.appearance = NSAppearance(named: .aqua)
+        fenetre.isReleasedWhenClosed = false; fenetre.level = Niveau.volet; fenetre.appearance = NSAppearance(named: .aqua)
         fenetre.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]; fenetre.minSize = NSSize(width: 560, height: 460); fenetre.contentView = vue; fenetre.center()
+        attente.font = .systemFont(ofSize: 14); attente.textColor = .secondaryLabelColor; attente.sizeToFit()
+        attente.setFrameOrigin(NSPoint(x: (760 - attente.frame.width) / 2, y: 290)); attente.autoresizingMask = [.minXMargin, .maxXMargin, .minYMargin, .maxYMargin]; vue.addSubview(attente)
         if let r = Bundle.main.resourceURL { vue.loadFileURL(r.appendingPathComponent("editeur/index.html"), allowingReadAccessTo: r) }
     }
-    func montrer() { NSApp.activate(ignoringOtherApps: true); fenetre.makeKeyAndOrderFront(nil); fenetre.makeFirstResponder(vue) }
-    func close() { vue.configuration.userContentController.removeAllScriptMessageHandlers(); fenetre.close() }
+    func ouvrir(_ l: String, _ m: Bool, _ p: @escaping (String) -> Void) {
+        latex = l; modifier = m; poser = p
+        fenetre.title = m ? "Modifier la formule" : "Éditeur de formule"
+        NSApp.activate(ignoringOtherApps: true); fenetre.makeKeyAndOrderFront(nil); fenetre.makeFirstResponder(vue)
+        if pret { remplir() }
+    }
+    private func remplir() {
+        guard let j = try? JSONSerialization.data(withJSONObject: [latex, modifier] as [Any]), let s = String(data: j, encoding: .utf8) else { return }
+        vue.evaluateJavaScript("ouvrir(...\(s))"); fenetre.makeFirstResponder(vue)
+    }
     func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) {
         guard let d = m.body as? [String: Any] else { return }
-        if d["pret"] != nil, let j = try? JSONSerialization.data(withJSONObject: [latex, modifier]), let s = String(data: j, encoding: .utf8) { vue.evaluateJavaScript("ouvrir(...\(s))"); fenetre.makeFirstResponder(vue) }
-        if let s = d["poser"] as? String { close(); poser(s) }
-        if d["fermer"] != nil { close() }
+        if d["pret"] != nil { pret = true; attente.removeFromSuperview(); if fenetre.isVisible { remplir() } }
+        if let s = d["poser"] as? String { fenetre.orderOut(nil); poser(s) }
+        if d["fermer"] != nil { fenetre.orderOut(nil) }
     }
 }
 

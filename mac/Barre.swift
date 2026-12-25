@@ -449,6 +449,7 @@ final class Barre: NSObject {
     func basculer(_ v: Volet) {
         if etat.volet == v { fermer(); return }
         etat.hauteur = NSEvent.mouseLocation.y; etat.volet = v
+        if v == .maths { DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { self.preparerEditeur() } }      // l'éditeur s'ouvrira sans attendre
         DispatchQueue.main.async { self.placerVolet(); self.fenetreVolet.orderFrontRegardless() }
     }
     private func placerVolet() {
@@ -492,13 +493,13 @@ final class Barre: NSObject {
         k.nouveau(); k.dire("Nouveau cours : écran et 16 pages vides")
     }
     func editeur(_ latex: String?, _ cible: Element?) {
-        editeurs?.close()
-        editeurs = FenetreEditeur(latex ?? "", cible != nil, k) { [weak self] s in
+        preparerEditeur()
+        editeurs?.ouvrir(latex ?? "", cible != nil) { [weak self] s in
             guard let k = self?.k else { return }
             if let c = cible { k.remplacer(c.id, "math", (c.champs.first ?? hexa(k.teinte)) + "\u{1F}" + s) } else { k.inserer("math", hexa(k.teinte) + "\u{1F}" + s) }
         }
-        editeurs?.montrer()
     }
+    private func preparerEditeur() { if editeurs == nil { editeurs = FenetreEditeur() } }
     func aide() {
         if fenetreAide == nil { fenetreAide = fenetreClaire("Aide de Foad Pen", NSSize(width: 720, height: 560), AnyView(VueAide())) }
         NSApp.activate(ignoringOtherApps: true); fenetreAide?.makeKeyAndOrderFront(nil)
