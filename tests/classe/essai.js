@@ -39,6 +39,11 @@ const refus = (origine) => new Promise((r) => { const s = net.connect(47615, '12
   const b = await page.evaluate(() => baisses); console.log('mains baissées demandées :', JSON.stringify(b));
   verifier(b.length === 1 && b[0].raiseHand === false, 'le bouton Baisser de la bulle agit dans la classe');
   await attendre(11500); photo('3-apres-10-secondes.png');
+  // tableau blanc de Foad Pen en plein écran (Ctrl+Maj+B) : les bulles doivent rester devant
+  ps(`Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public class K { [DllImport("user32.dll")] public static extern void keybd_event(byte k,byte s,uint f,int e); [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y); }'; [K]::SetCursorPos(100,600); foreach($k in 0x11,0x10,0x42){[K]::keybd_event($k,0,0,0)}; foreach($k in 0x42,0x10,0x11){[K]::keybd_event($k,0,2,0)}`);
+  await attendre(3500);
+  await maj({ mains: { user: [...deux.user, { userId: 'f', name: 'N\'GUESSAN Kouadio Jean-Baptiste Emmanuel', color: '#4527a0' }] } });
+  await attendre(4500); photo('5-tableau-blanc.png');
   await maj({ paroles: { user_voice: [] } }); await reduire(false); await attendre(4000); photo('4-retour-classe.png');
   await nav.close(); console.log(rate ? rate + ' échec(s)' : 'Tout est passé'); process.exit(rate ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
