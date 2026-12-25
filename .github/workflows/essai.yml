@@ -37,12 +37,16 @@ jobs:
         shell: pwsh
         run: |
           Get-Process FoadPen -ErrorAction SilentlyContinue | Stop-Process -Force
+          Copy-Item tests\cours\mac.foadpen "$env:TEMP\cours.foadpen"; $env:FOADPEN_COURS_MAC = "$env:TEMP\cours.foadpen"
           $t = Get-Date; Start-Process .\FoadPen.exe -ArgumentList '/test'; Start-Sleep 25
           $f = Get-ChildItem "$([Environment]::GetFolderPath('Desktop'))\Foad Pen" -Filter 'verification-*.txt' -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt $t } | Select-Object -First 1
           if (!$f) { throw "Pas de rapport de vérification" }
           $r = Get-Content $f.FullName -Raw -Encoding UTF8; $r
           if ($r -notmatch 'format du Mac') { throw "Cours au format du Mac : non vérifié" }
+          if ($r -notmatch 'Cours enregistré sur un Mac : \d+ traits, \d+ points, 4 objets') { throw "Cours venu d'un Mac mal relu" }
           "OK    cours relisibles entre Windows et Mac"
+          $b = [Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:TEMP\cours.foadpen.windows"))
+          for ($k = 0; $k -lt $b.Length; $k += 8000) { "@@windows.foadpen@@" + $b.Substring($k, [Math]::Min(8000, $b.Length - $k)) }
           Get-Process FoadPen | Stop-Process -Force
       - name: Installateur d'essai (construit, installé, vérifié)
         shell: pwsh

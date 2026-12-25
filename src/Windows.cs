@@ -982,6 +982,18 @@ namespace FoadPen
                     return "identique après réouverture, aussi au format du Mac (" + before + ")";
                 } finally { sample.Close(); }
             });
+            string exchange = Environment.GetEnvironmentVariable("FOADPEN_COURS_MAC");   // essais automatiques : vrai cours enregistré sur un Mac
+            if (!string.IsNullOrEmpty(exchange)) Check(r, "Cours enregistré sur un Mac", delegate
+            {
+                Overlay other = new Overlay(true);
+                try
+                {
+                    other.Deserialize(File.ReadAllText(exchange, Encoding.UTF8));
+                    string found = Summary(other);
+                    File.WriteAllText(exchange + ".windows", other.Serialize(), new UTF8Encoding(false));
+                    return found;
+                } finally { other.Close(); }
+            });
             Check(r, "Capture d'écran", delegate
             {
                 BitmapSource bs = Native.CaptureScreen();
