@@ -2,7 +2,7 @@
 # Construit "Foad Classe.app" (Intel et Apple Silicon) et son image disque. A lancer sur un Mac avec les outils Xcode.
 set -euo pipefail
 cd "$(dirname "$0")"; rm -rf sortie; A="sortie/Foad Classe.app"; mkdir -p "$A/Contents/MacOS" "$A/Contents/Resources"
-V=$(sed -n 's/^let version = "\(.*\)"/\1/p' main.swift)
+V=$(sed -n 's/^let versionApp = "\(.*\)"/\1/p' main.swift)
 for a in arm64 x86_64; do swiftc -O -target $a-apple-macos13.0 main.swift -o "sortie/$a"; done
 lipo -create sortie/arm64 sortie/x86_64 -output "$A/Contents/MacOS/FoadClasse"; rm sortie/arm64 sortie/x86_64
 I=sortie/FoadClasse.iconset; mkdir -p $I

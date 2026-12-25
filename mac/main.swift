@@ -13,7 +13,7 @@ import Network
 import ServiceManagement
 import SwiftUI
 
-let version = "1.0.0"
+let versionApp = "1.0.0"
 let env = ProcessInfo.processInfo.environment
 let sites = (env["FOAD_CLASSE_SITES"] ?? UserDefaults.standard.string(forKey: "classe_sites") ?? "https://classevirtuelle-ujlog.online")
     .split(whereSeparator: { " ;,".contains($0) }).map { String($0).lowercased() }
@@ -76,7 +76,7 @@ final class Liaison {
         clients[cle] = c
         c.stateUpdateHandler = { [weak self] e in
             switch e {
-            case .ready: self?.envoyer(c, "t=bonjour&v=mac-\(version)"); self?.suivant(c)
+            case .ready: self?.envoyer(c, "t=bonjour&v=mac-\(versionApp)"); self?.suivant(c)
             case .failed, .cancelled: if self?.clients.removeValue(forKey: cle) != nil { self?.parti?(c) }
             default: break
             }
@@ -495,7 +495,7 @@ final class Appli: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let s = m.addItem(withTitle: "Ouvrir avec la session", action: #selector(session), keyEquivalent: "")
         s.target = self; s.state = SMAppService.mainApp.status == .enabled ? .on : .off
         m.addItem(.separator())
-        m.addItem(withTitle: "Foad Classe \(version), Armando ANZAN", action: nil, keyEquivalent: "")
+        m.addItem(withTitle: "Foad Classe \(versionApp), Armando ANZAN", action: nil, keyEquivalent: "")
         m.addItem(withTitle: "Quitter", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
     }
     @objc func exemple() { classe.montrerExemple() }
