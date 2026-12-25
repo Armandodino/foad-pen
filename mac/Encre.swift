@@ -86,7 +86,8 @@ struct Trait: Identifiable {
             var dense: [P] = l.isEmpty ? [] : [l[0]]                                   // les segments longs (formes) sont découpés
             for i in l.indices.dropFirst() {
                 let a = l[i - 1], b = l[i], n = distanceSegment(c, a.point, b.point) <= r ? max(1, Int(distance(a.point, b.point) / 3)) : 1
-                for k in 1...n { let t = CGFloat(k) / CGFloat(n); dense.append(P(x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, p: a.p + (b.p - a.p) * t)) }
+                let dx = b.x - a.x, dy = b.y - a.y, dp = b.p - a.p
+                for k in 1...n { let t = CGFloat(k) / CGFloat(n); dense.append(P(x: a.x + dx * t, y: a.y + dy * t, p: a.p + dp * t)) }
             }
             var morceau: [P] = []
             for q in dense {
@@ -137,7 +138,11 @@ struct Trait: Identifiable {
                 let a = l[max(0, i - 1)], b = l[i]
                 if i > 0 && a.x == b.x && a.y == b.y { continue }
                 if i == 0 && l.count > 1 { continue }
-                let coins = [a, b].flatMap { q in [CGPoint(x: q.x - w, y: q.y - h), CGPoint(x: q.x + w, y: q.y - h), CGPoint(x: q.x + w, y: q.y + h), CGPoint(x: q.x - w, y: q.y + h)] }
+                var coins: [CGPoint] = []
+                for q in [a, b] {
+                    coins.append(CGPoint(x: q.x - w, y: q.y - h)); coins.append(CGPoint(x: q.x + w, y: q.y - h))
+                    coins.append(CGPoint(x: q.x + w, y: q.y + h)); coins.append(CGPoint(x: q.x - w, y: q.y + h))
+                }
                 chemin.addLines(between: enveloppe(coins)); chemin.closeSubpath()
             }
         }
@@ -263,7 +268,8 @@ enum Formes {
         func pointe(_ de: CGPoint, _ vers: CGPoint) -> [P] {
             let dx = vers.x - de.x, dy = vers.y - de.y, l = hypot(dx, dy); guard l >= 2 else { return [] }
             let t = min(max(16, e * 4), l * 0.6), g = atan2(dy, dx), o = CGFloat.pi / 7
-            return [q(vers.x - t * cos(g - o), vers.y - t * sin(g - o)), q(vers.x, vers.y), q(vers.x - t * cos(g + o), vers.y - t * sin(g + o))]
+            let p1 = q(vers.x - t * cos(g - o), vers.y - t * sin(g - o)), p2 = q(vers.x - t * cos(g + o), vers.y - t * sin(g + o))
+            return [p1, q(vers.x, vers.y), p2]
         }
         let x1 = min(a.x, b.x), x2 = max(a.x, b.x), y1 = min(a.y, b.y), y2 = max(a.y, b.y), A = q(a.x, a.y), B = q(b.x, b.y)
         switch o {
@@ -272,18 +278,27 @@ enum Formes {
         case .double: return [[A, B], pointe(a, b), pointe(b, a)].filter { !$0.isEmpty }
         case .pointilles:
             let l = distance(a, b), trait = 4 * e + 8, vide = 3 * e + 6; guard l >= 1 else { return [[A, B]] }
-            return stride(from: CGFloat(0), to: l, by: trait + vide).map { t in let f = min(l, t + trait); return [q(a.x + (b.x - a.x) * t / l, a.y + (b.y - a.y) * t / l), q(a.x + (b.x - a.x) * f / l, a.y + (b.y - a.y) * f / l)] }
+            let ux = (b.x - a.x) / l, uy = (b.y - a.y) / l
+            var tirets: [[P]] = []
+            for t in stride(from: CGFloat(0), to: l, by: trait + vide) {
+                let f = min(l, t + trait)
+                tirets.append([q(a.x + ux * t, a.y + uy * t), q(a.x + ux * f, a.y + uy * f)])
+            }
+            return tirets
         case .rectangle: return [[q(x1, y1), q(x2, y1), q(x2, y2), q(x1, y2), q(x1, y1)]]
         case .triangle: return [[q((x1 + x2) / 2, y1), q(x2, y2), q(x1, y2), q((x1 + x2) / 2, y1)]]
         case .repere:                                                              // origine : point de départ
             let ox = CGPoint(x: b.x, y: a.y), oy = CGPoint(x: a.x, y: b.y), g = 6 + e
-            var p = [[A, q(ox.x, ox.y)], pointe(a, ox), [A, q(oy.x, oy.y)], pointe(a, oy)].filter { !$0.isEmpty }
+            var p: [[P]] = [[A, q(ox.x, ox.y)], [A, q(oy.x, oy.y)]]
+            for f in [pointe(a, ox), pointe(a, oy)] where !f.isEmpty { p.append(f) }
             for d in stride(from: CGFloat(40), to: max(40, abs(b.x - a.x) - 30), by: 40) { let x = a.x + (b.x > a.x ? d : -d); p.append([q(x, a.y - g / 2), q(x, a.y + g / 2)]) }
             for d in stride(from: CGFloat(40), to: max(40, abs(b.y - a.y) - 30), by: 40) { let y = a.y + (b.y > a.y ? d : -d); p.append([q(a.x - g / 2, y), q(a.x + g / 2, y)]) }
             return p
         default:
             let cx = (x1 + x2) / 2, cy = (y1 + y2) / 2, rx = (x2 - x1) / 2, ry = (y2 - y1) / 2
-            return [(0...72).map { i in let t = 2 * CGFloat.pi * CGFloat(i) / 72; return q(cx + rx * cos(t), cy + ry * sin(t)) }]
+            var tour: [P] = []
+            for i in 0...72 { let t = CGFloat(i) * CGFloat.pi / 36; tour.append(q(cx + rx * cos(t), cy + ry * sin(t))) }
+            return [tour]
         }
     }
 }
