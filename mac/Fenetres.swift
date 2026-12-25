@@ -89,7 +89,10 @@ struct VueAide: View {
 final class MiseAJour: ObservableObject {
     static let adresse = env["FOAD_PEN_MAJ"] ?? "https://github.com/Armandodino/foad-pen/releases/download/mac/version_mac.txt"
     struct Info { var version = "", fichier = "", empreinte = "", notes = "" }
-    @Published var info: Info?, etat = "", avance = 0.0, occupe = false
+    @Published var info: Info?
+    @Published var etat = ""
+    @Published var avance = 0.0
+    @Published var occupe = false
     weak var barre: Barre?
     var enClasse: () -> Bool = { false }
     private var fenetre: PanneauFlottant?, plusTard = Date.distantPast, suivi: NSKeyValueObservation?
