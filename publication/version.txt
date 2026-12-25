@@ -1,5 +1,5 @@
 # Manifeste de mise à jour de Foad Pen (généré automatiquement)
-version=2.4.0
-url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.4.0.exe
-sha256=5c4890881a4169018fbb2d297f3d27e51eec2bae2395995faec161f12ad24e81
-notes=Éditeur de formules en cases : fraction, puissance, racine, limite, dérivée… d'un toucher, sans syntaxe ; chiffres, lettres grecques et symboles d'analyse. Import SVG enrichi : dégradés, motifs, flèches, découpes, CSS, texte multiligne, images intégrées.
+version=2.5.0
+url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.5.0.exe
+sha256=903784ae9310d09210597f93621be8086a7f677c1ac969a3800f4c8815f4c757
+notes=Nouveau : la bulle de la classe virtuelle. Quand vous réduisez BigBlueButton, une petite bulle en haut de l'écran vous dit qui lève la main, qui parle et qui vous écrit. Touchez-la pour revoir toutes les interventions.
