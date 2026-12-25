@@ -13,6 +13,7 @@ permissions:
 jobs:
   essai:
     runs-on: windows-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - name: Compiler
@@ -42,13 +43,13 @@ jobs:
           & $nsis /V2 /INPUTCHARSET UTF8 "/DVERSION=$v" setup\FoadPen.nsi
           if ($LASTEXITCODE -ne 0) { throw "La construction de l'installateur a échoué" }
           Copy-Item "setup\FoadPen_Setup_$v.exe" FoadPen_Setup_essai.exe
-          Start-Process .\FoadPen_Setup_essai.exe -ArgumentList '/S' -Wait; Start-Sleep 5
+          (Start-Process .\FoadPen_Setup_essai.exe -ArgumentList '/S' -PassThru).WaitForExit(60000) | Out-Null; Start-Sleep 5
           $c = (Get-CimInstance Win32_Process -Filter "Name='FoadPen.exe'").CommandLine
           "programme : $c"
           $l = "$([Environment]::GetFolderPath('Startup'))\Foad Pen - classe virtuelle.lnk"
           if ($c -notmatch '/classe' -or !(Test-Path $l)) { throw "La bulle n'est pas activée par l'installation" }
           "OK    installation : bulle lancée tout de suite et à chaque ouverture de Windows"
-          Start-Process (Get-ChildItem "$env:LOCALAPPDATA\Programs\Foad Pen\D*.exe").FullName -ArgumentList '/S' -Wait; Start-Sleep 6
+          Start-Process (Get-ChildItem "$env:LOCALAPPDATA\Programs\Foad Pen\D*.exe").FullName -ArgumentList '/S'; Start-Sleep 10
           if ((Test-Path $l) -or (Get-Process FoadPen -ErrorAction SilentlyContinue)) { throw "La désinstallation laisse la bulle" }
           "OK    désinstallation : plus rien"
       - name: Photos dans le journal
