@@ -1,5 +1,5 @@
 # Manifeste de mise à jour de Foad Pen (généré automatiquement)
-version=2.5.0
-url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.5.0.exe
-sha256=903784ae9310d09210597f93621be8086a7f677c1ac969a3800f4c8815f4c757
-notes=Nouveau : la bulle de la classe virtuelle. Quand vous réduisez BigBlueButton, une petite bulle en haut de l'écran vous dit qui lève la main, qui parle et qui vous écrit. Touchez-la pour revoir toutes les interventions.
+version=2.5.1
+url=https://raw.githubusercontent.com/Armandodino/foad-pen/main/publication/FoadPen_Setup_2.5.1.exe
+sha256=8a968e944fef0f38c04a6e82127a8420ebe8685f8e1ad6c181da75a4bf3d72a3
+notes=Les prochaines mises à jour s'annonceront toutes seules en bas de l'écran. Avec aussi la bulle de la classe virtuelle : mains levées, prises de parole et messages, même quand BigBlueButton est réduit.
