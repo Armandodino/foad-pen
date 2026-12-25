@@ -21,6 +21,6 @@ cat > "$A/Contents/Info.plist" <<P
 </dict></plist>
 P
 codesign --force -s - "$A"          # signature locale : pas de compte developpeur Apple
-mkdir sortie/dmg; cp -R "$A" sortie/dmg/; ln -s /Applications sortie/dmg/Applications
+mkdir sortie/dmg; cp -R "$A" sortie/dmg/; ln -s /Applications sortie/dmg/Applications; cp Lisez-moi.txt sortie/dmg/
 hdiutil create -quiet -volname "Foad Classe" -srcfolder sortie/dmg -format UDZO "sortie/FoadClasse_Mac.dmg"; rm -rf sortie/dmg
 echo "OK : Foad Classe $V"; lipo -info "$A/Contents/MacOS/FoadClasse"

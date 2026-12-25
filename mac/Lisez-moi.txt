@@ -1,0 +1,23 @@
+FOAD CLASSE POUR MAC
+La bulle de la classe virtuelle - FOAD, Université Jean Lorougnon Guédé
+macOS 13 ou plus récent, Mac Intel ou Apple Silicon
+
+INSTALLER
+1. Glissez « Foad Classe » sur le dossier « Applications ».
+2. Ouvrez « Foad Classe » depuis Applications.
+3. La première fois, macOS bloque l'ouverture, car l'application n'est pas
+   signée auprès d'Apple. Fermez le message, puis ouvrez
+   Réglages Système > Confidentialité et sécurité, descendez,
+   et cliquez sur « Ouvrir quand même ».
+
+UTILISER
+- Faites vos classes virtuelles avec Google Chrome ou Microsoft Edge.
+  Safari ne permet pas cette liaison.
+- Si le navigateur demande l'accès aux applications de cet appareil,
+  choisissez « Autoriser ».
+- Réduisez BigBlueButton : la bulle montre qui lève la main, qui parle et
+  qui écrit. Cliquez dessus pour voir tout l'historique.
+- Le symbole de main, dans la barre des menus, permet de voir un exemple,
+  de choisir l'ouverture automatique ou de quitter.
+
+© 2026 Armando ANZAN. Logiciel libre, licence MIT.
