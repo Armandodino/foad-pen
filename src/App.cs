@@ -11,6 +11,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -30,15 +31,15 @@ using Path = System.Windows.Shapes.Path;
 [assembly: AssemblyDescription("Annotation à l'écran et tableau numérique pour les cours en ligne - FOAD UJLoG")]
 [assembly: AssemblyCompany("FOAD - Université Jean Lorougnon Guédé (UJLoG)")]
 [assembly: AssemblyCopyright("© 2026 Armando ANZAN. Logiciel libre, licence MIT.")]
-[assembly: AssemblyVersion("2.4.91.0")]
-[assembly: AssemblyFileVersion("2.4.91.0")]
+[assembly: AssemblyVersion("2.4.92.0")]
+[assembly: AssemblyFileVersion("2.4.92.0")]
 
 namespace FoadPen
 {
     public static class Info
     {
         public const string Name = "Foad Pen";
-        public const string Version = "2.4.91";
+        public const string Version = "2.4.92";
         public const string Author = "Armando ANZAN";
         public const string Owner = "FOAD – Université Jean Lorougnon Guédé (UJLoG)";
         public const string Copyright = "© 2026 Armando ANZAN. Logiciel libre sous licence MIT, conçu pour la FOAD de l'UJLoG.";
@@ -223,6 +224,8 @@ namespace FoadPen
         [STAThread]
         public static void Main(string[] args)
         {
+            // la bulle de la classe virtuelle : programme à part, sans barre d'outils
+            if (args.Any(a => a.Equals("/classe", StringComparison.OrdinalIgnoreCase))) { ClassProcess.Run(); return; }
             bool created;
             Mutex mutex = new Mutex(true, "FoadPen_UJLoG_Instance", out created);
             if (!created)

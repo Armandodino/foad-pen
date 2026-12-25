@@ -466,23 +466,20 @@ namespace FoadPen
         {
             StackPanel s = new StackPanel();
             s.Children.Add(Theme.Title("Classe virtuelle"));
-            s.Children.Add(Theme.Lead("Vous réduisez BigBlueButton pour montrer un PDF ou écrire au tableau ? De petites bulles en haut de l'écran vous disent ce qui se passe en classe."));
+            s.Children.Add(Theme.Lead("Vous réduisez BigBlueButton pour montrer un PDF ou écrire au tableau ? Une petite bulle en haut de l'écran vous dit ce qui se passe en classe. Elle marche même si Foad Pen est fermé."));
             UniformGrid g = Grid2(2);
-            g.Children.Add(Cell(Theme.Feature("hand", "Main levée", "Une bulle avec le nom, 10 secondes. À partir de 3 mains, une seule liste. La pastille reste tant qu'une main est levée : touchez-la pour rouvrir la liste.")));
+            g.Children.Add(Cell(Theme.Feature("hand", "Main levée", "Le nom de l'étudiant et un bouton pour baisser sa main. Le nom reste dans la bulle tant que la main est levée.")));
             g.Children.Add(Cell(Theme.Feature("mic", "Prise de parole", "Le nom de celui qui parle, tant qu'il parle.")));
-            g.Children.Add(Cell(Theme.Feature("chat", "Message", "Le nom et le texte des messages de la discussion publique.")));
-            g.Children.Add(Cell(Theme.Feature("eyeoff", "Discret", "Les bulles disparaissent toutes seules, et quand vous revenez sur BigBlueButton.")));
+            g.Children.Add(Cell(Theme.Feature("chat", "Messages", "Le nom et le texte, puis le nombre de messages non lus dans la bulle.")));
+            g.Children.Add(Cell(Theme.Feature("users", "Historique", "La bulle se rétracte toute seule. Touchez-la pour revoir qui est intervenu ; glissez-la pour la déplacer.")));
             s.Children.Add(g);
-            bool on = ClassAlerts.Enabled, linked = ov.Class != null && ov.Class.Connected;
-            s.Children.Add(Theme.Heading(!on ? "BULLES DÉSACTIVÉES" : (linked ? "BULLES ACTIVÉES, CLASSE RELIÉE" : "BULLES ACTIVÉES, AUCUNE CLASSE OUVERTE")));
-            s.Children.Add(Theme.Row(
-                Theme.Primary("Voir un exemple", "eye", delegate { if (ov.Class != null) ov.Class.Demo(); }),
-                Theme.Secondary(on ? "Désactiver les bulles" : "Activer les bulles", null, delegate
-                {
-                    ClassAlerts.Enabled = !on;
-                    if (ov.Class != null) { if (on) ov.Class.Stop(); else ov.Class.Start(); }
-                    page.Content = PageClass();
-                })));
+            bool on = ClassProcess.Enabled;
+            s.Children.Add(Theme.Heading(!on ? "BULLE DÉSACTIVÉE" : (ClassProcess.Connected ? "BULLE ACTIVÉE, CLASSE RELIÉE" : "BULLE ACTIVÉE, AUCUNE CLASSE OUVERTE")));
+            StackPanel buttons = on
+                ? Theme.Row(Theme.Primary("Voir un exemple", "eye", ClassProcess.ShowExample),
+                            Theme.Secondary("Désactiver la bulle", null, delegate { ClassProcess.Enabled = false; page.Content = PageClass(); }))
+                : Theme.Row(Theme.Primary("Activer la bulle", null, delegate { ClassProcess.Enabled = true; page.Content = PageClass(); }));
+            s.Children.Add(buttons);
             s.Children.Add(Theme.TipBox("La première fois, Chrome demande si la classe virtuelle peut accéder aux applications de cet appareil : choisissez « Autoriser »."));
             return s;
         }
@@ -912,11 +909,11 @@ namespace FoadPen
                 if (bs.PixelWidth < 100 || bs.PixelHeight < 100) throw new Exception("capture vide");
                 return bs.PixelWidth + " × " + bs.PixelHeight + " px";
             });
-            Check(r, "Bulles de la classe virtuelle", delegate
+            Check(r, "Bulle de la classe virtuelle", delegate
             {
-                if (!ClassAlerts.Enabled) return "désactivées par l'utilisateur";
-                if (ov.Class == null || !ov.Class.Listening) throw new Warning("liaison indisponible (port " + ClassLink.Port + " déjà utilisé ?)");
-                return ov.Class.Connected ? "prêtes, classe reliée" : "prêtes";
+                if (!ClassProcess.Enabled) return "désactivée par l'utilisateur";
+                if (!ClassProcess.Running) { ClassProcess.Ensure(); throw new Warning("elle ne tournait pas, elle vient d'être relancée"); }
+                return ClassProcess.Connected ? "active, classe reliée" : "active, aucune classe ouverte";
             });
             Check(r, "Halo et projecteur", delegate
             {

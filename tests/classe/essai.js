@@ -44,14 +44,26 @@ const refus = (origine) => new Promise((r) => { const s = net.connect(47615, '12
   await attendre(3500);
   await maj({ mains: { user: [...deux.user, { userId: 'f', name: 'N\'GUESSAN Kouadio Jean-Baptiste Emmanuel', color: '#4527a0' }] } });
   await attendre(4500); photo('5-tableau-blanc.png');
-  // beaucoup de mains : une seule bulle avec la liste, qui part toute seule et se rouvre par la pastille
-  const noms = ['KOUAMÉ Awa', 'YAO Serge', 'N\'GUESSAN Kouadio', 'KONÉ Fatou', 'BAMBA Moussa', 'GNAMIEN Ange', 'DIALLO Mariam', 'ZADI Franck'];
-  const huit = { user: noms.map((name, i) => ({ userId: 'g' + i, name, color: ['#7b1fa2', '#0277bd', '#4527a0', '#00695c', '#ad1457'][i % 5] })) };
-  await maj({ mains: { user: [] } }); await attendre(600); await maj({ mains: { user: huit.user.slice(0, 5) } }); await attendre(1500); photo('6-cinq-mains.png');
-  await maj({ mains: huit }); await attendre(1500); photo('7-huit-mains.png');
-  await attendre(16000); photo('8-apres-15-secondes.png');
-  ps(`Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public class S { [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f,uint x,uint y,uint d,int e); }'; [S]::SetCursorPos(430,27); Start-Sleep -m 300; [S]::mouse_event(2,0,0,0,0); Start-Sleep -m 80; [S]::mouse_event(4,0,0,0,0); Start-Sleep -m 200; [S]::SetCursorPos(100,600)`);
-  await attendre(17000); photo('9-liste-rouverte.png');
+  // beaucoup de mains et de messages : des listes, qui se rétractent, puis l'historique
+  const clic = (x, y) => ps(`Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public class S { [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f,uint x,uint y,uint d,int e); }'; [S]::SetCursorPos(${x},${y}); Start-Sleep -m 300; [S]::mouse_event(2,0,0,0,0); Start-Sleep -m 80; [S]::mouse_event(4,0,0,0,0); Start-Sleep -m 200; [S]::SetCursorPos(100,600)`);
+  const noms = ['KOUAMÉ Awa', 'YAO Serge', 'N\'GUESSAN Kouadio', 'KONÉ Fatou', 'BAMBA Moussa'];
+  const teintes = ['#7b1fa2', '#0277bd', '#4527a0', '#00695c', '#ad1457'];
+  const cinq = { user: noms.map((name, i) => ({ userId: 'g' + i, name, color: teintes[i] })) };
+  const dits = ['Bonjour Monsieur', 'On vous entend très bien.', 'Pouvez-vous reprendre la deuxième formule, s\'il vous plaît ? Je n\'ai pas compris le passage à la limite.', 'Merci Monsieur'];
+  const chat = (n) => ({ chat_message_public: dits.slice(0, n).map((message, i) => ({ messageId: 'n' + i, senderId: 'g' + i, senderName: noms[i], user: { color: teintes[i] }, message })).reverse() });
+  await maj({ mains: { user: [] }, paroles: { user_voice: [] } }); await attendre(600);
+  await maj({ mains: cinq }); await attendre(500);
+  for (const n of [1, 2, 3, 4]) { await maj({ messages: chat(n) }); await attendre(400); }
+  await attendre(1200); photo('6-mains-et-messages.png');
+  await attendre(18000); photo('7-retractee.png');
+  clic(512, 27); await attendre(1200); photo('8-historique.png');
+  clic(512, 27); await attendre(800);
+  // Foad Pen fermé (Ctrl+Maj+Q) : la bulle continue seule
+  ps(`Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public class K { [DllImport("user32.dll")] public static extern void keybd_event(byte k,byte s,uint f,int e); }'; foreach($k in 0x11,0x10,0x51){[K]::keybd_event($k,0,0,0)}; foreach($k in 0x51,0x10,0x11){[K]::keybd_event($k,0,2,0)}`);
+  await attendre(3000);
+  const reste = ps(`(Get-CimInstance Win32_Process -Filter "Name='FoadPen.exe'").CommandLine`).trim(); console.log('programmes restants :', reste);
+  verifier(/\/classe/.test(reste) && reste.split('\n').length === 1, 'Foad Pen fermé, la bulle tourne toujours');
+  await maj({ mains: { user: [{ userId: 'q', name: 'ZADI Franck', color: '#ad1457' }] } }); await attendre(1500); photo('9-sans-foad-pen.png');
   await maj({ paroles: { user_voice: [] } }); await reduire(false); await attendre(4000); photo('4-retour-classe.png');
   await nav.close(); console.log(rate ? rate + ' échec(s)' : 'Tout est passé'); process.exit(rate ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

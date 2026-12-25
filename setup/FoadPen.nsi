@@ -148,6 +148,10 @@ Section "Lancer Foad Pen au démarrage de l'ordinateur" SecStartup
   CreateShortcut "$SMSTARTUP\Foad Pen.lnk" "$INSTDIR\${EXENAME}" "/demarrage" "$INSTDIR\${EXENAME}" 0 SW_SHOWNORMAL "" "Foad Pen, FOAD UJLoG"
 SectionEnd
 
+Section "Bulle de la classe virtuelle" SecClasse
+  CreateShortcut "$SMSTARTUP\Foad Pen - classe virtuelle.lnk" "$INSTDIR\${EXENAME}" "/classe" "$INSTDIR\${EXENAME}" 0 SW_SHOWNORMAL "" "Mains levées et messages de la classe virtuelle, FOAD UJLoG"
+SectionEnd
+
 Section "-Finalisation"
   ; mémorise les choix pour les mises à jour silencieuses
   ${If} ${SectionIsSelected} ${SecDesktop}
@@ -160,6 +164,12 @@ Section "-Finalisation"
   ${Else}
     WriteRegStr HKCU "${APPKEY}" "Demarrage" "0"
   ${EndIf}
+  ${If} ${SectionIsSelected} ${SecClasse}
+    WriteRegStr HKCU "${APPKEY}" "BulleClasse" "1"
+  ${Else}
+    WriteRegStr HKCU "${APPKEY}" "BulleClasse" "0"
+    Delete "$SMSTARTUP\Foad Pen - classe virtuelle.lnk"
+  ${EndIf}
   ; rafraîchit le cache des icônes de Windows (sinon l'ancienne icône peut rester affichée)
   nsExec::Exec '"$SYSDIR\ie4uinit.exe" -show'
   Pop $0
@@ -171,6 +181,7 @@ SectionEnd
   !insertmacro MUI_DESCRIPTION_TEXT ${SecMain} "L'application Foad Pen et son raccourci dans le menu Démarrer."
   !insertmacro MUI_DESCRIPTION_TEXT ${SecDesktop} "Une icône Foad Pen sur le Bureau."
   !insertmacro MUI_DESCRIPTION_TEXT ${SecStartup} "Foad Pen s'ouvre tout seul à chaque démarrage, barre d'outils à droite de l'écran."
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecClasse} "Quand BigBlueButton est réduit, une petite bulle montre qui lève la main, qui parle et les messages. Elle marche même si Foad Pen est fermé."
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 
 Function .onInit
@@ -190,9 +201,17 @@ Function .onInit
   ${If} $R2 == "0"
     !insertmacro UnselectSection ${SecStartup}
   ${EndIf}
+  ReadRegStr $R2 HKCU "${APPKEY}" "BulleClasse"
+  ${If} $R2 == "0"
+    !insertmacro UnselectSection ${SecClasse}
+  ${EndIf}
 FunctionEnd
 
 Function .onInstSuccess
+  ReadRegStr $R2 HKCU "${APPKEY}" "BulleClasse"
+  ${If} $R2 == "1"
+    Exec '"$INSTDIR\${EXENAME}" /classe'
+  ${EndIf}
   ${If} $Relaunch == "1"
     Exec '"$INSTDIR\${EXENAME}"'
   ${EndIf}
@@ -213,6 +232,7 @@ Section "Uninstall"
   Delete "$DESKTOP\Foad Pen.lnk"
   Delete "$SMPROGRAMS\Foad Pen.lnk"
   Delete "$SMSTARTUP\Foad Pen.lnk"
+  Delete "$SMSTARTUP\Foad Pen - classe virtuelle.lnk"
   DeleteRegKey HKCU "${UNINSTKEY}"
   DeleteRegKey HKCU "${APPKEY}"
   ; les cours, captures et schémas du dossier « Foad Pen » du Bureau sont conservés
