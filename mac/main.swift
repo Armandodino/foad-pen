@@ -149,7 +149,10 @@ final class Appli: NSObject, NSApplicationDelegate, NSMenuDelegate {
         switch c[0] {
         case "outil": if let o = Outil(rawValue: v) { calque.choisir(o) }
         case "souris": calque.modeSouris(true)
-        case "curseur": VueVive.essaiCurseur = Int(v) ?? 0; calque.vive.choisirCurseur()
+        case "curseur":                                                            // couleur du curseur telle que le système la connaît
+            let i = NSCursor.currentSystem?.image, r = i?.tiffRepresentation.flatMap { NSBitmapImageRep(data: $0) }
+            let c = r.flatMap { $0.colorAt(x: $0.pixelsWide / 2, y: $0.pixelsHigh / 2)?.usingColorSpace(.sRGB) }
+            print("CURSEUR \(i?.size ?? .zero) rouge=\(c?.redComponent ?? -1) vert=\(c?.greenComponent ?? -1) bleu=\(c?.blueComponent ?? -1)")
         case "teinte": calque.choisir(teinte: lireTeinte(v))
         case "taille": calque.choisir(taille: CGFloat(Double(v) ?? 5))
         case "volet": if let w = Volet(rawValue: v) { barre.deployer(); barre.basculer(w); barre.etat.hauteur = barre.fenetre.frame.midY } else { barre.fermer() }
