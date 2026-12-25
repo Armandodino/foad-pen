@@ -5,7 +5,7 @@ name: Essayer les bulles de la classe
 on:
   workflow_dispatch:
   push:
-    branches: ['bulles-**']
+    branches: ['bulles-**', 'maj-**']
 
 permissions:
   contents: read
@@ -13,7 +13,7 @@ permissions:
 jobs:
   essai:
     runs-on: windows-latest
-    timeout-minutes: 8
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
       - name: Compiler
@@ -60,6 +60,29 @@ jobs:
           $i = New-Object Drawing.Bitmap 1024,768; [Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save("$PWD\captures\10-apres-mise-a-jour.png")
           if (@($c).Count -ne 2) { throw "Après la mise à jour, il faut Foad Pen et la bulle" }
           "OK    mise à jour depuis la version publiée : Foad Pen et la bulle relancés"
+          # annonce de mise à jour : une copie qui se croit ancienne doit proposer, puis installer, la version publiée
+          Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public class S { [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f,uint x,uint y,uint d,int e); }'
+          $inst = "$env:LOCALAPPDATA\Programs\Foad Pen\FoadPen.exe"
+          $pub = (Select-String -Path publication\version.txt -Pattern '^version=(.+)$').Matches[0].Groups[1].Value.Trim()
+          Copy-Item src\App.cs app.bak; (Get-Content src\App.cs -Raw -Encoding UTF8) -replace '"[0-9]+\.[0-9]+\.[0-9]+(\.0)?"', '"2.4.99$1"' | Set-Content src\App.cs -Encoding UTF8
+          cmd /c "compiler.bat /q" | Out-Null; Copy-Item FoadPen.exe ancien.exe; Copy-Item app.bak src\App.cs -Force
+          foreach ($cas in @(@('/classe', 1, '11-annonce-foad-pen-ferme'), @('', 2, '12-annonce-foad-pen-ouvert'))) {
+            Get-Process FoadPen -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1
+            Copy-Item ancien.exe $inst -Force; "avant : $((Get-Item $inst).VersionInfo.FileVersion)"
+            if ($cas[0]) { Start-Process $inst -ArgumentList $cas[0] } else { Start-Process $inst }
+            Start-Sleep 25
+            $i = New-Object Drawing.Bitmap 1024,768; [Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save("$PWD\captures\$($cas[2]).png")
+            # le bouton vert plein le plus bas, à droite de l'écran
+            $c = [Drawing.ColorTranslator]::FromHtml('#0DAA5B').ToArgb(); $pt = $null
+            for ($y = 740; $y -gt 300 -and !$pt; $y -= 2) { $n = 0; for ($x = 400; $x -lt 1024; $x++) { if ($i.GetPixel($x,$y).ToArgb() -eq $c) { $n++; if ($n -ge 100) { $pt = @(($x - 50), ($y - 8)); break } } else { $n = 0 } } }
+            if (!$pt) { throw "Annonce introuvable ($($cas[2]))" }
+            [S]::SetCursorPos($pt[0], $pt[1]) | Out-Null; Start-Sleep -m 300; [S]::mouse_event(2,0,0,0,0); Start-Sleep -m 80; [S]::mouse_event(4,0,0,0,0); [S]::SetCursorPos(20, 400) | Out-Null
+            for ($k = 0; $k -lt 40; $k++) { Start-Sleep 2; if ((Get-Item $inst -ErrorAction SilentlyContinue).VersionInfo.FileVersion -like "$pub*") { break } }
+            Start-Sleep 12; $v = (Get-Item $inst).VersionInfo.FileVersion; $p = @(Get-CimInstance Win32_Process -Filter "Name='FoadPen.exe'").Count
+            "après : $v, programmes : $p"
+            if ($v -notlike "$pub*" -or $p -ne $cas[1]) { throw "La mise à jour par l'annonce a échoué ($($cas[2]))" }
+            "OK    $($cas[2]) : un clic, version $pub installée"
+          }
           Start-Process (Get-ChildItem "$env:LOCALAPPDATA\Programs\Foad Pen\D*.exe").FullName -ArgumentList '/S'; Start-Sleep 10
           if ((Test-Path $l) -or (Get-Process FoadPen -ErrorAction SilentlyContinue)) { throw "La désinstallation laisse la bulle" }
           "OK    désinstallation : plus rien"

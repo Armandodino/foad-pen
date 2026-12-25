@@ -1161,12 +1161,13 @@ namespace FoadPen
 
         public void ShowUpdate(UpdateInfo info)
         {
-            string v = info.Version.Build > 0 ? info.Version.ToString(3) : info.Version.ToString(2);
+            string v = Updater.Short(info.Version);
+            bool known = updateText.Text.Contains(v);
             updateText.Text = "Mettre à jour (" + v + ")";
             updateBanner.ToolTip = "Toucher pour installer la version " + v + " maintenant : sans désinstaller, Foad Pen se relance tout seul";
             updateBanner.Visibility = Visibility.Visible;
             if (tabBadge != null) tabBadge.Visibility = Visibility.Visible;
-            Flash("Foad Pen " + v + " est disponible : touchez « Mettre à jour » dans la barre");
+            if (!known) Flash("Foad Pen " + v + " est disponible : touchez « Mettre à jour » dans la barre");
         }
 
         public void Flash(string msg)

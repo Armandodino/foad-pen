@@ -1,1 +1,1 @@
-Nouveau : la bulle de la classe virtuelle. Quand vous réduisez BigBlueButton, une petite bulle en haut de l'écran vous dit qui lève la main, qui parle et qui vous écrit. Touchez-la pour revoir toutes les interventions.
+Les prochaines mises à jour s'annonceront toutes seules en bas de l'écran. Avec aussi la bulle de la classe virtuelle : mains levées, prises de parole et messages, même quand BigBlueButton est réduit.

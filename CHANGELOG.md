@@ -4,6 +4,11 @@ All notable changes to Foad Pen. Every version is built and published by GitHub 
 
 Toutes les évolutions notables de Foad Pen. Chaque version est construite et publiée par GitHub Actions, et les postes installés se mettent à jour d'eux-mêmes.
 
+## 2.5.1 (2026-12-25)
+
+- **Updates come to you.** When a new version is out, a notice appears at the bottom right of the screen with an "Update now" button; no need to open Help any more. Foad Pen checks every 15 minutes instead of every 2 hours, and the notice also appears when Foad Pen is closed. It waits for the end of a virtual class or a PowerPoint slideshow.
+- **Les mises à jour viennent à vous.** Quand une nouvelle version sort, une annonce apparaît en bas à droite de l'écran avec un bouton « Mettre à jour maintenant » ; plus besoin d'ouvrir l'aide. Foad Pen vérifie tous les quarts d'heure au lieu de toutes les 2 heures, et l'annonce apparaît aussi quand Foad Pen est fermé. Elle attend la fin d'une classe virtuelle ou d'un diaporama PowerPoint.
+
 ## 2.5.0 (2026-12-25)
 
 - **Virtual class bubble.** When the teacher minimizes BigBlueButton, a small bubble at the top of the screen shows raised hands (with a button to lower them), who is speaking and new chat messages. It retracts by itself; tap it to see everything that happened since the start of the session, sorted by hands, speakers or messages. It runs as a separate process, so it works even when Foad Pen is closed, and stays hidden from students during screen sharing on recent Windows versions. It needs the BigBlueButton plugin in `bigbluebutton/`; data goes from the browser to the app inside the PC only.

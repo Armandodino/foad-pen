@@ -284,6 +284,22 @@ namespace FoadPen
             layers.Children.Insert(0, body);
         }
 
+        /// <summary>En bas à droite de l'écran, comme une notification, à côté de la barre d'outils si elle est là.</summary>
+        public void PlaceBottomRight(Overlay ov)
+        {
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Left = -20000;
+            Action place = delegate
+            {
+                Rect wa = SystemParameters.WorkArea;
+                bool bar = ov != null && ov.Bar != null && ov.Bar.Left > wa.Left + wa.Width / 2;
+                double right = bar ? Math.Min(ov.Bar.Left + 12, wa.Right) : wa.Right;
+                Left = Math.Max(wa.Left, right - ActualWidth);
+                Top = Math.Max(wa.Top, wa.Bottom - ActualHeight - 4);
+            };
+            Loaded += delegate { place(); };
+        }
+
         /// <summary>Croix de fermeture en haut à droite.</summary>
         public void AddClose()
         {

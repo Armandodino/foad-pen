@@ -521,7 +521,7 @@ namespace FoadPen
             // boutons sur une ou deux lignes selon la largeur, jamais coupés
             WrapPanel b = new WrapPanel();
             foreach (UIElement btn in new UIElement[] {
-                Theme.Primary("Rechercher une mise à jour", "update", delegate { Updater.Check(ov, true); }),
+                Theme.Primary("Rechercher une mise à jour", "update", delegate { Updater.CheckNow(ov); }),
                 Theme.Secondary("Code source", "book", delegate
                 {
                     try { System.Diagnostics.Process.Start(Info.SourceUrl); }
@@ -864,16 +864,7 @@ namespace FoadPen
             s.Children.Add(foot);
             SetBody(s);
             AddClose();
-            // en bas à droite, comme une notification, à côté de la barre d'outils
-            WindowStartupLocation = WindowStartupLocation.Manual;
-            Left = -20000;
-            Loaded += delegate
-            {
-                Rect wa = SystemParameters.WorkArea;
-                double right = ov.Bar != null && ov.Bar.Left > wa.Left + wa.Width / 2 ? Math.Min(ov.Bar.Left + 12, wa.Right) : wa.Right;
-                Left = Math.Max(wa.Left, right - ActualWidth);
-                Top = Math.Max(wa.Top, wa.Bottom - ActualHeight - 4);
-            };
+            PlaceBottomRight(ov);
             Closed += delegate { Settings.Set(Key, Current); };
         }
     }

@@ -352,7 +352,7 @@ namespace FoadPen
                 EventWaitHandle quit = new EventWaitHandle(false, EventResetMode.AutoReset, Quit);
                 EventWaitHandle linked = new EventWaitHandle(false, EventResetMode.ManualReset, Linked);
                 ClassBubble bubble = new ClassBubble(app.Dispatcher, linked);
-                app.Startup += delegate { bubble.Start(); };
+                app.Startup += delegate { bubble.Start(); Updater.StartAutomaticChecks(null); };
                 Thread t = new Thread(delegate()
                 {
                     while (WaitHandle.WaitAny(new WaitHandle[] { example, quit }) == 0) app.Dispatcher.BeginInvoke(new Action(bubble.Demo));

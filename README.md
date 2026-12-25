@@ -48,7 +48,7 @@ Commercial tools such as Epic Pen cover the annotation part, but not the subject
 | **Course files** | screen capture to a Desktop folder, save and reopen a whole lesson, export pages as images |
 | **Virtual class bubble** | when BigBlueButton is minimized, a small retractable bubble shows raised hands (with a button to lower them), who is speaking and chat messages, with the history of the session; it is a separate process that works even when Foad Pen is closed |
 | **Toolbar** | docked on the right at startup, retracts after 12 seconds of inactivity, lock to keep it open, movable tab when collapsed |
-| **Updates** | the installed app announces new versions and installs them in one tap, with SHA-256 verification |
+| **Updates** | a notice at the bottom right of the screen announces new versions, even when Foad Pen is closed, and installs them in one tap, with SHA-256 verification |
 
 ### Install
 
@@ -86,7 +86,7 @@ This calls `csc.exe` from `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319` and pr
 To build the installer, install [NSIS 3](https://nsis.sourceforge.io) and run:
 
 ```bat
-makensis /INPUTCHARSET UTF8 /DVERSION=2.5.0 setup\FoadPen.nsi
+makensis /INPUTCHARSET UTF8 /DVERSION=2.5.1 setup\FoadPen.nsi
 ```
 
 ### Releasing a version
@@ -183,7 +183,7 @@ Le script appelle `csc.exe` dans `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319`
 Pour construire l'installateur, installez [NSIS 3](https://nsis.sourceforge.io) puis lancez :
 
 ```bat
-makensis /INPUTCHARSET UTF8 /DVERSION=2.5.0 setup\FoadPen.nsi
+makensis /INPUTCHARSET UTF8 /DVERSION=2.5.1 setup\FoadPen.nsi
 ```
 
 ### Publier une version
