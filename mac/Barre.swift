@@ -206,7 +206,7 @@ struct VueBarre: View {
     }
     private var onglet: some View {
         HStack(alignment: .center, spacing: 0) {
-            if !k.annonce.isEmpty { Panneau { Text(k.annonce).font(.system(size: 12.5)).foregroundColor(.white).frame(maxWidth: 280, alignment: .leading).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 4) } }
+            if !k.annonce.isEmpty { Panneau { Text(k.annonce).font(.system(size: 12.5)).foregroundColor(.white).frame(width: min(280, ceil((k.annonce as NSString).size(withAttributes: [.font: NSFont.systemFont(ofSize: 12.5)]).width) + 4), alignment: .leading).fixedSize(horizontal: false, vertical: true).padding(.horizontal, 4) } }
             Panneau {
                 VStack(spacing: 6) {
                     if let l = VueBarre.logo { Image(nsImage: l).resizable().interpolation(.high).frame(width: 40, height: 40) }

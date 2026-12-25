@@ -59,9 +59,19 @@ final class Calque: ObservableObject {
         navigation = NSHostingView(rootView: NavigationTableau(k: self))
         navigation.isHidden = true
         racine.addSubview(navigation)
+        Calque.curseurPartout()
         NSEvent.isMouseCoalescingEnabled = false                                  // traits fidèles, même rapides
         NotificationCenter.default.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in
             guard let s = self else { return }; s.placer(sur: s.fenetre.screen ?? NSScreen.screens[0]) }
+    }
+
+    /// Permet de montrer la pointe du stylo sans prendre le clavier au diaporama. Sans cette fonction du système, la flèche ordinaire reste affichée.
+    private static func curseurPartout() {
+        typealias Lien = @convention(c) () -> Int32
+        typealias Regler = @convention(c) (Int32, Int32, CFString, CFTypeRef) -> Int32
+        guard let h = dlopen(nil, RTLD_LAZY), let a = dlsym(h, "_CGSDefaultConnection"), let b = dlsym(h, "CGSSetConnectionProperty") else { return }
+        let c = unsafeBitCast(a, to: Lien.self)()
+        _ = unsafeBitCast(b, to: Regler.self)(c, c, "SetsCursorInBackground" as CFString, kCFBooleanTrue)
     }
 
     func placer(sur e: NSScreen) {

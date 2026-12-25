@@ -8,8 +8,9 @@ import CryptoKit
 import SwiftUI
 import WebKit
 
+final class FenetreEchap: NSWindow { override func cancelOperation(_ s: Any?) { close() } }
 func fenetreClaire(_ titre: String, _ t: NSSize, _ v: AnyView) -> NSWindow {
-    let f = NSWindow(contentRect: NSRect(origin: .zero, size: t), styleMask: [.titled, .closable], backing: .buffered, defer: false)
+    let f = FenetreEchap(contentRect: NSRect(origin: .zero, size: t), styleMask: [.titled, .closable], backing: .buffered, defer: false)
     f.title = titre; f.isReleasedWhenClosed = false; f.level = Niveau.volet; f.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]; f.appearance = NSAppearance(named: .aqua)
     f.contentView = NSHostingView(rootView: v.frame(width: t.width, height: t.height).background(Color.white)); f.center()
     return f
