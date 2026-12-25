@@ -1,0 +1,7 @@
+{
+  "name": "ujlog-suivi-classe", "version": "2.1.0", "private": true, "license": "MIT", "author": "Armando ANZAN",
+  "description": "Alertes de la classe à l’écran pour BigBlueButton 3.0 (mains levées, parole, messages)",
+  "scripts": { "build": "webpack --mode production", "types": "tsc --noEmit" },
+  "dependencies": { "bigbluebutton-html-plugin-sdk": "0.0.105", "react": "^18.2.0", "react-dom": "^18.2.0" },
+  "devDependencies": { "@types/react": "^18.2.13", "@types/react-dom": "^18.2.6", "@types/node": "^20", "ts-loader": "^9.4.3", "typescript": "^5.1.3", "webpack": "^5.83.1", "webpack-cli": "^5.1.1" }
+}

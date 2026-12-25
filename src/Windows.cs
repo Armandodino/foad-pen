@@ -13,6 +13,7 @@ using System.Windows.Ink;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 
 namespace FoadPen
 {
@@ -789,6 +790,90 @@ namespace FoadPen
             if (Target != null) ov.ReplaceFormula(Target, input.Text);
             else ov.InsertElement("math", Ui.Hex(ov.PenColor) + "\u001F" + input.Text, 0);
             Close();   // sinon la fenêtre cacherait la formule posée au centre de l'écran
+        }
+    }
+
+    /// <summary>Petite annonce affichée une seule fois, à la première ouverture après une mise à jour.</summary>
+    public class NewsWindow : CardWindow
+    {
+        const string Key = "nouveaute_vue", Current = "2.5.0";   // à changer pour annoncer une autre nouveauté
+
+        public static void ShowOnce(Overlay ov)
+        {
+            if (Settings.Get(Key, "") == Current) return;
+            DispatcherTimer t = new DispatcherTimer();
+            t.Interval = TimeSpan.FromSeconds(2);                // la barre d'outils s'installe d'abord
+            t.Tick += delegate
+            {
+                t.Stop();
+                try { new NewsWindow(ov).Show(); }
+                catch (Exception ex) { Log.Error("Annonce des nouveautés", ex); }
+            };
+            t.Start();
+        }
+
+        NewsWindow(Overlay ov) : base(430, 0)
+        {
+            Title = "Nouveautés de Foad Pen";
+            ShowActivated = false;                               // ne prend pas le clavier à PowerPoint ou au navigateur
+            if (ov.Bar != null) Owner = ov.Bar;
+            StackPanel s = new StackPanel();
+            s.Margin = new Thickness(24, 22, 24, 20);
+            StackPanel head = new StackPanel();
+            head.Orientation = Orientation.Horizontal;
+            head.Margin = new Thickness(0, 0, 30, 14);
+            Border tile = Theme.IconTile("hand", 44);
+            tile.Margin = new Thickness(0, 0, 13, 0);
+            head.Children.Add(tile);
+            StackPanel ht = new StackPanel();
+            ht.VerticalAlignment = VerticalAlignment.Center;
+            ht.Children.Add(Ui.Text("Nouveau dans Foad Pen " + Info.Version, 12.5, Theme.AccentDark, true));
+            ht.Children.Add(Ui.Text("La bulle de la classe virtuelle", 18, Theme.Ink, true));
+            head.Children.Add(ht);
+            s.Children.Add(head);
+            MakeDraggable(head);
+            s.Children.Add(Theme.Para("Vous réduisez BigBlueButton pour montrer un PDF ou écrire au tableau ? Une petite bulle en haut de l'écran vous dit qui lève la main, qui parle et qui vous écrit."));
+            foreach (string[] l in new[] {
+                new[] { "users", "Touchez la bulle pour revoir toutes les interventions." },
+                new[] { "eyeoff", "Elle se rétracte toute seule, et marche même si Foad Pen est fermé." },
+                new[] { "check", "La première fois, si Chrome demande l'accès aux applications de l'appareil, choisissez « Autoriser »." } })
+            {
+                Grid row = new Grid();
+                row.Margin = new Thickness(0, 0, 0, 9);
+                row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(30) });
+                row.ColumnDefinitions.Add(new ColumnDefinition());
+                FrameworkElement ic = Ui.Icon(l[0], 17, Theme.AccentDark);
+                ic.HorizontalAlignment = HorizontalAlignment.Left;
+                ic.VerticalAlignment = VerticalAlignment.Top;
+                ic.Margin = new Thickness(0, 1, 0, 0);
+                row.Children.Add(ic);
+                TextBlock t = Ui.Text(l[1], 13, Theme.Body, false);
+                t.TextWrapping = TextWrapping.Wrap;
+                t.LineHeight = 19;
+                Grid.SetColumn(t, 1);
+                row.Children.Add(t);
+                s.Children.Add(row);
+            }
+            TextBlock where = Ui.Text("Elle s'affiche dans les classes virtuelles où la FOAD l'a activée.", 12.5, Theme.Muted, false);
+            where.TextWrapping = TextWrapping.Wrap;
+            where.Margin = new Thickness(0, 3, 0, 0);
+            s.Children.Add(where);
+            StackPanel foot = Theme.Row(Theme.Secondary("Voir un exemple", "eye", ClassProcess.ShowExample), Theme.Primary("J'ai compris", null, Close));
+            foot.HorizontalAlignment = HorizontalAlignment.Right;
+            foot.Margin = new Thickness(0, 18, 0, 0);
+            s.Children.Add(foot);
+            SetBody(s);
+            AddClose();
+            // en bas à droite, comme une notification, à côté de la barre d'outils
+            WindowStartupLocation = WindowStartupLocation.Manual;
+            Left = -20000;
+            Loaded += delegate
+            {
+                Rect wa = SystemParameters.WorkArea;
+                Left = Math.Max(wa.Left, wa.Right - ActualWidth - 70);
+                Top = Math.Max(wa.Top, wa.Bottom - ActualHeight - 4);
+            };
+            Closed += delegate { Settings.Set(Key, Current); };
         }
     }
 

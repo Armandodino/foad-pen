@@ -45,6 +45,7 @@ Commercial tools such as Epic Pen cover the annotation part, but not the subject
 | **Whiteboard** | 16 pages, 7 backgrounds (white, grid, lined, graph paper, dotted, slate, black), page navigation built into the bottom of the board |
 | **Presenting** | cursor halo, spotlight, hide or show annotations |
 | **Course files** | screen capture to a Desktop folder, save and reopen a whole lesson, export pages as images |
+| **Virtual class bubble** | when BigBlueButton is minimized, a small retractable bubble shows raised hands (with a button to lower them), who is speaking and chat messages, with the history of the session; it is a separate process that works even when Foad Pen is closed |
 | **Toolbar** | docked on the right at startup, retracts after 12 seconds of inactivity, lock to keep it open, movable tab when collapsed |
 | **Updates** | the installed app announces new versions and installs them in one tap, with SHA-256 verification |
 
@@ -58,7 +59,7 @@ Run it. It installs for the current user, with no administrator rights, and adds
 
 ### Technical highlights
 
-- **Zero dependencies.** About 6,400 lines of C# 5 and WPF, compiled with the C# compiler that ships with every Windows installation. No NuGet packages, no runtime to install.
+- **Zero dependencies.** About 11,000 lines of C# 5 and WPF, compiled with the C# compiler that ships with every Windows installation. No NuGet packages, no runtime to install.
 - **Own math renderer.** A LaTeX subset (fractions, roots, indices and exponents, sums, integrals, products, limits, stretchy brackets, Greek letters, accents) is laid out with a box model and drawn as vector geometry.
 - **Own SVG renderer.** The diagram library is stored as SVG and rendered natively, so diagrams stay sharp at any size and can be recoloured.
 - **Transparent overlay.** A topmost layered window switches between drawing mode and click-through mode (`WS_EX_TRANSPARENT`), with global hotkeys and GDI screen capture.
@@ -79,7 +80,7 @@ This calls `csc.exe` from `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319` and pr
 To build the installer, install [NSIS 3](https://nsis.sourceforge.io) and run:
 
 ```bat
-makensis /INPUTCHARSET UTF8 /DVERSION=2.4.0 setup\FoadPen.nsi
+makensis /INPUTCHARSET UTF8 /DVERSION=2.5.0 setup\FoadPen.nsi
 ```
 
 ### Releasing a version
@@ -98,6 +99,7 @@ assets/       logo, icon, built-in SVG diagrams
 setup/        NSIS installer script, wizard artwork, license page, release notes
 publication/  current installer and update manifest
 dev/          scripts that generate the diagrams, icons and .ico file
+bigbluebutton/  BigBlueButton 3.0 plugin that feeds the virtual class bubble
 .github/      automated Windows build and release (GitHub Actions)
 compiler.bat  one-step build on Windows
 ```
@@ -134,6 +136,7 @@ Les outils commerciaux comme Epic Pen couvrent l'annotation, mais pas le contenu
 | **Tableau** | 16 pages, 7 fonds (blanc, quadrillé, ligné, millimétré, pointillé, ardoise, noir), navigation intégrée au bas du tableau |
 | **Présentation** | halo autour du curseur, projecteur, masquage des annotations |
 | **Cours** | capture d'écran dans un dossier du Bureau, enregistrement et réouverture d'un cours complet, export des pages en images |
+| **Bulle de la classe virtuelle** | quand BigBlueButton est réduit, une petite bulle rétractable montre les mains levées (avec un bouton pour les baisser), qui parle et les messages, avec l'historique de la séance ; c'est un programme à part, qui marche même si Foad Pen est fermé |
 | **Barre d'outils** | placée à droite au démarrage, se rétracte après 12 secondes sans usage, cadenas pour la garder ouverte, onglet déplaçable une fois rétractée |
 | **Mises à jour** | l'application annonce les nouvelles versions et les installe en un toucher, avec vérification SHA-256 |
 
@@ -147,7 +150,7 @@ Lancez-le. Il installe Foad Pen pour l'utilisateur courant, sans droits administ
 
 ### Points techniques
 
-- **Aucune dépendance.** Environ 6 400 lignes de C# 5 et WPF, compilées avec le compilateur C# présent dans toute installation de Windows. Aucun paquet NuGet, aucun environnement à installer.
+- **Aucune dépendance.** Environ 11 000 lignes de C# 5 et WPF, compilées avec le compilateur C# présent dans toute installation de Windows. Aucun paquet NuGet, aucun environnement à installer.
 - **Moteur de formules maison.** Un sous-ensemble de LaTeX (fractions, racines, indices et exposants, sommes, intégrales, produits, limites, parenthèses extensibles, lettres grecques, accents) est mis en page selon un modèle de boîtes et dessiné en vectoriel.
 - **Moteur SVG maison.** Les schémas sont stockés en SVG et rendus nativement : ils restent nets à toute taille et changent de couleur.
 - **Calque transparent.** Une fenêtre au premier plan bascule entre mode dessin et mode souris qui laisse passer les clics (`WS_EX_TRANSPARENT`), avec raccourcis clavier globaux et capture d'écran GDI.
@@ -168,7 +171,7 @@ Le script appelle `csc.exe` dans `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319`
 Pour construire l'installateur, installez [NSIS 3](https://nsis.sourceforge.io) puis lancez :
 
 ```bat
-makensis /INPUTCHARSET UTF8 /DVERSION=2.4.0 setup\FoadPen.nsi
+makensis /INPUTCHARSET UTF8 /DVERSION=2.5.0 setup\FoadPen.nsi
 ```
 
 ### Publier une version

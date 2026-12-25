@@ -10,6 +10,7 @@ let rate = 0; const verifier = (ok, t) => { console.log((ok ? 'OK    ' : 'ECHEC 
 const refus = (origine) => new Promise((r) => { const s = net.connect(47615, '127.0.0.1', () => s.write(`GET / HTTP/1.1\r\nHost: x\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n${origine ? `Origin: ${origine}\r\n` : ''}\r\n`)); s.once('data', (d) => { r(String(d).split('\r\n')[0]); s.destroy(); }); s.on('error', (e) => r(String(e))); });
 (async () => {
   fs.mkdirSync('captures', { recursive: true });
+  photo('0-annonce.png');
   http.createServer((q, s) => { const f = path.join(__dirname, q.url === '/' ? 'index.html' : path.basename(q.url)); fs.readFile(f, (e, d) => { s.writeHead(e ? 404 : 200, { 'Content-Type': f.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8' }); s.end(d); }); }).listen(8765, '127.0.0.1');
   verifier(/403/.test(await refus('https://site-inconnu.example')), 'un site inconnu est refusé');
   verifier(/403/.test(await refus('')), 'une connexion sans origine est refusée');

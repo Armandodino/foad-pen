@@ -1,4 +1,4 @@
-﻿FOAD PEN                                                          version 2.3
+﻿FOAD PEN                                                          version 2.5
 Annotation à l'écran et tableau numérique pour les cours en ligne
 FOAD – Université Jean Lorougnon Guédé (UJLoG)
 =============================================================================
@@ -12,7 +12,7 @@ Windows 10 / 11, sans logiciel supplémentaire.
 
 1. INSTALLATION
 ---------------
-  • Double-cliquez sur  FoadPen_Setup_2.4.0.exe  et suivez l'assistant.
+  • Double-cliquez sur  FoadPen_Setup_2.5.0.exe  et suivez l'assistant.
     Aucun droit administrateur n'est nécessaire. Foad Pen s'installe dans
     « Applications installées » de Windows, avec raccourcis Bureau et menu
     Démarrer, et se lance à chaque démarrage (option de l'assistant).
@@ -67,6 +67,16 @@ Windows 10 / 11, sans logiciel supplémentaire.
                    pages du tableau en images
   Projecteur ..... assombrit l'écran sauf autour du curseur
   Aide ........... guide, raccourcis, vérification, à propos
+
+
+  Bulle de la classe virtuelle (nouveau)
+  Quand vous réduisez BigBlueButton, une petite bulle en haut de l'écran
+  montre qui lève la main, qui parle et les messages reçus, puis se rétracte.
+  Touchez-la pour revoir toutes les interventions ; glissez-la pour la
+  déplacer. Elle marche même si Foad Pen est fermé, dans les classes où la
+  FOAD l'a activée. La première fois, si Chrome demande l'accès aux
+  applications de l'appareil, choisissez « Autoriser ».
+  Pour l'essayer ou la désactiver : Aide › Classe virtuelle.
 
 
 3. MATHÉMATIQUES

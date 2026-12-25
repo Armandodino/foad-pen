@@ -4,6 +4,13 @@ All notable changes to Foad Pen. Every version is built and published by GitHub 
 
 Toutes les évolutions notables de Foad Pen. Chaque version est construite et publiée par GitHub Actions, et les postes installés se mettent à jour d'eux-mêmes.
 
+## 2.5.0 (2026-12-25)
+
+- **Virtual class bubble.** When the teacher minimizes BigBlueButton, a small bubble at the top of the screen shows raised hands (with a button to lower them), who is speaking and new chat messages. It retracts by itself; tap it to see everything that happened since the start of the session, sorted by hands, speakers or messages. It runs as a separate process, so it works even when Foad Pen is closed, and stays hidden from students during screen sharing on recent Windows versions. It needs the BigBlueButton plugin in `bigbluebutton/`; data goes from the browser to the app inside the PC only.
+- **What's new.** After an update, Foad Pen shows once a short note about the new feature.
+- **Bulle de la classe virtuelle.** Quand l'enseignant réduit BigBlueButton, une petite bulle en haut de l'écran montre les mains levées (avec un bouton pour les baisser), qui parle et les nouveaux messages. Elle se rétracte toute seule ; un toucher ouvre tout ce qui s'est passé depuis le début de la séance, trié par mains, paroles ou messages. C'est un programme à part : elle marche même si Foad Pen est fermé, et les étudiants ne la voient pas pendant un partage d'écran sur les Windows récents. Elle a besoin du plugin BigBlueButton du dossier `bigbluebutton/` ; les données passent du navigateur à l'application sans sortir du PC.
+- **Nouveautés.** Après une mise à jour, Foad Pen affiche une seule fois une courte annonce.
+
 ## 2.4.0 (2026-12-20)
 
 - **Visual formula editor.** Formulas are built in boxes: tap Fraction and type directly in the numerator and denominator, with no braces or syntax. Power, index, root, n-th root, brackets, absolute value, mean, vector; limit with an editable "x → …" box, sums, products, integrals (single, double, contour) with editable bounds, derivatives d/dx and ∂/∂x; ln, log, exp, sin, cos, tan, max, min. Palette in tabs: digits 0–9 and operations, logic and sets, the Greek alphabet. Tap to place at the cursor, or drag into a box. The LaTeX text mode is kept, and existing formulas stay editable unchanged.

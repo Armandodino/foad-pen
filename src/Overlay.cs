@@ -228,6 +228,7 @@ namespace FoadPen
             autosaveTimer.Start();
             Updater.StartAutomaticChecks(this);
             ClassProcess.Ensure();
+            NewsWindow.ShowOnce(this);
             if (Application.Current != null)
                 Application.Current.SessionEnding += delegate { CommitText(); SaveSession(Paths.Session); };
             if (FailedHotkeys.Count > 0)

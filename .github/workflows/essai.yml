@@ -49,6 +49,17 @@ jobs:
           $l = "$([Environment]::GetFolderPath('Startup'))\Foad Pen - classe virtuelle.lnk"
           if ($c -notmatch '/classe' -or !(Test-Path $l)) { throw "La bulle n'est pas activée par l'installation" }
           "OK    installation : bulle lancée tout de suite et à chaque ouverture de Windows"
+          # vraie mise à jour : la version publiée, puis la nouvelle par-dessus, comme chez un enseignant
+          Get-Process FoadPen | Stop-Process -Force
+          Remove-Item "$env:APPDATA\FoadPen\reglages.txt"; Remove-ItemProperty HKCU:\Software\FoadPen BulleClasse
+          $old = (Get-ChildItem publication\FoadPen_Setup_*.exe)[0]; "ancienne version : $($old.Name)"
+          (Start-Process $old.FullName -ArgumentList '/S','/relancer' -PassThru).WaitForExit(60000) | Out-Null; Start-Sleep 6
+          (Start-Process .\FoadPen_Setup_essai.exe -ArgumentList '/S','/relancer' -PassThru).WaitForExit(60000) | Out-Null; Start-Sleep 10
+          $c = (Get-CimInstance Win32_Process -Filter "Name='FoadPen.exe'").CommandLine; $c
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $i = New-Object Drawing.Bitmap 1024,768; [Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save("$PWD\captures\10-apres-mise-a-jour.png")
+          if (@($c).Count -ne 2) { throw "Après la mise à jour, il faut Foad Pen et la bulle" }
+          "OK    mise à jour depuis la version publiée : Foad Pen et la bulle relancés"
           Start-Process (Get-ChildItem "$env:LOCALAPPDATA\Programs\Foad Pen\D*.exe").FullName -ArgumentList '/S'; Start-Sleep 10
           if ((Test-Path $l) -or (Get-Process FoadPen -ErrorAction SilentlyContinue)) { throw "La désinstallation laisse la bulle" }
           "OK    désinstallation : plus rien"

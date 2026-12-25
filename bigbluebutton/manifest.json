@@ -1,0 +1,7 @@
+{
+  "requiredSdkVersion": "~0.0.59",
+  "name": "UjlogSuiviClasse",
+  "version": "2.1.0",
+  "javascriptEntrypointUrl": "UjlogSuiviClasse.js",
+  "enabledForBreakoutRooms": false
+}

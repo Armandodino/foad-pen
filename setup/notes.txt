@@ -1,1 +1,1 @@
-Éditeur de formules en cases : fraction, puissance, racine, limite, dérivée… d'un toucher, sans syntaxe ; chiffres, lettres grecques et symboles d'analyse. Import SVG enrichi : dégradés, motifs, flèches, découpes, CSS, texte multiligne, images intégrées.
+Nouveau : la bulle de la classe virtuelle. Quand vous réduisez BigBlueButton, une petite bulle en haut de l'écran vous dit qui lève la main, qui parle et qui vous écrit. Touchez-la pour revoir toutes les interventions.
