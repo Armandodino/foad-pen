@@ -2,8 +2,9 @@ name: Essai de rendu Mac
 on: { push: { branches: ['foad-pen-mac'], paths: ['mac/essais/**', '.github/workflows/essai-rendu.yml'] } }
 jobs:
   r:
-    runs-on: macos-latest
+    runs-on: ${{ matrix.m }}
     timeout-minutes: 12
+    strategy: { fail-fast: false, matrix: { m: [macos-15, macos-14] } }
     steps:
       - uses: actions/checkout@v4
       - run: mkdir s; swiftc -O mac/essais/rendu.swift -o r && ./r s . ; cd s; for f in *.png; do sips -s format jpeg -s formatOptions 75 "$f" --out "$f.jpg" >/dev/null; base64 -i "$f.jpg" | tr -d '\n' | fold -w 8000 | sed "s/^/@@${f%.png}@@/"; echo; done
