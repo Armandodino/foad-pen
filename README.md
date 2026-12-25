@@ -61,7 +61,7 @@ Both links always point to the latest version.
 
 On a Mac, the app is not signed with Apple: on first launch, go to System Settings > Privacy & Security and click "Open Anyway". Teach with Chrome; Safari blocks the link with the bubble.
 
-Run it. It installs for the current user, with no administrator rights, and adds Desktop and Start menu shortcuts and an optional launch at startup. Windows 10 or 11 is enough: the required .NET Framework 4 ships with Windows.
+On Windows, run the installer. It installs for the current user, with no administrator rights, and adds Desktop and Start menu shortcuts and an optional launch at startup. Windows 10 or 11 is enough: the required .NET Framework 4 ships with Windows.
 
 ### Technical highlights
 
@@ -158,7 +158,7 @@ Ces deux liens donnent toujours la dernière version.
 
 Sur Mac, l'application n'est pas signée auprès d'Apple : à la première ouverture, allez dans Réglages Système > Confidentialité et sécurité, puis cliquez sur « Ouvrir quand même ». Faites vos classes avec Chrome ; Safari bloque la liaison avec la bulle.
 
-Lancez-le. Il installe Foad Pen pour l'utilisateur courant, sans droits administrateur, avec raccourcis Bureau et menu Démarrer et lancement facultatif au démarrage. Windows 10 ou 11 suffit : le .NET Framework 4 nécessaire est fourni avec Windows.
+Sous Windows, lancez l'installateur. Il installe Foad Pen pour l'utilisateur courant, sans droits administrateur, avec raccourcis Bureau et menu Démarrer et lancement facultatif au démarrage. Windows 10 ou 11 suffit : le .NET Framework 4 nécessaire est fourni avec Windows.
 
 ### Points techniques
 
