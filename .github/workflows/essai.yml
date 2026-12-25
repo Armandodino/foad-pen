@@ -32,6 +32,18 @@ jobs:
           $code = $LASTEXITCODE
           if (Test-Path "$env:APPDATA\FoadPen\erreurs.log") { Get-Content "$env:APPDATA\FoadPen\erreurs.log" }
           exit $code
+      - name: Vérification intégrée (outils, cours Windows et Mac)
+        if: success() || failure()
+        shell: pwsh
+        run: |
+          Get-Process FoadPen -ErrorAction SilentlyContinue | Stop-Process -Force
+          $t = Get-Date; Start-Process .\FoadPen.exe -ArgumentList '/test'; Start-Sleep 25
+          $f = Get-ChildItem "$env:APPDATA\FoadPen","$env:TEMP" -Recurse -Filter 'verification-*.txt' -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -gt $t } | Select-Object -First 1
+          if (!$f) { throw "Pas de rapport de vérification" }
+          $r = Get-Content $f.FullName -Raw -Encoding UTF8; $r
+          if ($r -notmatch 'format du Mac') { throw "Cours au format du Mac : non vérifié" }
+          "OK    cours relisibles entre Windows et Mac"
+          Get-Process FoadPen | Stop-Process -Force
       - name: Installateur d'essai (construit, installé, vérifié)
         shell: pwsh
         run: |
