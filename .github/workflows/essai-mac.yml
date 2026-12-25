@@ -16,8 +16,9 @@ permissions:
 
 jobs:
   mac:
-    runs-on: macos-15
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { mac: [macos-15, macos-15-intel] } }      # Apple Silicon et Intel ; un seul suffit pour publier
     steps:
       - uses: actions/checkout@v4
       - name: Construire
@@ -39,15 +40,25 @@ jobs:
         if: always()
         run: |
           cd mac/sortie; for f in *.png; do sips -Z 1200 -s format jpeg -s formatOptions 65 "$f" --out "$f.jpg" >/dev/null; base64 -i "$f.jpg" | tr -d '\n' | fold -w 8000 | sed "s/^/@@${f%.png}@@/"; echo; done; [ -f essai.foadpen ] && base64 -i essai.foadpen | tr -d '\n' | fold -w 8000 | sed "s/^/@@essai.foadpen@@/"
+      - run: touch mac/sortie/essais-reussis.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: foad-pen-mac, path: mac/sortie }
+        with: { name: 'foad-pen-${{ matrix.mac }}', path: mac/sortie }
+
+  publier:
+    needs: mac
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: recu }
       - name: Mettre en ligne
-        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd mac/sortie; V=$(sed -n 's/^let versionApp = "\([^"]*\)".*/\1/p' ../Version.swift); B=https://github.com/${{ github.repository }}/releases/download/mac
+          D=$(dirname "$(find recu -name essais-reussis.txt | head -1)"); [ -f "$D/FoadPen_Mac.zip" ] || { echo "Aucun essai réussi : rien n'est publié"; exit 1; }
+          mkdir -p mac/sortie; cp "$D"/FoadPen_Mac.* mac/sortie/; cd mac/sortie; V=$(sed -n 's/^let versionApp = "\([^"]*\)".*/\1/p' ../Version.swift); B=https://github.com/${{ github.repository }}/releases/download/mac
           printf '%s\n' "version=$V" "url=$B/FoadPen_Mac.zip" "sha256=$(shasum -a 256 FoadPen_Mac.zip | cut -d' ' -f1)" "notes=$(cat ../nouveautes.txt)" > version_mac.txt
           cp FoadPen_Mac.dmg FoadClasse_Mac.dmg                 # l'ancien lien donne aussi l'application complète
           gh release view mac >/dev/null 2>&1 || gh release create mac --target "$GITHUB_SHA" --title "Foad Pen pour Mac" --notes "" --prerelease

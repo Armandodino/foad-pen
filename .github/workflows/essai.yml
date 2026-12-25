@@ -80,6 +80,7 @@ jobs:
           cmd /c "compiler.bat /q" | Out-Null; Copy-Item FoadPen.exe ancien.exe; Copy-Item app.bak src\App.cs -Force
           foreach ($cas in @(@('/classe', 1, '11-annonce-foad-pen-ferme'), @('', 2, '12-annonce-foad-pen-ouvert'))) {
             Get-Process FoadPen -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 1
+            Add-Content "$env:APPDATA\FoadPen\reglages.txt" "nouveaute_vue = 2.5.0"      # la note des nouveautés est déjà lue
             Copy-Item ancien.exe $inst -Force; "avant : $((Get-Item $inst).VersionInfo.FileVersion)"
             if ($cas[0]) { Start-Process $inst -ArgumentList $cas[0] } else { Start-Process $inst }
             Start-Sleep 25
