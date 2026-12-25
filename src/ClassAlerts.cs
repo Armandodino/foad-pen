@@ -435,6 +435,8 @@ namespace FoadPen
             win.SourceInitialized += delegate
             {
                 // Windows 10 (2004) et 11 : les étudiants ne voient pas les bulles pendant un partage d'écran
+                // (réglage classe_visible_partage = 1 pour les montrer, par exemple dans un tutoriel vidéo)
+                if (Settings.Get("classe_visible_partage", "0") == "1") return;
                 try { HiddenFromSharing = SetWindowDisplayAffinity(new System.Windows.Interop.WindowInteropHelper(win).Handle, 0x11); }
                 catch (Exception) { }
             };

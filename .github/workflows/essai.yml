@@ -23,7 +23,7 @@ jobs:
         run: |
           if (!(Test-Path FoadPen.exe)) { throw "La compilation a échoué" }
           New-Item -ItemType Directory -Force "$env:APPDATA\FoadPen" | Out-Null
-          "classe_sites = http://127.0.0.1:8765" | Set-Content "$env:APPDATA\FoadPen\reglages.txt" -Encoding ascii
+          "classe_sites = http://127.0.0.1:8765", "classe_visible_partage = 1" | Set-Content "$env:APPDATA\FoadPen\reglages.txt" -Encoding ascii
           npm install --no-save --no-audit --no-fund playwright-core@1.54
           Start-Process .\FoadPen.exe
           Start-Sleep 8
@@ -31,6 +31,17 @@ jobs:
           $code = $LASTEXITCODE
           if (Test-Path "$env:APPDATA\FoadPen\erreurs.log") { Get-Content "$env:APPDATA\FoadPen\erreurs.log" }
           exit $code
+      - name: Photos dans le journal
+        if: always()
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          foreach ($f in Get-ChildItem captures\*.png) {
+            $i = New-Object Drawing.Bitmap $f.FullName
+            $j = "$($f.FullName).jpg"; $i.Save($j, [Drawing.Imaging.ImageFormat]::Jpeg)
+            $b = [Convert]::ToBase64String([IO.File]::ReadAllBytes($j))
+            for ($k = 0; $k -lt $b.Length; $k += 8000) { "@@$($f.BaseName)@@" + $b.Substring($k, [Math]::Min(8000, $b.Length - $k)) }
+          }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
