@@ -35,6 +35,21 @@ The distance learning department (FOAD) of Université Jean Lorougnon Guédé (U
 
 Commercial tools such as Epic Pen cover the annotation part, but not the subject content; their full feature set is paid and they cannot be adapted. Foad Pen is a free and open-source alternative built for these classrooms. It is used today on the FOAD machines, and any school or university can use and adapt it.
 
+### Screenshots
+
+<img src="docs/captures/annotation-bureau.jpg" alt="Writing directly on the Windows desktop, over any application">
+
+Writing directly on the Windows desktop, over any application
+
+| | |
+|---|---|
+| <img src="docs/captures/tableau-cycle-de-l-eau.jpg" alt="Whiteboard: a teaching diagram annotated during a lesson"><br>Whiteboard: a teaching diagram annotated during a lesson | <img src="docs/captures/mathematiques.jpg" alt="Ready-made formulas on the slate background"><br>Ready-made formulas on the slate background |
+| <img src="docs/captures/editeur-de-formule.jpg" alt="Visual formula editor with live preview"><br>Visual formula editor with live preview | <img src="docs/captures/schemas.jpg" alt="Library of teaching diagrams"><br>Library of teaching diagrams |
+
+<img src="docs/captures/projecteur.jpg" alt="Spotlight: the screen darkens except around the cursor">
+
+Spotlight: the screen darkens except around the cursor
+
 ### Features
 
 | | |
@@ -133,6 +148,21 @@ Foad Pen is free software released under the [MIT License](LICENSE). The UJLoG e
 La Formation Ouverte et À Distance (FOAD) de l'Université Jean Lorougnon Guédé (UJLoG) de Daloa, en Côte d'Ivoire, donne ses cours en ligne sur des ordinateurs tactiles. Les enseignants avaient besoin d'écrire par-dessus n'importe quel support (PowerPoint, PDF, navigateur, Zoom, Meet ou Teams) et de passer sur un tableau blanc, avec des outils adaptés à leurs matières : mathématiques, géosciences et hydrologie.
 
 Les outils commerciaux comme Epic Pen couvrent l'annotation, mais pas le contenu disciplinaire ; leur version complète est payante et ils ne peuvent pas être adaptés. Foad Pen est une alternative libre et gratuite, conçue pour ces salles. Il est utilisé aujourd'hui sur les postes de la FOAD, et toute école ou université peut l'utiliser et l'adapter.
+
+### Captures d'écran
+
+<img src="docs/captures/annotation-bureau.jpg" alt="Écrire directement sur le bureau Windows, par-dessus n'importe quelle application">
+
+Écrire directement sur le bureau Windows, par-dessus n'importe quelle application
+
+| | |
+|---|---|
+| <img src="docs/captures/tableau-cycle-de-l-eau.jpg" alt="Tableau : un schéma pédagogique annoté pendant le cours"><br>Tableau : un schéma pédagogique annoté pendant le cours | <img src="docs/captures/mathematiques.jpg" alt="Formules prêtes à poser, sur fond ardoise"><br>Formules prêtes à poser, sur fond ardoise |
+| <img src="docs/captures/editeur-de-formule.jpg" alt="Éditeur visuel de formule avec aperçu en direct"><br>Éditeur visuel de formule avec aperçu en direct | <img src="docs/captures/schemas.jpg" alt="Bibliothèque de schémas pédagogiques"><br>Bibliothèque de schémas pédagogiques |
+
+<img src="docs/captures/projecteur.jpg" alt="Projecteur : l'écran s'assombrit sauf autour du curseur">
+
+Projecteur : l'écran s'assombrit sauf autour du curseur
 
 ### Fonctions
 
