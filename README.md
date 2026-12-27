@@ -50,6 +50,27 @@ Writing directly on the Windows desktop, over any application
 
 Spotlight: the screen darkens except around the cursor
 
+### The class bubble
+
+When a teacher shares a document or minimizes the online class, the students disappear from view: raised hands and questions go unnoticed. Foad Pen keeps them in sight with a small bubble at the top of the screen.
+
+<img src="docs/captures/bulle-reactions.jpg" alt="Class bubble on the Windows desktop: two raised hands, the current speaker and a new message">
+
+Raised hands, the current speaker and a new message, while the class is minimized
+
+| | |
+|---|---|
+| <img src="docs/captures/bulle-mains-et-messages.jpg" alt="Several raised hands in order of arrival, and the latest messages"><br>Several raised hands, in order, and the latest messages | <img src="docs/captures/bulle-historique.jpg" alt="Session history, sorted by hands, speakers and messages"><br>One click opens the session history |
+
+- **Raised hands**, in order, each with a button to lower it without going back to the class.
+- **Who is speaking**, by name.
+- **New messages** from the public chat.
+- **History** since the start of the session, sorted by hands, speakers and messages.
+- **Discreet.** The bubble retracts by itself, and on recent versions of Windows students do not see it when the teacher shares the screen.
+- **Private.** The data goes from the browser to Foad Pen inside the computer, without passing through another server.
+
+It works with BigBlueButton 3.0 and the plugin in [`bigbluebutton/`](bigbluebutton/), on Windows and Mac, even when the Foad Pen toolbar is closed. The names shown here are fictitious.
+
 ### Features
 
 | | |
@@ -163,6 +184,27 @@ Les outils commerciaux comme Epic Pen couvrent l'annotation, mais pas le contenu
 <img src="docs/captures/projecteur.jpg" alt="Projecteur : l'écran s'assombrit sauf autour du curseur">
 
 Projecteur : l'écran s'assombrit sauf autour du curseur
+
+### La bulle de réaction
+
+Quand l'enseignant projette un document ou réduit la classe en ligne, il ne voit plus ses étudiants : les mains levées et les questions passent inaperçues. Foad Pen les garde sous ses yeux, dans une petite bulle en haut de l'écran.
+
+<img src="docs/captures/bulle-reactions.jpg" alt="Bulle de réaction sur le bureau Windows : deux mains levées, la personne qui parle et un nouveau message">
+
+Les mains levées, la personne qui parle et un nouveau message, pendant que la classe est réduite
+
+| | |
+|---|---|
+| <img src="docs/captures/bulle-mains-et-messages.jpg" alt="Plusieurs mains levées, dans l'ordre, et les derniers messages"><br>Plusieurs mains levées, dans l'ordre, et les derniers messages | <img src="docs/captures/bulle-historique.jpg" alt="Historique de la séance, trié par mains, paroles et messages"><br>Un clic ouvre l'historique de la séance |
+
+- **Les mains levées**, dans l'ordre, avec un bouton pour les baisser sans revenir dans la classe.
+- **La personne qui parle**, avec son nom.
+- **Les nouveaux messages** de la discussion publique.
+- **L'historique** depuis le début de la séance, trié par mains, paroles et messages.
+- **Discrète.** La bulle se rétracte toute seule et, sur les versions récentes de Windows, les étudiants ne la voient pas quand l'enseignant partage son écran.
+- **Confidentielle.** Les données passent du navigateur à Foad Pen à l'intérieur de l'ordinateur, sans passer par un autre serveur.
+
+Elle fonctionne avec BigBlueButton 3.0 et le plugin du dossier [`bigbluebutton/`](bigbluebutton/), sur Windows et sur Mac, même quand la barre de Foad Pen est fermée. Les noms affichés ici sont fictifs.
 
 ### Fonctions
 
